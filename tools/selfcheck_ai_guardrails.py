@@ -2283,7 +2283,7 @@ def main():
         'export struct IconFace {' in rc770_face and "@Prop gid: string = '';" in rc770_face and '@Prop side: number = 56;' in rc770_face and 'if (!this.breathe) {' in rc770_face and 'if (this.isJelly()) {' in rc770_face and '.animation({ duration: 360, curve: curves.springMotion(0.26, 0.58) })' in rc770_face,
         "import { IconFace } from './IconFace';" in rc770_cm and 'IconFace({ gid: this.meta.id, side: 56 })' in rc770_cm,
         'export struct HoneycombField' in rc770_hf and 'export struct GravityField' in rc770_hf and '@Observed\nexport class TiltBody {' in rc770_hf and "@Track id: string = '';" in rc770_hf and "private builtKey: string = '';" in rc770_hf and 'private key: string' not in rc770_hf.split('export struct GravityField')[1],
-        'sensor.on(sensor.SensorId.GRAVITY,' in rc770_hf and 'sensor.off(sensor.SensorId.GRAVITY);' in rc770_hf and 'PanGesture({ fingers: 1, direction: PanDirection.All, distance: 4 })' in rc770_hf and 'IconFace({ gid: this.body.id, side: this.side, breathe: false })' in rc770_hf and 'TiltToken({ body: b, side: this.tokenSize, jelly: this.jellyOn, onOpen: this.onOpen })' in rc770_hf and 'if (this.jelly) {' in rc770_hf,
+        'sensor.on(sensor.SensorId.GRAVITY,' in rc770_hf and 'sensor.off(sensor.SensorId.GRAVITY);' in rc770_hf and 'PanGesture({ fingers: 1, direction: PanDirection.All, distance: 4 })' in rc770_hf and 'private plateR(): number {' in rc770_hf and 'this.body.form' in rc770_hf and 'TiltToken({ body: b, onOpen: this.onOpen })' in rc770_hf and 'if (this.isJelly()) {' in rc770_hf,
         'lanesField() {' in rc764_gt and 'honeycombField() {' in rc764_gt and 'gravityField() {' in rc764_gt and 'private effLayout(): string {' in rc764_gt and "else if (this.effLayout() === 'gravity') {" in rc764_gt,
         'homeLayoutPicker() {' in rc764_st and 'iconFormPicker() {' in rc764_st and 'private pickLayout(id: string): void {' in rc764_st and 'private pickIconForm(id: string): void {' in rc764_st and 'HomeLayout.set(id);' in rc764_st and 'IconForm.set(id);' in rc764_st and 'ProgressStore.saveHomeLayout(id);' in rc764_st and 'ProgressStore.saveIconForm(id);' in rc764_st and 'const LAYOUT_OPTS: LayoutCfg[] = [' in rc764_st and 'const ICON_FORM_OPTS: ShapeCfg[] = [' in rc764_st,
         'static saveHomeLayout(v: string): void {' in rc764_ps and 'static saveIconForm(v: string): void {' in rc764_ps and "keepHomeLayout = (pr.getSync('homeLayout', '') as string) ?? '';" in rc764_ps and "if (keepIconForm.length > 0) { pr.putSync('iconForm', keepIconForm); }" in rc764_ps,
@@ -3124,12 +3124,13 @@ def main():
         "@StorageProp('appForeground') @Watch('onActiveChange') private appForeground: boolean = true;",
         'private canRun(): boolean {', 'private syncActive(reason: string): void {',
         'for (let k = 0; k < old.length; k++) {', 'if (old[k].id === id) {',
-        'private beginPress(tx: number, ty: number): void {', 'const hitR: number = Math.max(30, half + 12);',
+        'private beginPressAt(best: TiltBody, d: number, tx: number, ty: number): void {', 'const hitR: number = Math.max(44, best.w * 0.5 + 12);',
         'this.slow = 0.15;', 'TiltTouchGuard.lastTouch', 'accessibilityText(this.name())',
-        'private corner(): BorderRadiuses {', 'IconForm.jellyRadii(this.side)', 'zIndex(this.body.z)',
+        'private corner(): BorderRadiuses {', 'IconForm.jellyRadii(this.body.w)', 'zIndex(this.body.z)',
         '@Track pressed: boolean = false;', '@Track z: number = 0;',
         'TILT_SETUP', 'TILT_SLEEP', 'TILT_STAT', 'TILT_PRESS', 'TILT_VIS',
-        'IconFace({ gid: this.body.id, side: this.side, breathe: false })',
+        'private plateR(): number {', 'b.form = this.formNow;', 'private onLongPress(): void {',
+        "@StorageProp('lang') private langObs: string = 'zh';", 'TILT_FAV',
     ])
     rc807_ui_ok = all((
         'IconForm.jellyRadii(this.side)' in rc807_face and 'private corner(): BorderRadiuses {' in rc807_face and 'blobR(' not in rc807_face and 'blobR(' not in rc807_hf,
@@ -3143,6 +3144,35 @@ def main():
     rc807_gate_ok = 'TILT_SELFTEST PASS' in rc807_gate and 'tools/tilt_selftest.cjs' in rc807_gate and "('陀螺仪物理', ['tools/check_tilt_selftest.py'])" in rc807_ca
     rc807_ok = rc807_tp_ok and rc807_hf_ok and rc807_ui_ok and rc807_test_ok and rc807_gate_ok
     checks.append(('RC807 polish gyroscope x jelly: TiltPhysics fixed 1/120s PBD (12 iterations, scatter pad 1.07 + jitter, r=0.47*token, wall pad 1.34, keepV jelly 0.72/solid 0.86, sleeping + gravity-direction wake, area-preserving spring squash, tokenFor 12..46) + tools/tilt_selftest.cjs (12 assertions) + gate 52; GravityField active lifecycle (curTab/homeVisible/appForeground -> bindSensor/startLoop pause) + TiltBody reuse by id (resize/filter no longer freezes) + nearest-centre press >=30vp with 0.15x slow, name capsule, z lift, guard; jelly spec unified via IconForm.jellyRadii in IconFace/TiltToken/Settings preview (radiusForSize jelly 0.46); Index onPageShow/onPageHide homeVisible + EntryAbility appForeground; Tv fallback list; no new i18n keys', rc807_ok))
+
+    # RC808: 陀螺仪精打磨二 — 非果冻轻量 token（classic/sharp/pill/seal）+ 长按 480ms 收藏（复用 32 语文案）
+    rc808_hf = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'HomeFields.ets'), encoding='utf-8').read()
+    rc808_ok = all((
+        "@Track form: string = 'classic';" in rc808_hf and "@Track w: number = 32;" in rc808_hf and "@Track deco: boolean = false;" in rc808_hf,
+        'private plateR(): number {' in rc808_hf,
+        'private isClassic(): boolean {' in rc808_hf and 'private isSeal(): boolean {' in rc808_hf and 'private isPill(): boolean {' in rc808_hf,
+        '// RC808：非果冻形态同样轻量' in rc808_hf,
+        'IconFace({ gid: this.body.id' not in rc808_hf,
+        'TiltToken({ body: b, onOpen: this.onOpen })' in rc808_hf,
+        'const form: string = IconForm.resolved();' in rc808_hf,
+        'private onLongPress(): void {' in rc808_hf,
+        'ProgressStore.toggleFavorite(id);' in rc808_hf and 'ProgressStore.isFavorite(id);' in rc808_hf,
+        "this.favText('⭐ 已收藏', '⭐ Saved')" in rc808_hf and "this.favText('已取消收藏', 'Removed')" in rc808_hf,
+        'this.pressTimer = setTimeout(() => {' in rc808_hf and '}, 480);' in rc808_hf,
+        'if (up && !wasLong) {' in rc808_hf,
+        'TILT_FAV id=' in rc808_hf,
+        "import { L } from '../core/I18n';" in rc808_hf and "import { ProgressStore } from '../core/ProgressStore';" in rc808_hf,
+        'TILT_MODE form=' in rc808_hf,
+        'private defaultToken(c: number, w: number, h: number): number {' in rc808_hf and 'private worldWidthFor(c: number, h: number, token: number, minW: number): number {' in rc808_hf,
+        'private beginOrPan(tx: number, ty: number): void {' in rc808_hf and 'private zoomBy(dir: number): void {' in rc808_hf,
+        'private camY: number = 0;' in rc808_hf and 'private panning: boolean = false;' in rc808_hf,
+        'PinchGesture({ fingers: 2, distance: 5 })' in rc808_hf and "Text('-')" in rc808_hf and "Text('+')" in rc808_hf,
+        'TILT_ZOOM mode=btn' in rc808_hf and 'TILT_ZOOM mode=pinch' in rc808_hf,
+        'camY = this.panStartCamY - (ty - this.panStartY) / this.zoom;' in rc808_hf,
+        'private showChunk(epoch: number, start: number, chunk: number): void {' in rc808_hf and "console.info('TILT_RENDER n=' + total" in rc808_hf and 'ForEach(this.shown,' in rc808_hf,
+        'let ayScr: number = this.trayH * 0.5;' in rc808_hf and "TILT_PAN cam=" in rc808_hf,
+    ))
+    checks.append(('RC808 polish gyroscope x jelly II: world+camera model (default token >=28vp & <=56; world width fits 457 in >=2 screens; 2D pan by dragging blank area; camX/camY clamp; +/- buttons and 2-finger PinchGesture zoom 0.7..1.9 with center anchor; floor follows gravity direction naturally; TiltBody @Track w/form/deco so ForEach same-key updates) + lightweight tokens for all non-jelly forms (classic/sharp/pill/seal: tint plate + PNG + seal inner border / pill glass edge; no IconFace in GravityField) + long-press 480ms favourite (ProgressStore.toggleFavorite/isFavorite, existing 32-language Saved/Removed via L(), TILT_FAV, up-after-long does not open) + Row overlay capsules; zero new i18n keys + progressive token mount (TILT_RENDER) + gravity-floor-anchored button zoom (TILT_PAN log)', rc808_ok))
 
     ok = all(v for _, v in checks)
     for label, passed in checks:

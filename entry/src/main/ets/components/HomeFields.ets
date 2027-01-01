@@ -19,6 +19,7 @@
  *     验收注入：AppStorage 'forcedTilt'（`--ps tilt 0,1` / `1,0` / `-0.7,0.7` / `auto` 自动绕圈）。
  *     每帧（~33 ms）由 TiltPhysics 推进并把位置/挤压/转角写入 @Observed TiltBody（@Track）→ TiltToken（@ObjectLink）只更新该粒。
  *     果冻图标形态：更软、带切向黏性（贴合在一起）、碰撞挤压形变更大（Q 弹）。
+ *     RC808：所有形态都走轻量 token（不再在重力场里创建 457 个完整 IconFace）；长按 480ms 收藏（复用既有 32 语提示）。
  *
  * 颜色：名牌用主题 ink + 半透明底（浅色白底、深色墨底），不依赖 skin 特例也能在浅/深/水彩背景上可读。
  */
@@ -33,6 +34,8 @@ import { GameIcons } from '../core/GameIcons';
 import { TiltPhysics } from '../core/TiltPhysics';
 import { IconFace } from './IconFace';
 import { Haptics } from '../core/Haptics';
+import { L } from '../core/I18n';
+import { ProgressStore } from '../core/ProgressStore';
 
 // ═══════════════════════════════════════════════════════════════════════
 // 蜂窝 Honeycomb
@@ -272,6 +275,12 @@ export class TiltBody {
   @Track z: number = 0;
   /** 按下态（果冻按压形变） */
   @Track pressed: boolean = false;
+  /** RC808：屏幕渲染边长（世界 token × 镜头缩放） */
+  @Track w: number = 32;
+  /** RC808：解析后的形态 classic | sharp | pill | seal | jelly（由 TiltBody 承载，避免 ForEach 同 key 不刷新） */
+  @Track form: string = 'classic';
+  /** RC808：是否加反光点/投影（非稠密且视觉尺寸达标） */
+  @Track deco: boolean = false;
 }
 
 /** 根层 onTouch 已处理点击后的 400ms 屏蔽窗：避免同一次点击又触发 token 的 onClick（读屏/TV 的 onClick 仍有效） */
@@ -282,10 +291,6 @@ class TiltTouchGuard {
 @Component
 struct TiltToken {
   @ObjectLink body: TiltBody;
-  /** 不能叫 size：与 CustomComponent.size 内置方法重名 */
-  @Prop side: number = 32;
-  /** 果冻形态：轻量果冻绘制（底板+图标+高光[+反光点]，避免 457 个完整 IconFace 含订阅/多定时器在慢机上 appfreeze） */
-  @Prop jelly: boolean = false;
   onOpen: (id: string) => void = (id: string) => {};
 
   private art(): Resource {
@@ -296,30 +301,50 @@ struct TiltToken {
     return $r('app.media.ui_gamepad');
   }
 
+  private isJelly(): boolean {
+    return this.body.form === 'jelly';
+  }
+
+  private isClassic(): boolean {
+    return this.body.form === 'classic';
+  }
+
+  private isSeal(): boolean {
+    return this.body.form === 'seal';
+  }
+
+  private isPill(): boolean {
+    return this.body.form === 'pill';
+  }
+
   private inner(): number {
-    return Math.round(this.side * 0.88);
+    return Math.round(this.body.w * 0.88);
   }
 
   /** RC807：果冻软糖不对称大圆角走 IconForm.jellyRadii（与 IconFace/设置预览一致） */
   private corner(): BorderRadiuses {
-    const r: number[] = IconForm.jellyRadii(this.side);
+    const r: number[] = IconForm.jellyRadii(this.body.w);
     return { topLeft: r[0], topRight: r[1], bottomRight: r[2], bottomLeft: r[3] };
   }
 
+  private plateR(): number {
+    return IconForm.radiusForSize(this.body.w, this.body.form);
+  }
+
   private gW(): number {
-    return Math.round(this.side * 0.40);
+    return Math.round(this.body.w * 0.40);
   }
 
   private gH(): number {
-    return Math.round(this.side * 0.15);
+    return Math.round(this.body.w * 0.15);
   }
 
   private dotSize(): number {
-    return Math.round(this.side * 0.12);
+    return Math.round(this.body.w * 0.12);
   }
 
   private edgeW(): number {
-    return this.side >= 22 ? 1.2 : 0.8;
+    return this.body.w >= 22 ? 1.2 : 0.8;
   }
 
   private name(): string {
@@ -331,26 +356,26 @@ struct TiltToken {
   }
 
   private pressX(): number {
-    return this.body.sx * (this.body.pressed && this.jelly ? 1.12 : 1);
+    return this.body.sx * (this.body.pressed && this.isJelly() ? 1.12 : 1);
   }
 
   private pressY(): number {
-    return this.body.sy * (this.body.pressed && this.jelly ? 0.893 : 1);
+    return this.body.sy * (this.body.pressed && this.isJelly() ? 0.893 : 1);
   }
 
   build() {
     Stack({ alignContent: Alignment.Center }) {
-      if (this.jelly) {
+      if (this.isJelly()) {
         // ① 果冻本体：不对称软糖圆角 + 半透明厚边（border 不增节点）+ 稀疏时带柔和投影
         Column()
-          .width(this.side)
-          .height(this.side)
+          .width(this.body.w)
+          .height(this.body.w)
           .backgroundColor(IconTint.of(this.body.id))
           .borderRadius(this.corner())
           .border({ width: this.edgeW(), color: '#55FFFFFF' })
           .shadow({
-            radius: this.side >= 28 ? 5 : 0,
-            color: this.side >= 28 ? '#2E000000' : '#00000000',
+            radius: this.body.deco ? 5 : 0,
+            color: this.body.deco ? '#2E000000' : '#00000000',
             offsetX: 0,
             offsetY: 1
           })
@@ -367,25 +392,61 @@ struct TiltToken {
           .height(this.gH())
           .borderRadius(this.gH())
           .backgroundColor('#78FFFFFF')
-          .position({ x: Math.round(this.side * 0.16), y: Math.round(this.side * 0.085) })
+          .position({ x: Math.round(this.body.w * 0.16), y: Math.round(this.body.w * 0.085) })
           .rotate({ angle: -20 })
           .hitTestBehavior(HitTestMode.None)
-        // ④ 右下反光小圆点（仅稀疏/大图标时加，稠密 457 粒省节点）
-        if (this.side >= 28) {
+        // ④ 右下反光小圆点（仅稀疏/达标尺寸时加，稠密时省节点）
+        if (this.body.deco) {
           Column()
             .width(this.dotSize())
             .height(this.dotSize())
             .borderRadius(this.dotSize())
             .backgroundColor('#40FFFFFF')
-            .position({ x: Math.round(this.side * 0.70), y: Math.round(this.side * 0.72) })
+            .position({ x: Math.round(this.body.w * 0.70), y: Math.round(this.body.w * 0.72) })
             .hitTestBehavior(HitTestMode.None)
         }
       } else {
-        IconFace({ gid: this.body.id, side: this.side, breathe: false })
+        // RC808：非果冻形态同样轻量（对照 IconFace 非果冻分支：同色底板 + PNG + 方印内框 / 胶囊玻璃边）
+        if (!this.isClassic()) {
+          Column()
+            .width(this.body.w)
+            .height(this.body.w)
+            .backgroundColor(IconTint.of(this.body.id))
+            .borderRadius(this.plateR())
+        }
+        Image(this.art())
+          .width(this.body.w)
+          .height(this.body.w)
+          .objectFit(ImageFit.Contain)
+          .draggable(false)
+        if (this.isSeal()) {
+          Column()
+            .width(this.inner())
+            .height(this.inner())
+            .backgroundColor('#00000000')
+            .border({ width: 1.2, color: '#73FFFFFF' })
+            .borderRadius(Math.round(this.body.w * 0.085))
+            .hitTestBehavior(HitTestMode.None)
+        }
+        if (this.isPill()) {
+          Column()
+            .width(this.body.w)
+            .height(this.body.w)
+            .backgroundColor('#00000000')
+            .border({ width: 1, color: '#40FFFFFF' })
+            .borderRadius(this.plateR())
+            .hitTestBehavior(HitTestMode.None)
+        }
       }
     }
-    .width(this.side)
-    .height(this.side)
+    .width(this.body.w)
+    .height(this.body.w)
+    .shadow({
+      radius: this.body.deco && !this.isJelly() ? 5 : 0,
+      color: this.body.deco && !this.isJelly() ? '#2A000000' : '#00000000',
+      offsetX: 0,
+      offsetY: 1
+    })
     .position({ x: this.body.x, y: this.body.y })
     .scale({ x: this.pressX(), y: this.pressY() })
     .rotate({ angle: this.body.ang })
@@ -410,12 +471,14 @@ export struct GravityField {
   @StorageProp('curTab') @Watch('onActiveChange') private curTabNo: number = 0;
   @StorageProp('homeVisible') @Watch('onActiveChange') private homeVisible: boolean = true;
   @StorageProp('appForeground') @Watch('onActiveChange') private appForeground: boolean = true;
+  @StorageProp('lang') private langObs: string = 'zh';
   @State private bodies: TiltBody[] = [];
-  @State private tokenSize: number = 32;
-  /** 果冻形态开关（传给每个 token：轻量果冻还是完整 IconFace） */
-  @State private jellyOn: boolean = false;
+  /** RC808：渐进挂载列表（首屏分批渲染，避免单帧建 457 棵子树触发 appfreeze） */
+  @State private shown: TiltBody[] = [];
   /** 按住图标时顶部显示的名称胶囊 */
   @State private pressedName: string = '';
+  /** 长按收藏后的短暂提示（复用既有 32 语「⭐ 已收藏 / 已取消收藏」） */
+  @State private favMsg: string = '';
   private phys: TiltPhysics = new TiltPhysics();
   private timer: number = -1;
   private lastT: number = 0;
@@ -427,6 +490,8 @@ export struct GravityField {
   private sensorGx: number = 0;
   private sensorGy: number = 1;
   private jellyFlag: boolean = false;
+  private formFlag: string = 'classic';
+  private formNow: string = 'classic';
   private alive: boolean = false;
   private active: boolean = false;
   private slow: number = 1;
@@ -437,11 +502,34 @@ export struct GravityField {
   private zTop: number = 0;
   private pumpCount: number = 0;
   private wrote: number = 0;
+  private renderEpoch: number = 0;
+  private pressTimer: number = -1;
+  private favTimer: number = -1;
+  private longFired: boolean = false;
+  // ── RC808：世界 + 镜头（默认更大图标；世界比屏幕宽，可拖动上方空白平移；底部=手机底边地板）──
+  private zoom: number = 1;
+  private zoomInit: boolean = false;
+  private camX: number = 0;
+  private camY: number = 0;
+  private tokenWorld: number = 28;
+  private worldW: number = 360;
+  private worldH: number = 520;
+  private dense: boolean = true;
+  private panning: boolean = false;
+  private panStartX: number = 0;
+  private panStartY: number = 0;
+  private panStartCam: number = 0;
+  private panStartCamY: number = 0;
+  private pinchBaseZoom: number = 1;
+  private pinchCenterWorld: number = 0;
+  private pinchCenterWorldY: number = 0;
 
   aboutToAppear(): void {
     this.alive = true;
-    this.jellyOn = IconForm.isJelly();
-    this.jellyFlag = this.jellyOn;
+    const form0: string = IconForm.resolved();
+    this.formFlag = form0;
+    this.formNow = form0;
+    this.jellyFlag = form0 === 'jelly';
     this.active = this.canRun();
     if (this.active) {
       this.bindSensor();
@@ -456,6 +544,10 @@ export struct GravityField {
     this.stopLoop();
     this.unbindSensor();
     this.cancelPress();
+    if (this.favTimer >= 0) {
+      clearTimeout(this.favTimer);
+      this.favTimer = -1;
+    }
     console.info('TILT_VIS active=0 reason=disappear');
   }
 
@@ -497,8 +589,6 @@ export struct GravityField {
     try {
       // 重力传感器（GRAVITY）：SDK 标注 permission: null —— 不需要任何权限，不触碰隐私口径
       sensor.on(sensor.SensorId.GRAVITY, (data: sensor.GravityResponse) => {
-        // 设备坐标：x 右、y 上（屏幕方向）；z 垂直屏幕。
-        // 传感器输出「向上」方向向量（同加速度计：平放 z≈+9.8，竖持 y≈+9.8）⇒ 屏幕重力方向：右 = -x，下 = +y
         const gx: number = -data.x;
         const gy: number = data.y;
         const m: number = Math.sqrt(gx * gx + gy * gy);
@@ -586,20 +676,128 @@ export struct GravityField {
     return id;
   }
 
+  /** RC808：默认图标边长（世界单位）≥28vp，大而好点；数量少时最多 56vp */
+  private defaultToken(c: number, w: number, h: number): number {
+    if (c <= 0) {
+      return 56;
+    }
+    const base: number = Math.sqrt(w * h * 1.5 / (c * 0.866));
+    let t: number = Math.round(base);
+    if (t < 28) { t = 28; }
+    if (t > 56) { t = 56; }
+    return t;
+  }
+
+  /** RC808：给定世界高 h 与世界 token，六方密排容纳 c 粒所需的最小世界宽（≥视口宽） */
+  private worldWidthFor(c: number, h: number, token: number, minW: number): number {
+    const m: number = token * 0.47 * 1.34;
+    const dx: number = token * 1.07;
+    const dy: number = dx * 0.866;
+    const usableH: number = h - 2 * m;
+    let rows: number = Math.floor((usableH - token) / dy) + 1;
+    if (rows < 1) { rows = 1; }
+    const cols: number = Math.max(1, Math.ceil(c / rows));
+    const need: number = 2 * m + cols * dx + (cols > 1 ? dx * 0.5 : 0) + 0.6;
+    return Math.max(minW, need);
+  }
+
+  private clampCam(): void {
+    const vw: number = this.trayW / this.zoom;
+    if (this.worldW <= vw) {
+      this.camX = (this.worldW - vw) * 0.5;
+    } else {
+      const maxC: number = this.worldW - vw;
+      if (this.camX < 0) { this.camX = 0; }
+      if (this.camX > maxC) { this.camX = maxC; }
+    }
+    const vh: number = this.trayH / this.zoom;
+    if (this.worldH <= vh) {
+      this.camY = (this.worldH - vh) * 0.5;
+    } else {
+      const maxCY: number = this.worldH - vh;
+      if (this.camY < 0) { this.camY = 0; }
+      if (this.camY > maxCY) { this.camY = maxCY; }
+    }
+  }
+
+  /** 世界坐标 → 屏幕坐标（二维镜头缩放 + 平移；哪边是「地板」由重力方向自然决定） */
+  private placeBody(i: number, b: TiltBody): void {
+    const w: number = Math.round(this.tokenWorld * this.zoom);
+    const cx: number = (this.phys.x[i] - this.camX) * this.zoom;
+    const cy: number = (this.phys.y[i] - this.camY) * this.zoom;
+    b.w = w;
+    b.x = cx - w * 0.5;
+    b.y = cy - w * 0.5;
+    b.form = this.formNow;
+    b.deco = !this.dense && w >= 28;
+    b.sx = 1 + this.phys.sqx[i];
+    b.sy = 1 + this.phys.sqy[i];
+    b.ang = this.phys.ang[i];
+  }
+
+  private applyCamera(): void {
+    const n: number = this.bodies.length;
+    for (let i = 0; i < n && i < this.phys.n; i++) {
+      this.placeBody(i, this.bodies[i]);
+    }
+  }
+
+  private setZoom(z: number, anchorWorld: number, anchorWorldY: number): void {
+    this.zoom = z;
+    this.camX = anchorWorld - (this.trayW * 0.5) / z;
+    this.camY = anchorWorldY - (this.trayH * 0.5) / z;
+    this.clampCam();
+    this.applyCamera();
+  }
+
+  private zoomBy(dir: number): void {
+    if (this.trayW <= 0 || this.worldH <= 0) {
+      return;
+    }
+    const gr: number[] = this.gravity();
+    let axScr: number = this.trayW * 0.5;
+    if (gr[0] > 0.35) { axScr = this.trayW; } else if (gr[0] < -0.35) { axScr = 0; }
+    let ayScr: number = this.trayH * 0.5;
+    if (gr[1] > 0.35) { ayScr = this.trayH; } else if (gr[1] < -0.35) { ayScr = 0; }
+    const anchor: number = this.camX + axScr / this.zoom;
+    const anchorY: number = this.camY + ayScr / this.zoom;
+    let z: number = this.zoom * (dir > 0 ? 1.25 : 0.8);
+    if (z < 0.7) { z = 0.7; }
+    if (z > 1.9) { z = 1.9; }
+    this.setZoom(z, anchor, anchorY);
+    console.info('TILT_ZOOM mode=btn dir=' + String(dir) + ' zoom=' + z.toFixed(2) + ' token=' + this.tokenWorld + ' w=' + Math.round(this.tokenWorld * z) + ' world=' + Math.round(this.worldW) + 'x' + Math.round(this.worldH) + ' view=' + Math.round(this.trayW) + 'x' + Math.round(this.trayH) + ' cam=' + Math.round(this.camX) + ',' + Math.round(this.camY));
+    try {
+      Haptics.tick();
+    } catch (e) {
+    }
+  }
+
   /** 按 id 复用旧 TiltBody（ForEach 同 key 不重跑 itemGenerator：必须更新旧对象，否则 @ObjectLink 失联冻结） */
   private setup(w: number, h: number): void {
     const c: number = this.ids.length;
-    const size: number = TiltPhysics.tokenFor(c, w, h);
-    this.tokenSize = size;
-    const jelly: boolean = IconForm.isJelly();
+    this.worldH = h;
+    const token: number = this.defaultToken(c, w, h);
+    this.tokenWorld = token;
+    this.worldW = this.worldWidthFor(c, h, token, w);
+    this.dense = c > 120;
+    const form: string = IconForm.resolved();
+    const jelly: boolean = form === 'jelly';
+    this.formFlag = form;
+    this.formNow = form;
     this.jellyFlag = jelly;
-    this.jellyOn = jelly;
-    this.phys.setup(c, w, h, size, jelly);
+    this.phys.setup(c, this.worldW, h, token, jelly);
+    if (!this.zoomInit) {
+      this.zoom = 1;
+      this.zoomInit = true;
+    }
+    // 初始镜头：世界居中（世界比屏幕宽 → 看到中段堆叠；拖上方空白平移看其他处）
+    this.camX = (this.worldW - w / this.zoom) * 0.5;
+    this.camY = (h - h / this.zoom) * 0.5;
+    this.clampCam();
     const old: TiltBody[] = this.bodies;
     const arr: TiltBody[] = [];
     let reused: number = 0;
     let created: number = 0;
-    const half: number = size * 0.5;
     for (let i = 0; i < c; i++) {
       const id: string = this.ids[i];
       let b: TiltBody | null = null;
@@ -613,28 +811,60 @@ export struct GravityField {
         b = new TiltBody();
         b.id = id;
         b.z = 0;
+        b.w = Math.round(token * this.zoom);
         created++;
       } else {
         reused++;
       }
-      b.x = this.phys.x[i] - half;
-      b.y = this.phys.y[i] - half;
+      b.pressed = false;
       b.sx = 1;
       b.sy = 1;
       b.ang = 0;
-      b.pressed = false;
+      this.placeBody(i, b);
       arr.push(b);
     }
     this.bodies = arr;
+    this.renderEpoch++;
+    if (c <= 120) {
+      this.shown = arr;
+    } else {
+      this.shown = [];
+      this.showChunk(this.renderEpoch, 0, 48);
+    }
     this.pressedId = '';
     this.pressedBody = null;
     this.pressedName = '';
+    this.favMsg = '';
+    this.longFired = false;
+    this.panning = false;
+    this.clearPressTimer();
     this.slow = 1;
     this.builtKey = this.ids.join(',');
     this.sizeKey = Math.round(w) + 'x' + Math.round(h);
     this.phys.wake();
     this.wrote = 0;
-    console.info('TILT_SETUP n=' + c + ' token=' + size + ' tray=' + Math.round(w) + 'x' + Math.round(h) + ' jelly=' + String(jelly) + ' reused=' + reused + ' created=' + created);
+    console.info('TILT_SETUP n=' + c + ' tokenWorld=' + token + ' world=' + Math.round(this.worldW) + 'x' + Math.round(h) + ' view=' + Math.round(w) + 'x' + Math.round(h) + ' zoom=' + this.zoom.toFixed(2) + ' mask=' + String(this.dense) + ' form=' + form + ' jelly=' + String(jelly) + ' reused=' + reused + ' created=' + created);
+  }
+
+  /** 分批挂载：每 35ms 追加 chunk 个 token（ForEach 按 id 增量创建，旧批不重建） */
+  private showChunk(epoch: number, start: number, chunk: number): void {
+    if (epoch !== this.renderEpoch) {
+      return;
+    }
+    const total: number = this.bodies.length;
+    const end: number = Math.min(total, start + chunk);
+    const next: TiltBody[] = [];
+    for (let i = 0; i < end; i++) {
+      next.push(this.bodies[i]);
+    }
+    this.shown = next;
+    if (end < total) {
+      setTimeout(() => {
+        this.showChunk(epoch, end, chunk);
+      }, 35);
+    } else {
+      console.info('TILT_RENDER n=' + total + ' chunks=' + Math.ceil(total / chunk));
+    }
   }
 
   private pump(): void {
@@ -656,12 +886,22 @@ export struct GravityField {
       this.setup(this.trayW, this.trayH);
       return;
     }
-    const jelly: boolean = IconForm.isJelly();
-    if (jelly !== this.jellyFlag) {
-      this.jellyFlag = jelly;
-      this.jellyOn = jelly;
-      this.phys.setMode(jelly);
-      console.info('TILT_MODE jelly=' + String(jelly));
+    const form: string = IconForm.resolved();
+    if (form !== this.formFlag) {
+      this.formFlag = form;
+      this.formNow = form;
+      const jelly: boolean = form === 'jelly';
+      if (jelly !== this.jellyFlag) {
+        this.jellyFlag = jelly;
+        this.phys.setMode(jelly);
+      }
+      const nf: number = this.bodies.length;
+      for (let i = 0; i < nf; i++) {
+        const bf: TiltBody = this.bodies[i];
+        bf.form = form;
+        bf.deco = !this.dense && bf.w >= 28;
+      }
+      console.info('TILT_MODE form=' + form);
     }
     const gr: number[] = this.gravity();
     const wasSleep: boolean = this.phys.sleeping;
@@ -672,14 +912,8 @@ export struct GravityField {
     }
     if (this.phys.moved) {
       const n: number = this.bodies.length;
-      const half: number = this.tokenSize * 0.5;
       for (let i = 0; i < n; i++) {
-        const b: TiltBody = this.bodies[i];
-        b.x = this.phys.x[i] - half;
-        b.y = this.phys.y[i] - half;
-        b.sx = 1 + this.phys.sqx[i];
-        b.sy = 1 + this.phys.sqy[i];
-        b.ang = this.phys.ang[i];
+        this.placeBody(i, this.bodies[i]);
       }
       this.wrote++;
       if (!wasSleep && this.phys.sleeping) {
@@ -687,11 +921,29 @@ export struct GravityField {
       }
     }
     if (this.pumpCount % 90 === 0) {
-      console.info('TILT_STAT tab=' + this.curTabNo + ' active=' + (this.active ? '1' : '0') + ' pumps=' + this.pumpCount + ' writes=' + this.wrote + ' steps=' + this.phys.stepsTotal + ' sleeping=' + String(this.phys.sleeping) + ' n=' + this.phys.n + ' slow=' + String(this.slow));
+      console.info('TILT_STAT tab=' + this.curTabNo + ' active=' + (this.active ? '1' : '0') + ' pumps=' + this.pumpCount + ' writes=' + this.wrote + ' steps=' + this.phys.stepsTotal + ' sleeping=' + String(this.phys.sleeping) + ' n=' + this.phys.n + ' slow=' + String(this.slow) + ' zoom=' + this.zoom.toFixed(2) + ' cam=' + Math.round(this.camX) + ',' + Math.round(this.camY) + ' world=' + Math.round(this.worldW) + 'x' + Math.round(this.worldH));
     }
   }
 
+  private clearPressTimer(): void {
+    if (this.pressTimer >= 0) {
+      clearTimeout(this.pressTimer);
+      this.pressTimer = -1;
+    }
+  }
+
+  private favText(zh: string, en: string): string {
+    const observed: string = this.langObs;
+    if (observed.length < 0) {
+      return en;
+    }
+    return L(zh, en);
+  }
+
   private cancelPress(): void {
+    this.clearPressTimer();
+    this.longFired = false;
+    this.panning = false;
     if (this.pressedBody !== null) {
       this.pressedBody.pressed = false;
     }
@@ -701,25 +953,71 @@ export struct GravityField {
     this.slow = 1;
   }
 
-  private beginPress(tx: number, ty: number): void {
-    if (this.pressedId.length > 0 || this.bodies.length === 0) {
+  /** 长按 480ms：收藏/取消收藏（复用 ProgressStore 与既有 32 语收藏文案），不打开游戏 */
+  private onLongPress(): void {
+    this.pressTimer = -1;
+    if (this.pressedId.length === 0 || this.pressedBody === null) {
       return;
     }
-    const half: number = this.tokenSize * 0.5;
+    const id: string = this.pressedId;
+    this.longFired = true;
+    let fav: boolean = false;
+    try {
+      ProgressStore.toggleFavorite(id);
+      fav = ProgressStore.isFavorite(id);
+      this.favMsg = fav ? this.favText('⭐ 已收藏', '⭐ Saved') : this.favText('已取消收藏', 'Removed');
+      this.pressedName = (fav ? '⭐ ' : '') + this.nameOf(id);
+    } catch (e) {
+      this.favMsg = '';
+    }
+    console.info('TILT_FAV id=' + id + ' fav=' + String(fav) + ' msg=' + this.favMsg + ' pn=' + this.pressedName);
+    try {
+      Haptics.tap();
+    } catch (e) {
+    }
+    if (this.favTimer >= 0) {
+      clearTimeout(this.favTimer);
+    }
+    this.favTimer = setTimeout(() => {
+      this.favMsg = '';
+      this.favTimer = -1;
+    }, 2200);
+  }
+
+  private beginOrPan(tx: number, ty: number): void {
+    if (this.bodies.length === 0) {
+      return;
+    }
     let best: TiltBody | null = null;
     let bestD: number = 1e18;
     for (let i = 0; i < this.bodies.length; i++) {
       const b: TiltBody = this.bodies[i];
-      const dx: number = tx - (b.x + half);
-      const dy: number = ty - (b.y + half);
+      const dx: number = tx - (b.x + b.w * 0.5);
+      const dy: number = ty - (b.y + b.w * 0.5);
       const d2: number = dx * dx + dy * dy;
       if (d2 < bestD) {
         bestD = d2;
         best = b;
       }
     }
-    const hitR: number = Math.max(30, half + 12);
-    if (best === null || bestD > hitR * hitR) {
+    if (best !== null) {
+      const hitR: number = Math.max(44, best.w * 0.5 + 12);
+      if (bestD <= hitR * hitR) {
+        this.beginPressAt(best, Math.round(Math.sqrt(bestD)), tx, ty);
+        return;
+      }
+    }
+    // 上方空白（或任意未命中图标处）按下 = 拖动画布平移镜头
+    this.cancelPress();
+    this.panning = true;
+    this.panStartX = tx;
+    this.panStartY = ty;
+    this.panStartCam = this.camX;
+    this.panStartCamY = this.camY;
+  }
+
+  private beginPressAt(best: TiltBody, d: number, tx: number, ty: number): void {
+    if (this.pressedId.length > 0) {
       return;
     }
     this.pressedId = best.id;
@@ -731,8 +1029,13 @@ export struct GravityField {
     best.z = this.zTop;
     best.pressed = true;
     this.pressedName = this.nameOf(best.id);
+    this.longFired = false;
+    this.clearPressTimer();
+    this.pressTimer = setTimeout(() => {
+      this.onLongPress();
+    }, 480);
     this.phys.wake();
-    console.info('TILT_PRESS id=' + best.id + ' d=' + Math.round(Math.sqrt(bestD)) + ' n=' + this.bodies.length);
+    console.info('TILT_PRESS id=' + best.id + ' d=' + String(d) + ' n=' + this.bodies.length);
     try {
       Haptics.tick();
     } catch (e) {
@@ -744,6 +1047,9 @@ export struct GravityField {
       return;
     }
     const id: string = this.pressedId;
+    const wasLong: boolean = this.longFired;
+    this.clearPressTimer();
+    this.longFired = false;
     if (this.pressedBody !== null) {
       this.pressedBody.pressed = false;
     }
@@ -752,7 +1058,10 @@ export struct GravityField {
     this.pressedName = '';
     this.slow = 1;
     if (up) {
+      // 任何抬起都占用本次触摸屏蔽窗：长按抬起时 TiltToken.onClick 也不得再开局
       TiltTouchGuard.lastTouch = Date.now();
+    }
+    if (up && !wasLong) {
       this.onOpen(id);
     }
   }
@@ -761,43 +1070,115 @@ export struct GravityField {
     if (!this.alive || !this.active) {
       return;
     }
+    if (e.touches.length > 1) {
+      // 双指缩放由 PinchGesture 处理：取消单指按压/平移，避免冲突
+      this.cancelPress();
+      return;
+    }
     if (e.type === TouchType.Down) {
       if (e.touches.length > 0) {
-        this.beginPress(e.touches[0].x, e.touches[0].y);
+        this.beginOrPan(e.touches[0].x, e.touches[0].y);
       }
     } else if (e.type === TouchType.Move) {
-      if (e.touches.length > 0 && this.pressedId.length > 0) {
-        const dx: number = e.touches[0].x - this.pressX;
-        const dy: number = e.touches[0].y - this.pressY;
-        if (dx * dx + dy * dy > 144) {
-          this.cancelPress();
+      if (e.touches.length > 0) {
+        const tx: number = e.touches[0].x;
+        const ty: number = e.touches[0].y;
+        if (this.panning) {
+          this.camX = this.panStartCam - (tx - this.panStartX) / this.zoom;
+          this.camY = this.panStartCamY - (ty - this.panStartY) / this.zoom;
+          this.clampCam();
+          this.applyCamera();
+        } else if (this.pressedId.length > 0) {
+          const dx: number = tx - this.pressX;
+          const dy: number = ty - this.pressY;
+          if (dx * dx + dy * dy > 144) {
+            this.cancelPress();
+          }
         }
       }
     } else if (e.type === TouchType.Up || e.type === TouchType.Cancel) {
+      if (this.panning) {
+        this.panning = false;
+        console.info('TILT_PAN cam=' + Math.round(this.camX) + ',' + Math.round(this.camY) + ' zoom=' + this.zoom.toFixed(2));
+        return;
+      }
       this.endPress(e.type === TouchType.Up);
     }
   }
 
   build() {
     Stack({ alignContent: Alignment.Top }) {
-      ForEach(this.bodies, (b: TiltBody) => {
-        TiltToken({ body: b, side: this.tokenSize, jelly: this.jellyOn, onOpen: this.onOpen })
+      ForEach(this.shown, (b: TiltBody) => {
+        TiltToken({ body: b, onOpen: this.onOpen })
       }, (b: TiltBody) => b.id)
       if (this.pressedName.length > 0) {
-        Text(this.pressedName)
-          .fontSize(13)
-          .fontWeight(FontWeight.Medium)
-          .fontColor('#FFFFFF')
-          .backgroundColor('#D9111827')
-          .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-          .borderRadius(16)
-          .maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .constraintSize({ maxWidth: '82%' })
-          .margin({ top: 6 })
-          .zIndex(100000)
-          .hitTestBehavior(HitTestMode.None)
+        Row() {
+          Text(this.pressedName)
+            .fontSize(13)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#FFFFFF')
+            .backgroundColor('#D9111827')
+            .padding({ left: 12, right: 12, top: 6, bottom: 6 })
+            .borderRadius(16)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .constraintSize({ maxWidth: '64%' })
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.Center)
+        .position({ x: 0, y: 6 })
+        .zIndex(100000)
+        .hitTestBehavior(HitTestMode.None)
       }
+      if (this.favMsg.length > 0) {
+        Row() {
+          Text(this.favMsg)
+            .fontSize(12)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#FFFFFF')
+            .backgroundColor('#E61E293B')
+            .padding({ left: 12, right: 12, top: 5, bottom: 5 })
+            .borderRadius(14)
+            .maxLines(1)
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.Center)
+        .position({ x: 0, y: this.pressedName.length > 0 ? 46 : 8 })
+        .zIndex(100001)
+        .hitTestBehavior(HitTestMode.None)
+      }
+      Row({ space: 8 }) {
+        Text('-')
+          .width(34)
+          .height(34)
+          .borderRadius(17)
+          .textAlign(TextAlign.Center)
+          .fontSize(22)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF')
+          .backgroundColor('#CC0F172A')
+          .padding({ top: 2 })
+          .zIndex(100002)
+          .onClick(() => {
+            this.zoomBy(-1);
+          })
+        Text('+')
+          .width(34)
+          .height(34)
+          .borderRadius(17)
+          .textAlign(TextAlign.Center)
+          .fontSize(20)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF')
+          .backgroundColor('#CC0F172A')
+          .padding({ top: 4 })
+          .zIndex(100002)
+          .onClick(() => {
+            this.zoomBy(1);
+          })
+      }
+      .position({ x: Math.max(8, this.trayW - 86), y: 6 })
+      .zIndex(100002)
     }
     .width('100%')
     .height('100%')
@@ -814,5 +1195,21 @@ export struct GravityField {
     .onTouch((e: TouchEvent) => {
       this.onFieldTouch(e);
     })
+    .gesture(PinchGesture({ fingers: 2, distance: 5 })
+      .onActionStart((ev: GestureEvent) => {
+        this.pinchBaseZoom = this.zoom;
+        this.pinchCenterWorld = this.camX + (this.trayW * 0.5) / this.zoom;
+        this.pinchCenterWorldY = this.camY + (this.trayH * 0.5) / this.zoom;
+        this.cancelPress();
+      })
+      .onActionUpdate((ev: GestureEvent) => {
+        let z: number = this.pinchBaseZoom * ev.scale;
+        if (z < 0.7) { z = 0.7; }
+        if (z > 1.9) { z = 1.9; }
+        this.setZoom(z, this.pinchCenterWorld, this.pinchCenterWorldY);
+      })
+      .onActionEnd((ev: GestureEvent) => {
+        console.info('TILT_ZOOM mode=pinch zoom=' + this.zoom.toFixed(2) + ' cam=' + Math.round(this.camX) + ',' + Math.round(this.camY));
+      }))
   }
 }
