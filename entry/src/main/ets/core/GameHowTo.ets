@@ -62967,6 +62967,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'शेवट आणि गुण: दोन्ही खेळाडूंकडे वैध हालचाल नसेल तेव्हा खेळ संपतो. प्रत्येकजण आपल्या रंगाची वरची गोटी असलेल्या रासांमधील एकूण गोट्या मोजतो; ज्याच्या जास्त गोट्या तो जिंकतो, आणि दोघांच्या समान असल्यास बरोबरी. प्रत्येक सूचनेसाठी −5 गुण आणि प्रत्येक अनडूसाठी −10 गुण वजा होतात; विजय = max(20, 100 − 5×सूचना − 10×अनडू), पराजय = 20, बरोबरी = 40.',
     ],
   },
+  'lunar_lander': {
+    zh: [
+      '目标：驾驶登月舱从高空缓缓降落在绿色着陆坪上。屏幕显示高度、垂直速度、水平速度、倾角与燃料；三个着陆坪的得分倍率分别为 ×1、×2、×3。',
+      '操作：点「点火」开启推进器，再点一次「熄火」；点「左转」「右转」每次调整 12° 倾角（范围 −55° 到 55°）。推进器会消耗燃料，燃料用完就无法再点火；也可以随时点「重开」重新开始。',
+      '着陆判定：只有落在绿色着陆坪内，且触地瞬间下降速度不超过 22、水平速度不超过 14、倾角不超过 12° 才算安全着陆；撞上崎岖地面、速度或倾角超标、飞出左右边界或飞得过高都会坠毁。得分 = 100×着陆坪倍率 + 柔和度 + 倾角 + 剩余燃料奖励。',
+    ],
+    en: [
+      'Goal: guide the lunar lander down onto a green landing pad. The screen shows altitude, vertical speed, horizontal speed, tilt and fuel; the three landing pads have score multipliers of ×1, ×2 and ×3.',
+      'Controls: tap Ignite to turn the thruster on, tap Cut engines to turn it off; tap Rotate left or Rotate right to change the tilt by 12° each time (range −55° to 55°). The thruster burns fuel, and once fuel runs out you cannot ignite again; tap Restart at any time to start over.',
+      'Landing check: you land safely only inside a green landing pad with downward speed at touchdown at most 22, horizontal speed at most 14 and tilt at most 12°; hitting rough terrain, exceeding speed or tilt limits, drifting out of the left/right bounds or flying too high all result in a crash. Score = 100 × pad multiplier + softness + tilt + remaining-fuel bonus.',
+    ],
+    ja: [
+      '目標：月着陸船を高空から緑の着陸パッドへゆっくりと降ろすこと。画面には高度、垂直速度、水平速度、傾き、燃料が表示される。三つの着陸パッドの得点倍率はそれぞれ ×1、×2、×3。',
+      '操作：「点火」をタップして推進器をオンにし、もう一度タップすると「エンジン停止」でオフになる。「左旋回」「右旋回」をタップするたびに傾きが 12° 変わる（範囲は −55° から 55°）。推進器は燃料を消費し、燃料がなくなると点火できなくなる。「リスタート」でいつでも最初からやり直せる。',
+      '着陸判定：緑の着陸パッドの内側に降り立ち、接地の瞬間に降下速度が 22 以下、水平速度が 14 以下、傾きが 12° 以下であって初めて安全な着陸と見なされる。険しい地面に衝突したり、速度や傾きが基準を超えたり、左右の境界の外に飛び出したり、高く飛びすぎたりすると墜落する。得点 = 100×着陸パッド倍率 + 着地の柔らかさ + 傾き + 残燃料ボーナス。',
+    ],
+    ko: [
+      '목표: 달 착륙선을 고공에서 초록색 착륙 패드 위로 천천히 내려앉히는 것. 화면에는 고도, 수직 속도, 수평 속도, 기울기, 연료가 표시되며, 세 착륙 패드의 점수 배율은 각각 ×1, ×2, ×3입니다.',
+      '조작: “점화”를 눌러 추진기를 켜고, 다시 누르면 “엔진 정지”로 꺼집니다. “왼쪽 회전”이나 “오른쪽 회전”을 누를 때마다 기울기가 12°씩 바뀌며(범위 −55°에서 55°), 추진기는 연료를 소모하므로 연료가 떨어지면 다시 점화할 수 없습니다. 언제든 “다시 시작”을 눌러 처음부터 다시 시작할 수 있습니다.',
+      '착륙 판정: 초록색 착륙 패드 안에 내려앉아야 하며, 지면에 닿는 순간 하강 속도가 22 이하, 수평 속도가 14 이하, 기울기가 12° 이하여야만 안전 착륙으로 인정됩니다. 험한 지면에 부딪히거나, 속도나 기울기가 기준을 넘거나, 좌우 경계 밖으로 날아가거나, 너무 높이 뜨면 추락합니다. 점수 = 100×착륙 패드 배율 + 부드러움 + 기울기 + 남은 연료 보너스.',
+    ],
+    es: [
+      'Objetivo: guía el módulo lunar desde las alturas hasta una plataforma verde. La pantalla muestra altitud, velocidad vertical, velocidad horizontal, inclinación y combustible; las tres plataformas tienen multiplicadores de puntuación de ×1, ×2 y ×3.',
+      'Controles: toca Encender para activar el propulsor y toca de nuevo Apagar motores para desactivarlo; toca Girar a la izquierda o Girar a la derecha para cambiar la inclinación 12° cada vez (rango de −55° a 55°). El propulsor consume combustible y, cuando se agota, ya no puedes volver a encender; toca Reiniciar en cualquier momento para empezar de nuevo.',
+      'Comprobación de aterrizaje: solo aterrizas con seguridad dentro de una plataforma verde si en el momento del contacto la velocidad de descenso no supera 22, la velocidad horizontal no supera 14 y la inclinación no supera 12°; chocar contra el terreno accidentado, superar los límites de velocidad o inclinación, salir de los bordes izquierdo o derecho o volar demasiado alto provoca un accidente. Puntuación = 100 × multiplicador de la plataforma + suavidad + inclinación + bonificación por combustible restante.',
+    ],
+    fr: [
+      'Objectif : guider le module lunaire depuis les hauteurs jusqu\'à une plateforme verte. L\'écran affiche l\'altitude, la vitesse verticale, la vitesse horizontale, l\'inclinaison et le carburant ; les trois plateformes ont des multiplicateurs de score de ×1, ×2 et ×3.',
+      'Commandes : touchez Allumer pour activer le propulseur, touchez à nouveau Couper les moteurs pour l\'éteindre ; touchez Tourner à gauche ou Tourner à droite pour modifier l\'inclinaison de 12° à chaque fois (plage de −55° à 55°). Le propulseur consomme du carburant et, une fois celui-ci épuisé, vous ne pouvez plus le rallumer ; touchez Recommencer à tout moment pour repartir de zéro.',
+      'Vérification de l\'atterrissage : vous atterrissez en sécurité uniquement à l\'intérieur d\'une plateforme verte, avec au moment du contact une vitesse de descente d\'au plus 22, une vitesse horizontale d\'au plus 14 et une inclinaison d\'au plus 12° ; heurter un terrain accidenté, dépasser les limites de vitesse ou d\'inclinaison, sortir des limites gauche ou droite ou voler trop haut provoque un écrasement. Score = 100 × multiplicateur de la plateforme + douceur + inclinaison + bonus de carburant restant.',
+    ],
+    de: [
+      'Ziel: Steuere die Mondlandefähre aus großer Höhe sanft auf eine grüne Landeplattform. Der Bildschirm zeigt Höhe, Vertikalgeschwindigkeit, Horizontalgeschwindigkeit, Neigung und Treibstoff; die drei Landeplattformen haben die Punktefaktoren ×1, ×2 und ×3.',
+      'Steuerung: Tippe auf „Zünden“, um das Triebwerk einzuschalten, und noch einmal auf „Triebwerke aus“, um es abzustellen; tippe auf „Links drehen“ oder „Rechts drehen“, um die Neigung jedes Mal um 12° zu ändern (Bereich −55° bis 55°). Das Triebwerk verbraucht Treibstoff, und wenn der Treibstoff aufgebraucht ist, kannst du nicht mehr zünden; du kannst auch jederzeit auf „Neustart“ tippen, um neu zu beginnen.',
+      'Landekriterien: Du landest nur sicher innerhalb einer grünen Landeplattform und nur, wenn die Sinkgeschwindigkeit beim Aufsetzen höchstens 22, die Horizontalgeschwindigkeit höchstens 14 und die Neigung höchstens 12° beträgt; ein Aufprall auf unwegsamem Gelände, das Überschreiten der Geschwindigkeits- oder Neigungsgrenze, das Hinausfliegen über die linke oder rechte Grenze oder das Fliegen in zu großer Höhe führen zum Absturz. Punkte = 100 × Landeplattformfaktor + Sanftheit + Neigung + Treibstoffbonus.',
+    ],
+    pt: [
+      'Objetivo: guie o módulo lunar de grande altitude até pousar suavemente em uma plataforma de pouso verde. A tela mostra altitude, velocidade vertical, velocidade horizontal, inclinação e combustível; as três plataformas de pouso têm multiplicadores de pontuação de ×1, ×2 e ×3.',
+      'Controles: toque em «Acender» para ligar o propulsor e em «Desligar motores» para desligá-lo; toque em «Girar à esquerda» ou «Girar à direita» para mudar a inclinação em 12° a cada toque (faixa de −55° a 55°). O propulsor gasta combustível e, quando o combustível acaba, não dá mais para acender; você também pode tocar em «Reiniciar» a qualquer momento para recomeçar.',
+      'Verificação de pouso: você só pousa em segurança dentro de uma plataforma verde e apenas se, no instante do toque, a velocidade de descida for no máximo 22, a velocidade horizontal no máximo 14 e a inclinação no máximo 12°; bater em terreno acidentado, ultrapassar os limites de velocidade ou de inclinação, sair pelos limites esquerdo e direito ou voar alto demais resultam em queda. Pontuação = 100 × multiplicador da plataforma + suavidade + inclinação + bônus de combustível restante.',
+    ],
+    ru: [
+      'Цель: проведите лунный модуль с большой высоты и мягко посадите его на зелёную посадочную площадку. На экране отображаются высота, вертикальная скорость, горизонтальная скорость, наклон и топливо; три посадочные площадки имеют множители счёта ×1, ×2 и ×3.',
+      'Управление: нажмите «Зажигание», чтобы включить двигатель, и «Выключить двигатели», чтобы заглушить его; нажимайте «Поворот влево» или «Поворот вправо», чтобы каждый раз изменять наклон на 12° (диапазон от −55° до 55°). Двигатель расходует топливо, и когда топливо закончится, зажечь его снова уже не получится; в любой момент можно нажать «Заново», чтобы начать сначала.',
+      'Проверка посадки: безопасной считается только посадка в пределах зелёной посадочной площадки, при которой в момент касания скорость снижения составляет не более 22, горизонтальная скорость — не более 14, а наклон — не более 12°; удар о неровную поверхность, превышение пределов скорости или наклона, вылет за левую или правую границу, а также полёт на слишком большой высоте приводят к крушению. Счёт = 100 × множитель площадки + мягкость посадки + наклон + бонус за остаток топлива.',
+    ],
+    it: [
+      'Obiettivo: guida il modulo lunare dall\'alto e posalo dolcemente su una piattaforma di atterraggio verde. Lo schermo mostra altitudine, velocità verticale, velocità orizzontale, inclinazione e carburante; le tre piattaforme di atterraggio hanno moltiplicatori di punteggio di ×1, ×2 e ×3.',
+      'Comandi: tocca «Accendi» per accendere il propulsore e «Spegni motori» per spegnerlo; tocca «Ruota a sinistra» o «Ruota a destra» per cambiare l\'inclinazione di 12° ogni volta (intervallo da −55° a 55°). Il propulsore consuma carburante e, quando il carburante finisce, non puoi più accenderlo; puoi anche toccare «Ricomincia» in qualsiasi momento per ripartire da capo.',
+      'Controllo dell\'atterraggio: sei al sicuro solo se atterri dentro una piattaforma verde e se, al momento del contatto, la velocità di discesa non supera 22, la velocità orizzontale non supera 14 e l\'inclinazione non supera 12°; colpire un terreno accidentato, superare i limiti di velocità o di inclinazione, uscire dai confini sinistro e destro o volare troppo in alto provocano tutti lo schianto. Punteggio = 100 × moltiplicatore della piattaforma + morbidezza + inclinazione + bonus carburante rimasto.',
+    ],
+    ar: [
+      'الهدف: وجّه مركبة الهبوط القمرية من ارتفاع شاهق لتهبط برفق على منصة هبوط خضراء. تعرض الشاشة الارتفاع والسرعة الرأسية والسرعة الأفقية والميل والوقود؛ ولمنصات الهبوط الثلاث مضاعفات نقاط ×1 و×2 و×3.',
+      'التحكم: اضغط «إشعال» لتشغيل الدافع، ثم اضغط «إطفاء المحركات» مرة أخرى لإيقافه؛ اضغط «تدوير لليسار» أو «تدوير لليمين» لتغيير الميل بمقدار 12° في كل مرة (النطاق من −55° إلى 55°). يستهلك الدافع الوقود، وعند نفاد الوقود لا يمكنك الإشعال مرة أخرى؛ ويمكنك أيضًا الضغط على «إعادة البدء» في أي وقت للبدء من جديد.',
+      'شروط الهبوط: لا يكون الهبوط آمنًا إلا داخل منصة هبوط خضراء، وبشرط ألا تتجاوز سرعة النزول لحظة اللمس 22، وألا تتجاوز السرعة الأفقية 14، وألا يتجاوز الميل 12°؛ فإن الاصطدام بأرض وعرة أو تجاوز حدود السرعة أو الميل أو الخروج من الحدين الأيسر والأيمن أو التحليق المرتفع جدًا يؤدي إلى التحطم. النتيجة = 100 × مضاعف المنصة + النعومة + الميل + مكافأة الوقود المتبقي.',
+    ],
+    tr: [
+      'Amaç: ay iniş aracını yüksekten yavaşça yeşil bir iniş platformuna indir. Ekran yükseklik, dikey hız, yatay hız, eğim ve yakıtı gösterir; üç iniş platformunun puan çarpanları sırasıyla ×1, ×2 ve ×3\'tür.',
+      'Kontroller: iticiyi açmak için "Ateşle" düğmesine dokun, kapatmak için bir kez daha "Motorları kapat" düğmesine dokun; "Sola döndür" veya "Sağa döndür" her dokunuşta eğimi 12° değiştirir (aralığı −55° ile 55° arasındadır). İtici yakıt tüketir, yakıt bittiğinde bir daha ateşleyemezsin; istediğin zaman "Yeniden başlat" düğmesine dokunarak baştan başlayabilirsin.',
+      'İniş kuralı: güvenli bir iniş için yeşil bir iniş platformunun içine, temas anındaki alçalma hızı en fazla 22, yatay hız en fazla 14 ve eğim en fazla 12° olacak şekilde inmelisin; engebeli araziye çarpmak, hız veya eğim sınırını aşmak, sağ veya sol sınırın dışına çıkmak ya da çok fazla yükselmek düşmeyle sonuçlanır. Puan = 100×iniş platformu çarpanı + yumuşaklık + eğim + kalan yakıt bonusu.',
+    ],
+    vi: [
+      'Mục tiêu: điều khiển tàu đổ bộ mặt trăng hạ cánh thật nhẹ nhàng từ độ cao lớn xuống bãi đáp màu xanh lá. Màn hình hiển thị độ cao, tốc độ thẳng đứng, tốc độ ngang, độ nghiêng và nhiên liệu; ba bãi đáp có hệ số điểm lần lượt là ×1, ×2 và ×3.',
+      'Điều khiển: nhấn "Kích hoạt" để bật động cơ đẩy, nhấn lại "Tắt động cơ" để ngừng đẩy; nhấn "Xoay trái" hoặc "Xoay phải" để điều chỉnh độ nghiêng 12° mỗi lần (phạm vi −55° đến 55°). Động cơ đẩy tiêu tốn nhiên liệu, và khi nhiên liệu cạn bạn không thể kích hoạt lại; bạn cũng có thể nhấn "Chơi lại" bất cứ lúc nào để bắt đầu lại từ đầu.',
+      'Quy tắc hạ cánh: chỉ được coi là hạ cánh an toàn khi đáp xuống bên trong bãi đáp màu xanh lá và tốc độ hạ xuống tại thời điểm chạm đất không vượt quá 22, tốc độ ngang không vượt quá 14, độ nghiêng không vượt quá 12°; đâm vào địa hình gồ ghề, vượt giới hạn tốc độ hoặc độ nghiêng, bay ra ngoài ranh giới trái phải hoặc bay quá cao đều sẽ bị rơi. Điểm = 100×hệ số bãi đáp + độ êm + độ nghiêng + thưởng nhiên liệu còn lại.',
+    ],
+    id: [
+      'Tujuan: pandu pendarat bulan turun perlahan dari ketinggian ke landasan pendaratan hijau. Layar menampilkan ketinggian, kecepatan vertikal, kecepatan horizontal, kemiringan, dan bahan bakar; tiga landasan pendaratan memiliki pengali skor masing-masing ×1, ×2, dan ×3.',
+      'Kontrol: ketuk "Nyalakan" untuk menyalakan pendorong, ketuk lagi "Matikan mesin" untuk mematikannya; ketuk "Putar kiri" atau "Putar kanan" untuk mengubah kemiringan 12° setiap kali (rentang −55° hingga 55°). Pendorong akan menghabiskan bahan bakar, dan setelah bahan bakar habis kamu tidak bisa menyalakannya lagi; kamu juga bisa mengetuk "Mulai ulang" kapan saja untuk memulai dari awal.',
+      'Aturan pendaratan: kamu dianggap mendarat dengan aman hanya jika berada di dalam landasan hijau dengan kecepatan turun saat menyentuh tanah paling tinggi 22, kecepatan horizontal paling tinggi 14, dan kemiringan paling tinggi 12°; menabrak medan berbatu, melebihi batas kecepatan atau kemiringan, keluar dari batas kiri atau kanan, atau terbang terlalu tinggi semuanya berujung kecelakaan. Skor = 100×pengali landasan + kelembutan + kemiringan + bonus bahan bakar tersisa.',
+    ],
+    hi: [
+      'लक्ष्य: लूनर लैंडर को ऊँचाई से धीरे-धीरे हरे लैंडिंग पैड पर उतारें। स्क्रीन ऊँचाई, ऊर्ध्वाधर गति, क्षैतिज गति, झुकाव और ईंधन दिखाती है; तीनों लैंडिंग पैड के स्कोर गुणक क्रमशः ×1, ×2 और ×3 हैं।',
+      'नियंत्रण: थ्रस्टर चालू करने के लिए "प्रज्वलित करें" पर टैप करें, बंद करने के लिए फिर से "इंजन बंद करें" पर टैप करें; हर टैप पर झुकाव 12° बदलने के लिए "बाएँ घुमाएँ" या "दाएँ घुमाएँ" पर टैप करें (सीमा −55° से 55°)। थ्रस्टर ईंधन खर्च करता है, और ईंधन खत्म होने पर आप दोबारा प्रज्वलित नहीं कर सकते; आप कभी भी "पुनः आरंभ करें" पर टैप करके नए सिरे से शुरुआत कर सकते हैं।',
+      'लैंडिंग जाँच: सुरक्षित लैंडिंग केवल तब मान्य होगी जब आप हरे लैंडिंग पैड के भीतर उतरें और स्पर्श के क्षण में नीचे उतरने की गति 22 से अधिक न हो, क्षैतिज गति 14 से अधिक न हो और झुकाव 12° से अधिक न हो; ऊबड़-खाबड़ ज़मीन से टकराना, गति या झुकाव सीमा से अधिक होना, बाएँ या दाएँ किनारे से बाहर निकल जाना या बहुत ऊँचा उड़ना, सभी दुर्घटना का कारण बनेंगे। स्कोर = 100×लैंडिंग पैड गुणक + कोमलता + झुकाव + बचे ईंधन का बोनस।',
+    ],
+    nl: [
+      'Doel: laat de maanlander rustig dalen vanaf grote hoogte naar een groen landingsplatform. Het scherm toont hoogte, verticale snelheid, horizontale snelheid, kanteling en brandstof; de drie landingsplatforms hebben respectievelijk een scorevermenigvuldiger van ×1, ×2 en ×3.',
+      'Bediening: tik op "Ontsteken" om de stuwraket aan te zetten en tik nogmaals op "Motoren uitzetten" om hem weer uit te zetten; tik op "Linksom draaien" of "Rechtsom draaien" om de kanteling telkens met 12° te wijzigen (bereik −55° tot 55°). De stuwraket verbruikt brandstof en zodra de brandstof op is, kun je niet opnieuw ontsteken; tik ook wanneer je maar wilt op "Opnieuw starten" om helemaal opnieuw te beginnen.',
+      'Landingscontrole: je landt alleen veilig binnen een groen landingsplatform met een daalsnelheid bij aanraking van maximaal 22, een horizontale snelheid van maximaal 14 en een kanteling van maximaal 12°; tegen ruig terrein botsen, de snelheids- of kantelingslimiet overschrijden, buiten de linker- of rechtergrens raken of te hoog vliegen leiden allemaal tot een crash. Score = 100×platformvermenigvuldiger + zachtheid + kanteling + bonus voor resterende brandstof.',
+    ],
+    pl: [
+      'Cel: poprowadź lądownik księżycowy z wysoka i łagodnie posadź go na zielonym lądowisku. Ekran pokazuje wysokość, prędkość pionową, prędkość poziomą, nachylenie i paliwo; trzy lądowiska mają mnożniki punktów odpowiednio ×1, ×2 i ×3.',
+      'Sterowanie: naciśnij „Zapłon”, aby włączyć silnik, i naciśnij ponownie „Wyłącz silnik”, aby go wyłączyć; przyciski „Obróć w lewo” i „Obróć w prawo” zmieniają nachylenie o 12° (zakres od −55° do 55°). Silnik zużywa paliwo, a gdy paliwo się skończy, nie można już go odpalić; w każdej chwili możesz też nacisnąć „Od nowa”, aby zacząć od początku.',
+      'Warunki lądowania: bezpiecznie lądujesz tylko wtedy, gdy znajdziesz się w obrębie zielonego lądowiska, a przy kontakcie z ziemią prędkość opadania nie przekracza 22, prędkość pozioma nie przekracza 14, a nachylenie nie przekracza 12°; uderzenie w nierówny teren, przekroczenie ograniczeń prędkości lub nachylenia, wylot poza lewą lub prawą granicę albo wzniesienie się zbyt wysoko kończą się rozbiciem. Wynik = 100 × mnożnik lądowiska + miękkość + nachylenie + premia za pozostałe paliwo.',
+    ],
+    uk: [
+      'Мета: керуючи місячним модулем, плавно знизитися з великої висоти на зелений посадковий майданчик. Екран показує висоту, вертикальну швидкість, горизонтальну швидкість, нахил і пальне; три посадкові майданчики мають множники рахунку ×1, ×2 та ×3.',
+      'Керування: натисніть «Запалити», щоб увімкнути двигун, і натисніть ще раз «Вимкнути двигун», щоб його вимкнути; кнопки «Поворот ліворуч» і «Поворот праворуч» змінюють нахил на 12° (діапазон від −55° до 55°). Двигун витрачає пальне, і коли пальне закінчується, запалити його знову не вийде; також можна будь-коли натиснути «Заново», щоб почати спочатку.',
+      'Умови посадки: безпечна посадка зараховується лише в межах зеленого посадкового майданчика, якщо в момент торкання швидкість зниження не перевищує 22, горизонтальна швидкість не перевищує 14, а нахил не перевищує 12°; зіткнення з нерівною поверхнею, перевищення швидкості чи нахилу, виліт за ліву або праву межу чи надто високий політ призводять до аварії. Рахунок = 100 × множник майданчика + м’якість + нахил + бонус за залишок пального.',
+    ],
+    sv: [
+      'Mål: styra månlandaren från hög höjd och försiktigt landa på en grön landningsplatta. Skärmen visar höjd, vertikal hastighet, horisontell hastighet, lutning och bränsle; de tre landningsplattorna har poängmultiplikatorerna ×1, ×2 och ×3.',
+      'Styrning: tryck på ”Tänd” för att starta motorn och tryck igen på ”Stäng av motor” för att stänga av den; knapparna ”Vrid vänster” och ”Vrid höger” ändrar lutningen med 12° varje gång (intervall −55° till 55°). Motorn drar bränsle, och när bränslet tar slut kan du inte tända igen; du kan också trycka på ”Starta om” när som helst för att börja från början.',
+      'Landningskontroll: du landar säkert bara inom en grön landningsplatta och endast om nedstigningshastigheten vid beröring är högst 22, den horisontella hastigheten högst 14 och lutningen högst 12°; att träffa ojämn terräng, överskrida hastighets- eller lutningsgränserna, flyga utanför vänster eller höger gräns eller flyga för högt leder alla till en krasch. Poäng = 100 × landningsplattans multiplikator + mjukhet + lutning + bonus för återstående bränsle.',
+    ],
+    da: [
+      'Mål: Før månelanderen langsomt ned fra stor højde, og land blødt på en grøn landingsplade. Skærmen viser højde, lodret hastighed, vandret hastighed, hældning og brændstof; de tre landingsplader har pointmultiplikatorerne ×1, ×2 og ×3.',
+      'Styring: tryk på »Tænd« for at starte motoren, og tryk igen på »Sluk motor« for at slukke den; knapperne »Drej til venstre« og »Drej til højre« ændrer hældningen med 12° hver gang (område −55° til 55°). Motoren bruger brændstof, og når brændstoffet er brugt op, kan du ikke tænde igen; du kan også når som helst trykke på »Start igen« for at begynde forfra.',
+      'Landingskontrol: Du lander sikkert kun inden for en grøn landingsplade, og kun hvis nedstigningshastigheden ved berøringen højst er 22, den vandrette hastighed højst 14 og hældningen højst 12°; at ramme ujævnt terræn, overskride hastigheds- eller hældningsgrænserne, flyve ud over venstre eller højre grænse eller flyve for højt fører alt sammen til et styrt. Point = 100 × landingspladens multiplikator + blødhed + hældning + bonus for resterende brændstof.',
+    ],
+    nb: [
+      'Mål: Styr månelanderen rolig ned fra stor høyde og land mykt på en grønn landingsplattform. Skjermen viser høyde, vertikal hastighet, horisontal hastighet, helning og drivstoff; de tre landingsplattformene har poengmultiplikatorene ×1, ×2 og ×3.',
+      'Styring: trykk på «Tenn» for å slå på motoren, og trykk på «Slå av motoren» igjen for å slå den av; knappene «Roter til venstre» og «Roter til høyre» endrer helningen med 12° hver gang (område −55° til 55°). Motoren bruker drivstoff, og når drivstoffet er tomt, kan du ikke tenne igjen; du kan også når som helst trykke på «Start på nytt» for å begynne på nytt.',
+      'Landingskontroll: Du lander trygt bare innenfor en grønn landingsplattform, og bare hvis nedstigningshastigheten ved berøring er høyst 22, den horisontale hastigheten høyst 14 og helningen høyst 12°; å treffe ujevnt terreng, overskride hastighets- eller helningsgrensene, fly utenfor venstre eller høyre grense eller fly for høyt fører alle til krasj. Poeng = 100 × landingsplattformens multiplikator + mykhet + helning + bonus for gjenværende drivstoff.',
+    ],
+    ms: [
+      'Matlamat: pandu pendarat bulan turun perlahan-lahan dari ketinggian ke pad pendaratan hijau. Skrin memaparkan altitud, kelajuan menegak, kelajuan mendatar, kecondongan dan bahan api; tiga pad pendaratan mempunyai pengganda skor masing-masing ×1, ×2 dan ×3.',
+      'Kawalan: ketik "Nyalakan" untuk menghidupkan tujahan, ketik sekali lagi "Matikan enjin" untuk mematikannya; ketik "Pusing kiri" atau "Pusing kanan" untuk melaraskan kecondongan 12° setiap kali (julat −55° hingga 55°). Tujahan akan menggunakan bahan api, dan apabila bahan api habis anda tidak boleh menyalakannya lagi; anda juga boleh mengetik "Mula semula" pada bila-bila masa untuk bermula semula.',
+      'Semakan pendaratan: anda hanya mendarat dengan selamat jika berada di dalam pad pendaratan hijau dan kelajuan menurun pada saat menyentuh tanah tidak melebihi 22, kelajuan mendatar tidak melebihi 14 dan kecondongan tidak melebihi 12°; terlanggar tanah yang berbonggol, melebihi had kelajuan atau kecondongan, terbang keluar dari sempadan kiri/kanan atau terbang terlalu tinggi semuanya akan menyebabkan anda terhempas. Skor = 100 × pengganda pad + kelembutan + kecondongan + bonus bahan api yang tinggal.',
+    ],
+    el: [
+      'Στόχος: οδηγήστε τη σεληνάκατο να κατέβει αργά από ψηλά σε μια πράσινη πίστα προσγείωσης. Η οθόνη δείχνει υψόμετρο, κατακόρυφη ταχύτητα, οριζόντια ταχύτητα, κλίση και καύσιμο· οι τρεις πίστες προσγείωσης έχουν πολλαπλασιαστές βαθμολογίας ×1, ×2 και ×3.',
+      'Χειρισμός: πατήστε «Ανάφλεξη» για να ανάψετε τον προωθητήρα και πατήστε ξανά «Σβήσιμο κινητήρων» για να τον σβήσετε· πατήστε «Στροφή αριστερά» ή «Στροφή δεξιά» για να αλλάξετε την κλίση κατά 12° κάθε φορά (εύρος −55° έως 55°). Ο προωθητήρας καταναλώνει καύσιμο και μόλις τελειώσει το καύσιμο δεν μπορείτε να ανάψετε ξανά· μπορείτε επίσης να πατήσετε «Επανεκκίνηση» οποιαδήποτε στιγμή για να ξεκινήσετε από την αρχή.',
+      'Έλεγχος προσγείωσης: προσγειώνεστε με ασφάλεια μόνο μέσα σε μια πράσινη πίστα προσγείωσης, με ταχύτητα καθόδου κατά την επαφή το πολύ 22, οριζόντια ταχύτητα το πολύ 14 και κλίση το πολύ 12°· το χτύπημα σε ανώμαλο έδαφος, η υπέρβαση των ορίων ταχύτητας ή κλίσης, η έξοδος από τα αριστερά/δεξιά όρια ή η πολύ μεγάλη άνοδος οδηγούν σε συντριβή. Βαθμολογία = 100 × πολλαπλασιαστής πίστας + απαλότητα + κλίση + μπόνους υπολοίπου καυσίμου.',
+    ],
+    fi: [
+      'Tavoite: ohjaa kuumalaskeutuja hiljalleen korkealta alas vihreälle laskeutumisalustalle. Näyttö näyttää korkeuden, pystynopeuden, vaakanopeuden, kallistuksen ja polttoaineen; kolmen laskeutumisalustan pistekertoimet ovat ×1, ×2 ja ×3.',
+      'Ohjaus: napauta "Sytytä" käynnistääksesi työntövoiman ja napauta uudelleen "Sammuta moottorit" sammuttaaksesi sen; napauta "Käännä vasemmalle" tai "Käännä oikealle" säätääksesi kallistusta 12° kerrallaan (alue −55°–55°). Työntövoima kuluttaa polttoainetta, eikä sytyttäminen enää onnistu, kun polttoaine loppuu; voit myös palata alkuun milloin tahansa napauttamalla "Aloita alusta".',
+      'Laskeutumistarkistus: laskeudut turvallisesti vain vihreän laskeutumisalustan sisällä, kun kosketushetken laskunopeus on enintään 22, vaakanopeus enintään 14 ja kallistus enintään 12°; osuminen epätasaiseen maastoon, nopeus- tai kallistusrajojen ylittäminen, ajautuminen vasemman/oikean rajan ulkopuolelle tai liian korkealle nouseminen johtavat kaikki törmäykseen. Pisteet = 100 × alustan kerroin + pehmeys + kallistus + jäljellä olevan polttoaineen bonus.',
+    ],
+    cs: [
+      'Cíl: navedte měsíční modul z výšky pomalu dolů na zelenou přistávací plochu. Obrazovka ukazuje výšku, svislou rychlost, vodorovnou rychlost, náklon a palivo; tři přistávací plochy mají násobitele skóre ×1, ×2 a ×3.',
+      'Ovládání: klepněte na „Zapálit“ pro zapnutí tahu a znovu klepněte na „Vypnout motory“ pro jeho vypnutí; klepnutím na „Otočit doleva“ nebo „Otočit doprava“ změníte náklon pokaždé o 12° (rozsah −55° až 55°). Pohon spotřebovává palivo a po jeho vyčerpání již nelze znovu zapálit; kdykoli také můžete klepnout na „Restart“ a začít znovu.',
+      'Posouzení přistání: bezpečně přistanete pouze uvnitř zelené přistávací plochy, když rychlost klesání v okamžiku dotyku není vyšší než 22, vodorovná rychlost není vyšší než 14 a náklon není vyšší než 12°; náraz do členitého terénu, překročení rychlostních nebo náklonových limitů, vyletění z levé/pravé hranice nebo příliš vysoký let končí havárií. Skóre = 100 × násobitel plochy + jemnost + náklon + bonus za zbývající palivo.',
+    ],
+    ro: [
+      'Obiectiv: ghidează modulul lunar de la înălțime pentru a coborî lent pe o platformă de aterizare verde. Ecranul afișează altitudinea, viteza verticală, viteza orizontală, înclinarea și combustibilul; cele trei platforme de aterizare au multiplicatori de scor de ×1, ×2 și ×3.',
+      'Comenzi: apasă „Aprinde” pentru a porni propulsorul, apasă din nou „Oprește motoarele” pentru a-l opri; apasă „Rotește la stânga” sau „Rotește la dreapta” pentru a modifica înclinarea cu 12° de fiecare dată (interval −55° până la 55°). Propulsorul consumă combustibil, iar după ce combustibilul se termină nu mai poți aprinde din nou; poți apăsa oricând „Reia jocul” pentru a o lua de la capăt.',
+      'Verificarea aterizării: aterizezi în siguranță doar în interiorul unei platforme de aterizare verzi, cu viteza de coborâre în momentul atingerii de cel mult 22, viteza orizontală de cel mult 14 și înclinarea de cel mult 12°; lovirea terenului accidentat, depășirea limitelor de viteză sau de înclinare, ieșirea din limitele stânga/dreapta sau zburarea prea sus duc toate la prăbușire. Scor = 100 × multiplicatorul platformei + delicatețe + înclinare + bonus pentru combustibilul rămas.',
+    ],
+    fil: [
+      'Layunin: gabayan ang lunar lander pababa nang marahan sa berdeng landing pad. Ipinapakita ng screen ang altitud, patayong bilis, pahalang na bilis, pagkiling at gatong; ang tatlong landing pad ay may score multiplier na ×1, ×2 at ×3.',
+      'Kontrol: i-tap ang "Sindihan" para buksan ang thruster, at i-tap muli ang "Patayin ang makina" para isara ito; i-tap ang "Lumiko pakaliwa" o "Lumiko pakanan" para baguhin ang pagkiling nang 12° bawat tap (saklaw −55° hanggang 55°). Gumagamit ng gatong ang thruster, at kapag naubos ito ay hindi ka na makakasindi muli; maaari mo ring i-tap ang "Simulan muli" anumang oras para magsimulang muli.',
+      'Pagsusuri ng paglapag: ligtas na paglapag lamang kung nasa loob ka ng berdeng landing pad at sa sandali ng pagtama sa lupa ay hindi hihigit sa 22 ang bilis ng pagbaba, hindi hihigit sa 14 ang pahalang na bilis, at hindi hihigit sa 12° ang pagkiling; ang pagbangga sa magaspang na lupa, paglampas sa limitasyon ng bilis o pagkiling, paglabas sa kaliwa o kanang hangganan, o paglipad nang masyadong mataas ay magreresulta sa pagbagsak. Iskor = 100× multiplier ng landing pad + lambot + pagkiling + bonus sa natitirang gatong.',
+    ],
+    fa: [
+      'هدف: فرودگر ماه را از ارتفاع بالا آرام‌آرام روی سکوی فرود سبز بنشانید. صفحه ارتفاع، سرعت عمودی، سرعت افقی، شیب و سوخت را نشان می‌دهد؛ سه سکوی فرود ضریب امتیاز ×1، ×2 و ×3 دارند.',
+      'کنترل: برای روشن کردن پیشران دکمهٔ «روشن کردن» را بزنید و برای خاموش کردن آن دوباره «خاموش کردن» را بزنید؛ با زدن «چرخش به چپ» یا «چرخش به راست» هر بار زاویه 12° تغییر می‌کند (محدودهٔ −55° تا 55°). پیشران سوخت مصرف می‌کند و پس از تمام شدن سوخت دیگر نمی‌توانید آن را روشن کنید؛ هر زمان می‌توانید «شروع دوباره» را بزنید تا از نو شروع کنید.',
+      'بررسی فرود: فرود تنها وقتی ایمن است که داخل سکوی فرود سبز بنشینید و در لحظهٔ برخورد با زمین، سرعت نزول بیش از 22، سرعت افقی بیش از 14 و شیب بیش از 12° نباشد؛ برخورد با زمین ناهموار، عبور از حد مجاز سرعت یا شیب، خروج از مرز چپ یا راست، یا پرواز بیش از حد بالا همگی به سقوط می‌انجامد. امتیاز = 100× ضریب سکوی فرود + نرمی + شیب + پاداش سوخت باقی‌مانده.',
+    ],
+    ur: [
+      'مقصد: قمری لینڈر کو اونچائی سے آہستہ آہستہ نیچے لا کر سبز لینڈنگ پیڈ پر اتاریں۔ اسکرین اونچائی، عمودی رفتار، افقی رفتار، جھکاؤ اور ایندھن دکھاتی ہے؛ تینوں لینڈنگ پیڈ کے اسکور ضرب ×1، ×2 اور ×3 ہیں۔',
+      'کنٹرولز: تھرسٹر آن کرنے کے لیے «جلائیں» دبائیں، اسے بند کرنے کے لیے دوبارہ «بند کریں» دبائیں؛ «بائیں مڑیں» یا «دائیں مڑیں» دبانے سے ہر بار جھکاؤ 12° بدلتا ہے (حد −55° سے 55° تک)۔ تھرسٹر ایندھن استعمال کرتا ہے، ایندھن ختم ہونے پر دوبارہ جلانا ممکن نہیں؛ آپ کبھی بھی «دوبارہ شروع کریں» دبا کر نیا آغاز کر سکتے ہیں۔',
+      'لینڈنگ کا فیصلہ: لینڈنگ صرف اسی صورت میں محفوظ ہے جب آپ سبز لینڈنگ پیڈ کے اندر اتریں اور زمین سے ٹکرانے کے لمحے نیچے اترنے کی رفتار 22 سے زیادہ نہ ہو، افقی رفتار 14 سے زیادہ نہ ہو اور جھکاؤ 12° سے زیادہ نہ ہو؛ ناہموار زمین سے ٹکرانا، رفتار یا جھکاؤ کی حد سے تجاوز، بائیں یا دائیں حد سے باہر نکلنا یا بہت زیادہ اونچائی پر اڑنا سب تباہی کا سبب بنتے ہیں۔ اسکور = 100× لینڈنگ پیڈ ضرب + نرمی + جھکاؤ + بچے ہوئے ایندھن کا بونس۔',
+    ],
+    he: [
+      'מטרה: הובילו את נחתת הירח בנחיתה איטית מגובה רב אל כרית נחיתה ירוקה. המסך מציג גובה, מהירות אנכית, מהירות אופקית, הטיה ודלק; שלוש כריות הנחיתה מכפילות את הניקוד ב-×1, ×2 וב-×3.',
+      'שליטה: הקישו על "הצתה" כדי להפעיל את המנוע, הקישו שוב על "כיבוי מנועים" כדי לכבות אותו; הקישו על "סיבוב שמאלה" או "סיבוב ימינה" כדי לשנות את ההטיה ב-12° בכל הקשה (טווח −55° עד 55°). המנוע צורך דלק, וכשהדלק נגמר לא ניתן להצית שוב; אפשר להקיש על "התחלה מחדש" בכל עת כדי להתחיל מחדש.',
+      'בדיקת נחיתה: נחיתה תיחשב בטוחה רק אם תהיו בתוך כרית נחיתה ירוקה, ובעת הנגיעה בקרקע מהירות הירידה לא תעלה על 22, המהירות האופקית לא תעלה על 14 וההטיה לא תעלה על 12°; פגיעה בקרקע סלעית, חריגה ממגבלות המהירות או ההטיה, יציאה מהגבול השמאלי או הימני, או טיסה גבוהה מדי יגרמו להתרסקות. ניקוד = 100× מכפיל כרית הנחיתה + רכות + הטיה + בונוס דלק שנותר.',
+    ],
+    mr: [
+      'ध्येय: चंद्रलँडरला उंचीवरून हळूहळू खाली आणून हिरव्या लँडिंग पॅडवर उतरवा. स्क्रीनवर उंची, अनुलंब वेग, क्षैतिज वेग, झुकाव आणि इंधन दिसते; तीन लँडिंग पॅडचे गुण गुणक अनुक्रमे ×1, ×2 आणि ×3 आहेत.',
+      'नियंत्रणे: थ्रस्टर सुरू करण्यासाठी «प्रज्वलित करा» दाबा आणि तो बंद करण्यासाठी पुन्हा «बंद करा» दाबा; «डावीकडे वळा» किंवा «उजवीकडे वळा» दाबल्याने प्रत्येक वेळी झुकाव 12° ने बदलतो (श्रेणी −55° ते 55°). थ्रस्टर इंधन वापरतो, इंधन संपल्यावर पुन्हा प्रज्वलित करता येत नाही; तुम्ही कधीही «पुन्हा सुरू करा» दाबून नव्याने सुरुवात करू शकता.',
+      'लँडिंगचा निर्णय: तुम्ही हिरव्या लँडिंग पॅडच्या आत उतरलात आणि जमिनीला स्पर्श करताना खाली येण्याचा वेग 22 पेक्षा जास्त नसेल, क्षैतिज वेग 14 पेक्षा जास्त नसेल आणि झुकाव 12° पेक्षा जास्त नसेल तरच सुरक्षित लँडिंग होते; खडबडीत जमिनीवर आदळणे, वेग किंवा झुकाव मर्यादेपेक्षा जास्त होणे, डाव्या किंवा उजव्या सीमेबाहेर जाणे किंवा खूप उंच उडणे यामुळे विमान कोसळते. गुण = 100× लँडिंग पॅड गुणक + मऊपणा + झुकाव + शिल्लक इंधन बोनस.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

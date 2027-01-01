@@ -460,7 +460,7 @@ export class IconTint {
     case 'cantstop': return '#DDC4A3';
     case 'ur': return '#DDC7AD';
     case 'pyramid': return '#DCC2A0';
-    case 'gin_rummy': return '#E3C7A3'; case 'pylos': return '#E0D2BB'; case 'kamisado': return '#D1B292'; case 'hive': return '#F0D8B4'; case 'durak': return '#C5C3C2'; case 'dvonn': return '#DCC6B9';
+    case 'gin_rummy': return '#E3C7A3'; case 'pylos': return '#E0D2BB'; case 'kamisado': return '#D1B292'; case 'hive': return '#F0D8B4'; case 'durak': return '#C5C3C2'; case 'dvonn': return '#DCC6B9'; case 'lunar_lander': return '#606974';
       default: return IconTint.FALLBACK;
     }
   }

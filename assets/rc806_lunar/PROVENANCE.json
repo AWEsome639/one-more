@@ -1,0 +1,85 @@
+{
+ "round": 90,
+ "rc": "RC806",
+ "game": "#458 登月舱 Lunar Lander",
+ "verdict": "selected: hero emblem of a rounded silver moon capsule with a huge glowing golden porthole and antenna, orange-gold watercolor flame, glowing emerald-green landing ring with gold inner ring, large cream crescent moon wrapping behind against deep indigo-teal sky with warm gold stars; strongest 48 px silhouette and contrast (silver capsule + big gold window + orange flame + green ring + cream crescent), clearest lunar-lander read.",
+ "icon": {
+  "file": "gico_lunar_lander.png",
+  "bytes": 148431,
+  "sha256": "569330be66875b2294a680df2787c01802250444f554f5f15413d86603b1a380",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#606974",
+  "tint_method": "72 angles x radii 0.40/0.44/0.47 on the 256 RGBA icon (alpha>180), n=216"
+ },
+ "source": {
+  "raw": "out/art_rc806_icon/jobs/lunar_icon_c/lunar_icon_c.png",
+  "raw_bytes": 2846776,
+  "raw_sha256": "a7296ba1880c18e405d0803aaa5198dd10a36a0de7e709ef18da3d5ffd2b793c",
+  "src_1024": "assets/rc806_lunar/icon_src_1024.png",
+  "src_bytes": 1905669,
+  "src_sha256": "a3ff828cfe22511511c02cc300155098241d0e924976ca5a45aa57396ac34a25",
+  "mask": "raw alpha normalised to opaque (straight-alpha RGB kept, alpha dropped), then rounded-rectangle radius 224 mask at 4x supersampling (LANCZOS) -> icon_src_1024.png; resized LANCZOS to 256 RGBA gico_lunar.png (PNG optimize=True, no extra chunks: IHDR sRGB gAMA pHYs IDAT IEND)"
+ },
+ "candidates": [
+  {
+   "id": "lunar_icon_a",
+   "file": "out/art_rc806_icon/jobs/lunar_icon_a/lunar_icon_a.png",
+   "bytes": 2745628,
+   "sha256": "f934568b7355758de24f1f4c98a3ed8a3ce70afd3588a8961e341c4b6c56ed0f",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 84,
+   "selected": false,
+   "verdict": "runner-up: classic Apollo-style ivory/silver lunar module with golden window firing a golden-orange flame onto a glowing emerald ring pad on cratered moon, crescent moon and stars on indigo-violet watercolor sky; most technically detailed but busier at 48 px."
+  },
+  {
+   "id": "lunar_icon_b",
+   "file": "out/art_rc806_icon/jobs/lunar_icon_b/lunar_icon_b.png",
+   "bytes": 2818308,
+   "sha256": "1b0780cf7a0d3a51086b79602dfb3e77010acd814a0adabf7a3917d5f720d470",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 84,
+   "selected": false,
+   "verdict": "third: big friendly rounded silver lander with glowing gold-blue porthole, orange flame, green oval pad with three beacon glows, cream crescent and navy-violet sky; charming and readable, slightly less iconic silhouette than C."
+  },
+  {
+   "id": "lunar_icon_c",
+   "file": "out/art_rc806_icon/jobs/lunar_icon_c/lunar_icon_c.png",
+   "bytes": 2846776,
+   "sha256": "a7296ba1880c18e405d0803aaa5198dd10a36a0de7e709ef18da3d5ffd2b793c",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 92,
+   "selected": true,
+   "verdict": "selected: hero emblem of a rounded silver moon capsule with a huge glowing golden porthole and antenna, orange-gold watercolor flame, glowing emerald-green landing ring with gold inner ring, large cream crescent moon wrapping behind against deep indigo-teal sky with warm gold stars; strongest 48 px silhouette and contrast (silver capsule + big gold window + orange flame + green ring + cream crescent), clearest lunar-lander read."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli 2.40.2, @bytedance/doubao-cli scripts/run.cjs -C <jobdir> -p <prompt> --permission-mode always_allow --output-format json), 3 candidates launched in parallel by out/art_rc806_icon/pool.py with explicit Windows user env; attempt 1 succeeded for all three (84 s / 84 s / ~84 s); 1024x1024 PNG RGBA.",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic lunar landing arcade game, square composition. Centred, filling about two thirds of the square, a bold retro lunar landing capsule emblem: a rounded silver-white capsule with a dark navy porthole glowing bright golden, a small antenna on top, two curved landing legs with round feet, and a vivid orange-to-golden watercolor flame shooting down. Directly beneath the capsule sits a glowing emerald-green landing ring on pale grey cratered moon ground with a few pebbles. Behind the capsule, a large soft cream crescent moon curves around the right side against a deep indigo watercolor night sky with scattered warm gold stars and soft teal-violet clouds. Palette: silver-white, navy, glowing gold and orange, emerald green, cream, indigo; bold clean watercolor shapes with thick dark-ink rounded outlines, vintage space-age storybook game icon style. Strong readable silhouette at 48 px: silver capsule, orange flame, green ring. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Bold simple shapes with a clean 48 px silhouette filling about three quarters of the frame. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename lunar_icon_c.png. Work autonomously without asking questions. Save the final image file as D:/work/out/art_rc806_icon/jobs/lunar_icon_c/lunar_icon_c.png .",
+ "review": "Lead viewed all three full 1024 frames directly (read_image): no text, no letters, no digits, no watermark, no signature, no third-party characters or brands, no existing commercial product artwork, no human faces. Selected lunar_icon_c for hero silhouette, contrast and lunar-lander theme fit; make_icon.py regenerated 256 RGBA and tint (#606974, n=216); verify checks: bytes 148431, sha256 569330be..., IHDR 256x256 8-bit RGBA, chunks only IHDR/IDAT/IEND, corners alpha=0, centre alpha=255, alpha counts 2280/62324/932.",
+ "recipe": [
+  "1. Wrote out/art_rc806_icon/jobs.json (3 prompts A/B/C) and pool.py (adapted from art_rc804_icon) and launched the doubao CLI agents in parallel.",
+  "2. Each agent saved a 1024x1024 PNG in out/art_rc806_icon/jobs/<id>/<id>.png; jobs.json updated with dims/mode/bytes/sha256/elapsed.",
+  "3. Lead inspected the three images with read_image and picked lunar_icon_c.",
+  "4. Ran make_icon.py lunar_icon_c -> assets/rc806_lunar/icon_raw_1024.png (byte copy), icon_src_1024.png (alpha normalised + radius-224 rounded mask), entry/src/main/resources/base/media/gico_lunar.png (256 RGBA, 148,431 B), tint.txt (#606974, n=216), process_report.json.",
+  "5. IconTint.ets case 'lunar_lander' -> '#606974' (457 cases); GameIcons.ets case 'lunar_lander' -> gico_lunar_lander; GameRegistry 457 games (BOARD 56, CLASSIC 67)."
+ ],
+ "note": "Icon generated for RC806 (#458 登月舱 Lunar Lander, classic physics arcade): hand-painted watercolor hero emblem of a silver moon capsule with a large glowing golden porthole, orange-gold flame and glowing emerald-green landing ring under a big cream crescent moon, deep indigo-teal starry sky. Prompt forbade text/letters/numbers/watermark/logo/third-party brands and existing commercial product artwork. Files: assets/rc806_lunar/{icon_raw_1024.png, icon_src_1024.png, PROVENANCE.json}; entry/src/main/resources/base/media/gico_lunar.png."
+}

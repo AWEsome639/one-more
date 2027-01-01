@@ -268,6 +268,7 @@ import { GKamisado } from '../games/GKamisado';
 import { GHive } from '../games/GHive';
 import { GDurak } from '../games/GDurak';
 import { GDvon } from '../games/GDvon';
+import { GLunar } from '../games/GLunar';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -3175,6 +3176,8 @@ struct GameHost {
           GDurak({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
         } else if (this.gameId === 'dvonn') {
           GDvon({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+        } else if (this.gameId === 'lunar_lander') {
+          GLunar({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'gin_rummy') {
             GGinRummy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'pyramid') {
