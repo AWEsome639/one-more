@@ -1,0 +1,10 @@
+{
+ "id": "seega",
+ "kind": "original procedural raster icon (PIL)",
+ "script": "assets/rc818_seega/gen_icon_seega.py",
+ "seed": 818460,
+ "size": "256x256 RGBA PNG",
+ "bytes": 30218,
+ "sha256": "f77f423368c42095a2f3dbc03072df409fa1163bf6c074f88169af5821057f1f",
+ "notes": "original drawing generated for One More RC818; no third-party imagery or text"
+}
