@@ -549,11 +549,13 @@ export default class EntryAbility extends UIAbility {
 
   onForeground(): void {
     // Ability has brought to foreground
+    AppStorage.setOrCreate<boolean>('appForeground', true);
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onForeground');
   }
 
   onBackground(): void {
     // Ability has back to background
+    AppStorage.setOrCreate<boolean>('appForeground', false);
     // ★ 2026-11-08：切后台时把当前界面模式落盘（用户刚在大字/简约之间切过就靠这一下）
     this.saveUiMode();
     this.saveViewTune();   // ★ RC763：显示大小 / 色温兜底

@@ -212,6 +212,7 @@ struct Index {
    *   @Entry 的 onPageShow 是有效的，在这里补一次；写入 AppStorage 后卡片（@StorageProp）自动刷新。
    */
   onPageShow(): void {
+    AppStorage.setOrCreate<boolean>('homeVisible', true);
     try {
       const ids: string[] = [];
       for (let i = 0; i < GAMES.length; i++) {
@@ -223,7 +224,16 @@ struct Index {
     }
   }
 
+  onPageHide(): void {
+    // ★ RC807：被游戏页 / 指南页覆盖（router.pushUrl）时首页不可见 → 陀螺仪暂停
+    AppStorage.setOrCreate<boolean>('homeVisible', false);
+  }
+
   aboutToAppear(): void {
+    // ★ RC807：发布首页可见性 / 前后台 / 当前 Tab（陀螺仪据此暂停物理与传感器）
+    AppStorage.setOrCreate<boolean>('homeVisible', true);
+    AppStorage.setOrCreate<boolean>('appForeground', true);
+    AppStorage.setOrCreate<number>('curTab', this.current);
     try { LanSelfTest.run(); } catch (e) { console.log('LAN self-test skipped'); }
     try { Commentary.selftest(); } catch (e) { console.log('commentary self-test skipped'); }
     Ambient.probe(getContext(this) as common.UIAbilityContext).catch(() => {});

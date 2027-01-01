@@ -1016,7 +1016,8 @@ export struct GamesTab {
   private effLayout(): string {
     const dep: number = this.homeLayoutId.length + this.layoutRev + this.forcedHomeLayout.length;
     if (dep < 0) { return 'list'; }
-    if (Bp.isWatch() || Bp.tinyScreen()) { return 'list'; }
+    // RC807：手表 / 极小屏 / 电视（无触摸陀螺仪不可用）回退竖列
+    if (Bp.isWatch() || Bp.tinyScreen() || Tv.on()) { return 'list'; }
     return HomeLayout.current();
   }
 

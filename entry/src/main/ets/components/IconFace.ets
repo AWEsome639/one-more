@@ -104,9 +104,10 @@ export struct IconFace {
     return IconForm.radiusForSize(this.side, this.form());
   }
 
-  /** 果冻形态的软糖圆角（大圆角 → 圆润 blob） */
-  private blobR(): number {
-    return Math.round(this.side * 0.46);
+  /** 果冻形态的软糖圆角（RC807：不对称四角，走 IconForm.jellyRadii 统一规格） */
+  private corner(): BorderRadiuses {
+    const r: number[] = IconForm.jellyRadii(this.side);
+    return { topLeft: r[0], topRight: r[1], bottomRight: r[2], bottomLeft: r[3] };
   }
 
   private innerSize(): number {
@@ -184,7 +185,7 @@ export struct IconFace {
           .width(this.side)
           .height(this.side)
           .backgroundColor(this.tint())
-          .borderRadius(this.blobR())
+          .borderRadius(this.corner())
         // ② 图标（缩到 88%，露出软糖边）
         Image(this.art())
           .width(this.innerSize())
@@ -215,7 +216,7 @@ export struct IconFace {
           .height(this.side)
           .backgroundColor('#00000000')
           .border({ width: 1.5, color: '#66FFFFFF' })
-          .borderRadius(this.blobR())
+          .borderRadius(this.corner())
           .hitTestBehavior(HitTestMode.None)
       } else {
         if (!this.isClassic()) {

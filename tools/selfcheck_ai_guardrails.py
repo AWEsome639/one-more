@@ -2279,7 +2279,7 @@ def main():
         "static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity'];" in rc770_hl and "AppStorage.get<string>('forcedHomeLayout')" in rc770_hl and "AppStorage.setOrCreate<number>('layoutRev', HomeLayout.rev() + 1);" in rc770_hl and 'static isField(id: string): boolean {' in rc770_hl,
         "static readonly IDS: string[] = ['follow', 'classic', 'sharp', 'pill', 'seal', 'jelly'];" in rc770_if and "if (c === 'follow') {" in rc770_if and "if (s === 'sharp' || s === 'pill' || s === 'seal') {" in rc770_if and 'static jellyRadii(size: number): number[] {' in rc770_if,
         rc770_it.count("case '") >= 441 and "static readonly FALLBACK: string = '#6466F1';" in rc770_it,
-        'setup(count: number, trayW: number, trayH: number, tokenSize: number, jelly: boolean): void {' in rc770_tp and 'step(dtIn: number, gx: number, gy: number): void {' in rc770_tp and 'const push: number = ov * soft * 0.5;' in rc770_tp and 'const jt: number = -vt * stick * 0.5;' in rc770_tp and 'if (av > this.imp[i]) { this.imp[i] = av; }' in rc770_tp and 'export class LaneSource implements IDataSource {' in rc770_ls and 'onDataReloaded();' in rc770_ls,
+        'setup(count: number, trayW: number, trayH: number, tokenSize: number, jelly: boolean): void {' in rc770_tp and 'step(dtIn: number, gx: number, gy: number): void {' in rc770_tp and 'const corr: number = ov * 0.5 * soft;' in rc770_tp and 'const keepV: number = this.jellyMode ? 0.72 : 0.86;' in rc770_tp and 'if (av > this.imp[i]) { this.imp[i] = av; this.impAxis[i] = axis; }' in rc770_tp and 'export class LaneSource implements IDataSource {' in rc770_ls and 'onDataReloaded();' in rc770_ls,
         'export struct IconFace {' in rc770_face and "@Prop gid: string = '';" in rc770_face and '@Prop side: number = 56;' in rc770_face and 'if (!this.breathe) {' in rc770_face and 'if (this.isJelly()) {' in rc770_face and '.animation({ duration: 360, curve: curves.springMotion(0.26, 0.58) })' in rc770_face,
         "import { IconFace } from './IconFace';" in rc770_cm and 'IconFace({ gid: this.meta.id, side: 56 })' in rc770_cm,
         'export struct HoneycombField' in rc770_hf and 'export struct GravityField' in rc770_hf and '@Observed\nexport class TiltBody {' in rc770_hf and "@Track id: string = '';" in rc770_hf and "private builtKey: string = '';" in rc770_hf and 'private key: string' not in rc770_hf.split('export struct GravityField')[1],
@@ -2291,7 +2291,7 @@ def main():
         rc770_mod.count('"name": "ohos.permission.') == 3 and 'ohos.permission.ACCELEROMETER' not in rc770_mod and 'ohos.permission.GYROSCOPE' not in rc770_mod,
         rc770_extra_ok,
     ))
-    checks.append(('RC770 home layout modes x icon forms: HomeLayout IDS list/lanes/honeycomb/gravity + forcedHomeLayout + layoutRev; IconForm IDS follow/classic/sharp/pill/seal/jelly + follow->ShapeStyle + jellyRadii; IconTint 439 cases; TiltPhysics soft-disc step (push/jt/imp) + LaneSource IDataSource; IconFace gid/side (not id/size) + breathe timer gate + jelly branches + springMotion; Common GameCard->IconFace(gid,side); HomeFields HoneycombField/GravityField/TiltBody @Track id + builtKey (no key prop) + GRAVITY on/off + PanGesture + lightweight jelly token; GamesTab effLayout + 3 fields; SettingsTab homeLayoutPicker/iconFormPicker + pickLayout/pickIconForm + saveHomeLayout/saveIconForm; ProgressStore savers + reset keeps; EntryAbility --ps layout/iconForm/tilt + restore; module.json5 still exactly 3 permissions, none ACCELEROMETER/GYROSCOPE (GRAVITY permission-free); 13 new I18n keys x 30 langs', rc770_ok))
+    checks.append(('RC770 home layout modes x icon forms: HomeLayout IDS list/lanes/honeycomb/gravity + forcedHomeLayout + layoutRev; IconForm IDS follow/classic/sharp/pill/seal/jelly + follow->ShapeStyle + jellyRadii; IconTint 439 cases; TiltPhysics PBD step (corr/keepV/imp) + LaneSource IDataSource; IconFace gid/side (not id/size) + breathe timer gate + jelly branches + springMotion; Common GameCard->IconFace(gid,side); HomeFields HoneycombField/GravityField/TiltBody @Track id + builtKey (no key prop) + GRAVITY on/off + PanGesture + lightweight jelly token; GamesTab effLayout + 3 fields; SettingsTab homeLayoutPicker/iconFormPicker + pickLayout/pickIconForm + saveHomeLayout/saveIconForm; ProgressStore savers + reset keeps; EntryAbility --ps layout/iconForm/tilt + restore; module.json5 still exactly 3 permissions, none ACCELEROMETER/GYROSCOPE (GRAVITY permission-free); 13 new I18n keys x 30 langs', rc770_ok))
 
     # RC771: 奥森「只要可能放图片的地方，都要放噢~」——设置页卡片标题行 8 处 emoji → 豆包原创位图（6 新 + 2 复用）；首页/游戏卡片 🔥🎲🎛️🔍🏆 → 既有 ui_* 位图
     rc771_comp = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components')
@@ -3096,6 +3096,53 @@ def main():
     rc806_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc806_how)) >= 457 and len(re.findall(r'^    [a-z-]+: \[', rc806_hb, re.M)) == 31 and len(re.findall(r"^      '", rc806_hb, re.M)) == 93 and all(('\n    ' + x + ': [') in rc806_hb for x in rc806_hlangs) and '目标：驾驶登月舱从高空缓缓降落在绿色着陆坪上' in rc806_hb and '操作：点「点火」开启推进器' in rc806_hb and '着陆判定：只有落在绿色着陆坪内' in rc806_hb
     rc806_ok = rc806_icon_ok and rc806_reg_ok and rc806_wire_ok and rc806_engine_ok and rc806_i18n_ok and rc806_gi_ok and rc806_how_ok
     checks.append(('RC806 new game #458 Lunar Lander 登月舱 (CLASSIC 66->67; 457 games / 32 languages): original ArkTS single-player physics arcade (dt 0.05 deterministic Euler; gravity 28, thrust 72 along nose, burn 10/s; rotate +/-12 deg clamped +/-55; ignite/cut toggle; pads x 110-200 x1, 430-540 x2, 760-870 x3; safe landing inside pad with down speed<=22, |vx|<=14, |angle|<=12; crash reasons speed/drift/angle/terrain/bounds; score 100*mult + softness + tilt + fuel bonus; diff fuel 140/110/80; LUNARTEST t1..t8, logs LUNAR_START/THRUST/ROT/LAND/CRASH/RESULT; 23 new DICT keys x 31 columns + 3 HowTo paragraphs x 31 langs (93 paras) + I18n lunar_lander name/tagline 2 rows; icon gico_lunar_lander.png 148431 B sha256 569330be...a380 tint #606974 round 90 RC806 lunar_icon_c; GATES + selfcheck', rc806_ok))
+
+    # RC807: 精打磨 · 陀螺仪×果冻 —— 固定步长 PBD 物理 / 休眠 / 生命周期暂停 / 最近中心触摸 / 果冻规格统一
+    rc807_ets = os.path.join(ROOT, 'entry', 'src', 'main', 'ets')
+    rc807_tp = io.open(os.path.join(rc807_ets, 'core', 'TiltPhysics.ets'), encoding='utf-8').read()
+    rc807_hf = io.open(os.path.join(rc807_ets, 'components', 'HomeFields.ets'), encoding='utf-8').read()
+    rc807_if = io.open(os.path.join(rc807_ets, 'core', 'IconForm.ets'), encoding='utf-8').read()
+    rc807_face = io.open(os.path.join(rc807_ets, 'components', 'IconFace.ets'), encoding='utf-8').read()
+    rc807_st = io.open(os.path.join(rc807_ets, 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+    rc807_ix = io.open(os.path.join(rc807_ets, 'pages', 'Index.ets'), encoding='utf-8').read()
+    rc807_ea = io.open(os.path.join(rc807_ets, 'entryability', 'EntryAbility.ets'), encoding='utf-8').read()
+    rc807_gt = io.open(os.path.join(rc807_ets, 'components', 'GamesTab.ets'), encoding='utf-8').read()
+    rc807_it = io.open(os.path.join(rc807_ets, 'core', 'IconTint.ets'), encoding='utf-8').read()
+    rc807_test = io.open(os.path.join(ROOT, 'tools', 'tilt_selftest.cjs'), encoding='utf-8').read()
+    rc807_gate = io.open(os.path.join(ROOT, 'tools', 'check_tilt_selftest.py'), encoding='utf-8').read()
+    rc807_ca = io.open(os.path.join(ROOT, 'tools', 'check_all.py'), encoding='utf-8').read()
+    rc807_tp_ok = all(x in rc807_tp for x in [
+        'const TP_H: number = 1 / 120;', 'const TP_ITER: number = 12;', 'const TP_MAX_SUB: number = 14;',
+        'static tokenFor(count: number, w: number, h: number): number {', 'private substep(h: number, ux: number, uy: number): void {',
+        'this.r = this.token * 0.47;', 'const TP_WALL_PAD: number = 1.34;', 'const TP_SCATTER_PAD: number = 1.07;',
+        'const keepV: number = this.jellyMode ? 0.72 : 0.86;', 'this.sleeping = true;', 'const corr: number = ov * 0.5 * soft;',
+        'this.touched[i] = 1;', 'this.prevX[i] = this.x[i];', 'if (ddx * ddx + ddy * ddy > 0.0016) {',
+    ])
+    rc807_hf_ok = all(x in rc807_hf for x in [
+        "@StorageProp('curTab') @Watch('onActiveChange') private curTabNo: number = 0;",
+        "@StorageProp('homeVisible') @Watch('onActiveChange') private homeVisible: boolean = true;",
+        "@StorageProp('appForeground') @Watch('onActiveChange') private appForeground: boolean = true;",
+        'private canRun(): boolean {', 'private syncActive(reason: string): void {',
+        'for (let k = 0; k < old.length; k++) {', 'if (old[k].id === id) {',
+        'private beginPress(tx: number, ty: number): void {', 'const hitR: number = Math.max(30, half + 12);',
+        'this.slow = 0.15;', 'TiltTouchGuard.lastTouch', 'accessibilityText(this.name())',
+        'private corner(): BorderRadiuses {', 'IconForm.jellyRadii(this.side)', 'zIndex(this.body.z)',
+        '@Track pressed: boolean = false;', '@Track z: number = 0;',
+        'TILT_SETUP', 'TILT_SLEEP', 'TILT_STAT', 'TILT_PRESS', 'TILT_VIS',
+        'IconFace({ gid: this.body.id, side: this.side, breathe: false })',
+    ])
+    rc807_ui_ok = all((
+        'IconForm.jellyRadii(this.side)' in rc807_face and 'private corner(): BorderRadiuses {' in rc807_face and 'blobR(' not in rc807_face and 'blobR(' not in rc807_hf,
+        'IconForm.jellyRadii(22)[0]' in rc807_st and 'return Math.round(size * 0.46);' in rc807_if and 'jellyRadii(size: number): number[] {' in rc807_if,
+        "AppStorage.setOrCreate<boolean>('homeVisible', true);" in rc807_ix and 'onPageHide(): void {' in rc807_ix and "AppStorage.setOrCreate<boolean>('homeVisible', false);" in rc807_ix,
+        "AppStorage.setOrCreate<boolean>('appForeground', true);" in rc807_ea and "AppStorage.setOrCreate<boolean>('appForeground', false);" in rc807_ea,
+        'Bp.isWatch() || Bp.tinyScreen() || Tv.on()' in rc807_gt,
+        '457 款全部有值' in rc807_it,
+    ))
+    rc807_test_ok = all(x in rc807_test for x in ['TILT_SELFTEST', 'T2 settle_', 'T4 framerate_independent', 'T5 area_preserve_overshoot_resleep', 'T6 wake_on_gravity_change', 'T8 sleep_idle', 'T9 perf_457_10s'])
+    rc807_gate_ok = 'TILT_SELFTEST PASS' in rc807_gate and 'tools/tilt_selftest.cjs' in rc807_gate and "('陀螺仪物理', ['tools/check_tilt_selftest.py'])" in rc807_ca
+    rc807_ok = rc807_tp_ok and rc807_hf_ok and rc807_ui_ok and rc807_test_ok and rc807_gate_ok
+    checks.append(('RC807 polish gyroscope x jelly: TiltPhysics fixed 1/120s PBD (12 iterations, scatter pad 1.07 + jitter, r=0.47*token, wall pad 1.34, keepV jelly 0.72/solid 0.86, sleeping + gravity-direction wake, area-preserving spring squash, tokenFor 12..46) + tools/tilt_selftest.cjs (12 assertions) + gate 52; GravityField active lifecycle (curTab/homeVisible/appForeground -> bindSensor/startLoop pause) + TiltBody reuse by id (resize/filter no longer freezes) + nearest-centre press >=30vp with 0.15x slow, name capsule, z lift, guard; jelly spec unified via IconForm.jellyRadii in IconFace/TiltToken/Settings preview (radiusForSize jelly 0.46); Index onPageShow/onPageHide homeVisible + EntryAbility appForeground; Tv fallback list; no new i18n keys', rc807_ok))
 
     ok = all(v for _, v in checks)
     for label, passed in checks:

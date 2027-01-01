@@ -12,8 +12,8 @@
  *   pill    胶囊圆润：正圆（50% 圆角）
  *   seal    方印雅致：小圆角方形（14%）+ 内描边印框
  *   jelly   果冻 Q 弹：软糖般的果冻形态 —— 发光高光 + 内透渐变 + 不对称大圆角软糖轮廓，
- *           持续 Q 弹缩放（duang duang）、按下挤压回弹；相邻布局里会「贴合在一起」
- *           （蜂窝/陀螺仪/横列的格子间距收紧，陀螺仪里碰撞带黏性 + 挤压形变）
+ *           持续 Q 弹缩放（duang duang）、按下挤压回弹；陀螺仪里碰撞带黏性/高摩擦并允许贴边堆叠
+ *           （其余布局维持既有网格间距；RC807 统一 jellyRadii 到 IconFace / 陀螺仪轻量果冻 / 设置预览）
  *
  * 实现：图标是 56vp PNG 位图（gico_<id>.png，多数自带圆角底色、少数不透明满幅）。
  *   非 classic 形态 → 先画一层「同色底板」（颜色由 IconTint 从该 PNG 环状采样得到，避免露出接缝），
@@ -99,7 +99,8 @@ export class IconForm {
       return Math.max(3, Math.round(size * 0.14));
     }
     if (m === 'jelly') {
-      return Math.round(size * 0.48);
+      // 果冻实际用不对称四角（见 jellyRadii）；这里给单一半径兜底值，与左上角一致
+      return Math.round(size * 0.46);
     }
     return Math.round(size * 0.24);
   }

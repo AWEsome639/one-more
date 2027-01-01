@@ -2737,7 +2737,7 @@ build() {
           Column()
             .width(22).height(22)
             .backgroundColor(this.iconForm === o.id ? Accent.inkOn(this.accentColor()) : this.accentColor())
-            .borderRadius({ topLeft: 10, topRight: 12, bottomRight: 11, bottomLeft: 12 })
+            .borderRadius({ topLeft: IconForm.jellyRadii(22)[0], topRight: IconForm.jellyRadii(22)[1], bottomRight: IconForm.jellyRadii(22)[2], bottomLeft: IconForm.jellyRadii(22)[3] })
           Column()
             .width(7).height(3).borderRadius(2)
             .backgroundColor('#88FFFFFF')
