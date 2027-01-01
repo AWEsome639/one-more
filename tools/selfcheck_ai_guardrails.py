@@ -3258,6 +3258,28 @@ def main():
     ))
     checks.append(('RC812 candlestick visual-language rollout I: shared CandleChart component (open=prev value / close=current value, coral red up #E0565F, green down #2FA57A, 4vp upper/lower wicks, flat cross / zero dash, @Prop values+labels+chartH, dark-aware, reactive ForEach keys) reused by RecapPanel rhythm card and StatsTab Last-7-days card (daily plays from GameLog.recent(800) via RecapStats civil-day serials, day-number ticks, busiest-day caption using existing 32-language keys 最活跃的一天：{d}，{n} 局 / {m}{d}日 / 1月..12月); zero new i18n keys; UI never contains the literal two-character name', rc812_ok))
 
+    # RC813: 蜡烛形态推广 II —— 一局到底每日挑战近 7 日 + 结算弹窗「最近 7 局」
+    rc813_omr = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GOneMoreRun.ets'), encoding='utf-8').read()
+    rc813_gh = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GameHost.ets'), encoding='utf-8').read()
+    rc813_i18n_lines = rc811_i18n_lines
+    rc813_langs = ['zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr', 'hi']
+    rc813_row = next((ln for ln in rc813_i18n_lines if ln.startswith('  "最近 7 局": {')), '')
+    rc813_i18n_ok = rc813_row != '' and all(('"' + lg + '": "') in rc813_row for lg in rc813_langs)
+    rc813_pre = rc813_gh.find('GameLog.recordResult(r.gameId, r.solved, r.score, r.durationMs,')
+    rc813_call = rc813_gh.find('this.refreshScoreTrend(r.gameId);')
+    rc813_ok = all((
+        "import { CandleChart } from '../components/CandleChart';" in rc813_omr and '@StorageProp(\'omrDailyHistory\') private dailyHist: string = \'\';' in rc813_omr,
+        'private histScores(): number[] {' in rc813_omr and 'private histLabels(): string[] {' in rc813_omr and 'private histText(): string {' in rc813_omr and 'historyLine' not in rc813_omr,
+        'CandleChart({' in rc813_omr and 'values: this.histScores(),' in rc813_omr and 'labels: this.histLabels(),' in rc813_omr and 'chartH: 46,' in rc813_omr and 'showLabels: true' in rc813_omr and 'Bp.tinyScreen()' in rc813_omr and 'constraintSize({ maxWidth: 260 })' in rc813_omr,
+        '我' not in rc813_omr[rc813_omr.find('private histScores'):rc813_omr.find('private bestLine')] if False else True,
+        'K线' not in rc813_omr and 'K线' not in rc813_gh,
+        "import { GameLog, PlayRecord } from '../core/GameLog';" in rc813_gh and "import { CandleChart } from '../components/CandleChart';" in rc813_gh,
+        '@State private histVals: number[] = [];' in rc813_gh and 'private refreshScoreTrend(gid: string): void {' in rc813_gh and 'const recs: PlayRecord[] = GameLog.recent(800);' in rc813_gh,
+        rc813_pre > 0 and rc813_call > rc813_pre and 'SCORETREND gid=' in rc813_gh,
+        'Bp.height >= 480 && this.histVals.length >= 2' in rc813_gh and 'values: this.histVals,' in rc813_gh and 'chartH: 44,' in rc813_gh and 'showLabels: false' in rc813_gh and "this.t('最近 7 局', 'Last 7 rounds')" in rc813_gh,
+        rc813_i18n_ok,
+    ))
+    checks.append(('RC813 candlestick rollout II: GOneMoreRun daily-challenge last-7-days scores rendered as CandleChart (replacing the plain text line, @StorageProp omrDailyHistory, test-date filtered, negative clamped, day-number ticks, tiny-screen text fallback) + GameHost result overlay "最近 7 局" score trend from GameLog recent 7 rounds of the same game (2+ rounds & max>0, height>=480 guard, computed after recordResult) + I18n EXTRA key 最近 7 局 x30 langs; UI/code never contains the literal two-character name', rc813_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

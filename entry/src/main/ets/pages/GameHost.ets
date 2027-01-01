@@ -30,12 +30,13 @@ import { IconPress, RollingNumber } from '../core/MotionKit';
 import { GAMES, findGame, GameMeta, GameResult, difficultyFactor, displayTagline, displayName } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
 // ★★★ 2026-10-23 路线 E：每局结束记一条游玩记录
-import { GameLog } from '../core/GameLog';
+import { GameLog, PlayRecord } from '../core/GameLog';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { Haptics } from '../core/Haptics';
 import { Back } from '../core/Back';
 import { SparkBurst } from '../components/SparkBurst';
+import { CandleChart } from '../components/CandleChart';
 import { GameDiff } from '../core/GameDiff';
 import { AppClock } from '../core/AppClock';
 import { ViewTune } from '../core/ViewTune';
@@ -651,6 +652,8 @@ struct GameHost {
   @State lastGain: number = 0;
   /** ★ 本局新解锁的成就（结算面板要展示并庆祝） */
   @State newAch: string[] = [];
+  /** RC813：这款游戏最近 ≤7 局得分（旧→新）—— 结算弹窗蜡烛走势；空 = 不画 */
+  @State private histVals: number[] = [];
 
   /** 成就 id → 本地化名称（此前结算里直接显示 first_play 这种内部 id） */
   private achTitle(id: string): string {
@@ -981,6 +984,8 @@ struct GameHost {
         r.gameId, err.message);
     }
     this.finished = true;      // ★ 路线 E：已结算，退出时不再补记
+    // RC813：结算弹窗的「最近 7 局」蜡烛（必须在 GameLog.recordResult 之后：本局已入日志）
+    this.refreshScoreTrend(r.gameId);
     // ★★★ 2026-10-29（项目 D ④）：**结算的瞬间必须听得出来成败**
     //   和下面那段触感同源：通关 → win，没通关 → lose
     //   （Sound 内部已判 soundOn 开关 + try/catch，这里不用再兜）
@@ -1288,6 +1293,32 @@ struct GameHost {
 
   private iconSize(): number {
     return Bp.narrowHeight() ? 30 : 44;
+  }
+
+  /** RC813：算「这款游戏最近 ≤7 局得分」（旧→新，来自本机 GameLog）—— 结算弹窗里的蜡烛走势：
+   *  open = 上一局得分、close = 本局得分；奥森 2027-01-01：图表统一蜡烛形态，界面不写那两个字。
+   *   · 少于 2 局 ⇒ 还没有走势，不画（首局只显示数字）
+   *   · 7 局全是 0 分（不以分数计的游戏）⇒ 不画，避免一排零蜡烛
+   *   · 负分钳 0（组件按非负几何）；只看当前 gameId 的记录；必须在 GameLog.recordResult 之后调。 */
+  private refreshScoreTrend(gid: string): void {
+    const recs: PlayRecord[] = GameLog.recent(800);
+    const all: number[] = [];
+    for (let i = 0; i < recs.length; i++) {
+      if (recs[i].g === gid) {
+        let v: number = recs[i].s || 0;
+        if (v < 0) { v = 0; }
+        all.push(v);
+      }
+    }
+    const from: number = all.length > 7 ? all.length - 7 : 0;
+    const take: number[] = [];
+    let mx: number = 0;
+    for (let i = from; i < all.length; i++) {
+      take.push(all[i]);
+      if (all[i] > mx) { mx = all[i]; }
+    }
+    this.histVals = (take.length >= 2 && mx > 0) ? take : [];
+    console.info('SCORETREND gid=' + gid + ' n=' + this.histVals.length + ' max=' + mx);
   }
 
   /** ★ 2026-11-08 复数透传（与 StatsTab/Common 同一口径）：
@@ -4379,6 +4410,28 @@ struct GameHost {
             .opacity(this.pop ? 1 : 0)
             .translate({ y: this.pop ? 0 : 8 })
             .animation({ duration: Motion.base, curve: Motion.spring(), delay: 200 })
+          }
+          // RC813：结算弹窗 · 这款游戏最近 7 局得分蜡烛（奥森 2027-01-01：图表统一蜡烛形态，界面不写那两个字）
+          //   · 只看高度（Bp.height ≥ 480）与数据：矮屏/手表（高 < 420）与 420–479 的窄窗保持原布局（233 那笔高度账不变）；
+          //     宽度 < 460 的竖屏手机照常显示（卡片宽度自适应，图表 maxWidth 300）
+          //   · 数据：本机日志该游戏最近 ≤7 局得分（旧→新），open=上一局 close=本局；没有 2 局以上或全是 0 分不出现
+          if (Bp.height >= 480 && this.histVals.length >= 2) {
+            Column({ space: 3 }) {
+              Text(this.t('最近 7 局', 'Last 7 rounds'))
+                .fontSize(FontSize.xxs)
+                .fontColor(this.theme().inkFaint)
+              CandleChart({
+                values: this.histVals,
+                chartH: 44,
+                spacing: 4,
+                showLabels: false
+              })
+            }
+            .width('100%')
+            .constraintSize({ maxWidth: 300 })
+            .opacity(this.pop ? 1 : 0)
+            .translate({ y: this.pop ? 0 : 8 })
+            .animation({ duration: Motion.base, curve: Motion.spring(), delay: 180 })
           }
           // ★★★ 2026-11-07（体验升级点 Top 2）：**结算的第三个出口「下一款」**
           //   355 款合集里，玩完一局最常见的下一步是"接着玩"；原来只有「再来一局」

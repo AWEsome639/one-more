@@ -18,6 +18,8 @@ import { Skin } from '../core/Skin';
 import { ProgressStore } from '../core/ProgressStore';
 import { AppClock } from '../core/AppClock';
 import { LanRace } from '../core/LanRace';
+import { Digits } from '../core/I18n';
+import { CandleChart } from '../components/CandleChart';
 
 const KIND_REFLEX: number = 0;
 const KIND_MEMORY: number = 1;
@@ -66,6 +68,8 @@ export struct GOneMoreRun {
   @State private daily: boolean = false;
   @State private dailyBest: number = 0;
   @State private mod: number = 0;
+  /** RC813：近 7 日挑战记录（day:score 逗号串）—— @StorageProp 让跑完每日挑战后蜡烛立刻重绘 */
+  @StorageProp('omrDailyHistory') private dailyHist: string = '';
 
   private timer: number = -1;
   private tickMs: number = 100;
@@ -429,6 +433,12 @@ LanRace.noteDone();
     ProgressStore.saveOmrDaily('19990101', 7);
     if (ProgressStore.omrDailyBest('19990101') !== 7) { ok = false; }
     if (ProgressStore.omrDailyHistory().indexOf('19990101:7') < 0) { ok = false; }
+    // RC813：近 7 日蜡烛解析 —— 自测日期过滤、负分钳 0、日号刻度与分数一一对齐
+    ProgressStore.restoreOmrHistory('20261230:120,20261231:240,20270101:-5,19990101:7');
+    const cs: number[] = this.histScores();
+    const cl: string[] = this.histLabels();
+    if (cs.length !== 3 || cs[0] !== 120 || cs[1] !== 240 || cs[2] !== 0) { ok = false; }
+    if (cl.length !== 3 || cl[0] !== '30' || cl[1] !== '31' || cl[2] !== '1') { ok = false; }
     ProgressStore.restoreOmrDaily(dSave, parseInt(sSave, 10) || 0);
     ProgressStore.restoreOmrHistory(hSave);
     // 节奏：进关处于等待拍点，点太早判负
@@ -469,22 +479,54 @@ LanRace.noteDone();
     return TG('标准跑');
   }
 
-  private historyLine(): string {
-    const raw: string = ProgressStore.omrDailyHistory();
-    if (raw.length === 0) { return ''; }
+  /** RC813：近 7 日挑战记录 → 蜡烛走势数据（奥森 2027-01-01：图表统一蜡烛形态，界面不写那两个字）。
+   *  来源 ProgressStore 'omrDailyHistory' = "20261230:120,20261231:240"（旧→新，最新一天在最后）。
+   *  每天一根：open = 前一天分数（首日 0）、close = 当天分数；过滤自测写的 1999 日期；
+   *  分数钳到 ≥0（组件几何按非负值算）；空 = 不画。 */
+  private histScores(): number[] {
+    const out: number[] = [];
+    const raw: string = this.dailyHist;
+    if (raw.length === 0) { return out; }
     const parts: string[] = raw.split(',');
-    const vals: string[] = [];
     for (let i = 0; i < parts.length; i++) {
       const idx: number = parts[i].indexOf(':');
       if (idx > 0) {
         const day: string = parts[i].substring(0, idx);
         // 自测用 19990101 写历史，展示时过滤掉测试日期
         if (parseInt(day.substring(0, 4), 10) >= 2000) {
-          vals.push(parts[i].substring(idx + 1));
+          let v: number = parseInt(parts[i].substring(idx + 1), 10) || 0;
+          if (v < 0) { v = 0; }
+          out.push(v);
         }
       }
     }
-    return TG('近7日') + ' ' + vals.join(' · ');
+    return out;
+  }
+
+  /** 蜡烛刻度 = 每天记录的日号（与 histScores 一一对齐，本语数字） */
+  private histLabels(): string[] {
+    const out: string[] = [];
+    const raw: string = this.dailyHist;
+    if (raw.length === 0) { return out; }
+    const parts: string[] = raw.split(',');
+    for (let i = 0; i < parts.length; i++) {
+      const idx: number = parts[i].indexOf(':');
+      if (idx > 0) {
+        const day: string = parts[i].substring(0, idx);
+        if (parseInt(day.substring(0, 4), 10) >= 2000 && day.length >= 8) {
+          out.push(Digits(String(parseInt(day.substring(6, 8), 10)), this.langCode));
+        }
+      }
+    }
+    return out;
+  }
+
+  /** 极小屏（高 <340vp）兜底的一行数字摘要（不占蜡烛高度；手机/折叠/平板都画蜡烛） */
+  private histText(): string {
+    const vals: number[] = this.histScores();
+    const ss: string[] = [];
+    for (let i = 0; i < vals.length; i++) { ss.push(Digits(String(vals[i]), this.langCode)); }
+    return TG('近7日') + ' ' + ss.join(' · ');
   }
 
   private bestLine(): string {
@@ -500,9 +542,27 @@ LanRace.noteDone();
             .fontColor(Skin.inkColor(this.theme.ink))
           Text(TG('反应、记忆、快算轮换，输了就重来')).fontSize(FontSize.sm)
             .fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
-          if (this.historyLine().length > 0) {
-            Text(this.historyLine()).fontSize(FontSize.xxs)
-              .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+          // RC813：近 7 日每日挑战成绩 = 7 根蜡烛（open=前一天分数 close=当天分数，刻度=日号）；
+          //   极小屏（手表 / 显示大小最小）放不下降级回一行数字摘要，不挤按钮。
+          if (this.histScores().length > 0) {
+            if (Bp.tinyScreen()) {
+              Text(this.histText()).fontSize(FontSize.xxs)
+                .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+            } else {
+              Column({ space: 4 }) {
+                Text(TG('近7日')).fontSize(FontSize.xs)
+                  .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+                CandleChart({
+                  values: this.histScores(),
+                  labels: this.histLabels(),
+                  chartH: 46,
+                  spacing: 3,
+                  showLabels: true
+                })
+              }
+              .width('100%')
+              .constraintSize({ maxWidth: 260 })
+            }
           }
           Text(this.bestLine()).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
           if (this.dailyBest > 0) {
