@@ -109,6 +109,9 @@ export struct StatsTab {
   private trendValues: number[] = [];
   private trendLabels: string[] = [];
   private trendCaption: string = '';
+  // RC814：近 7 天副图蜡烛 —— 每日通关局数 / 每日游玩分钟（与主图同一时间窗、同一批日号）
+  private trendSolved: number[] = [];
+  private trendMins: number[] = [];
 
   /**
    * ★ 2026-11-08 RTL 判据 —— `const observed` 是**渲染依赖声明，别删**。
@@ -887,8 +890,13 @@ build() {
             .borderRadius(Radius.md)
         } else {
           Column({ space: Space.sm }) {
-            // RC812：近 7 天每日蜡烛走势（One More 图表统一蜡烛形态）
+            // RC812/RC814：近 7 天蜡烛走势（One More 图表统一蜡烛形态）——
+            //   主图「游玩局数」+ 副图「通关局数」「游玩时长」（同窗口、同批日号；副图不重复画刻度）
             if (this.weekStat().total > 0) {
+              Text(this.t('游玩局数', 'Rounds played'))
+                .fontSize(FontSize.xxs)
+                .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+                .width('100%')
               CandleChart({
                 values: this.trendVals(),
                 labels: this.trendLbls(),
@@ -904,6 +912,26 @@ build() {
                   .maxLines(2)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
               }
+              Text(this.t('通关局数', 'Rounds cleared'))
+                .fontSize(FontSize.xxs)
+                .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+                .width('100%')
+              CandleChart({
+                values: this.trendSolvedVals(),
+                chartH: 34,
+                spacing: 2,
+                showLabels: false
+              })
+              Text(this.t('游玩时长', 'Time played'))
+                .fontSize(FontSize.xxs)
+                .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+                .width('100%')
+              CandleChart({
+                values: this.trendMinVals(),
+                chartH: 34,
+                spacing: 2,
+                showLabels: false
+              })
             }
             if (this.weekStat().total === 0) {
               Text(this.t('还没有记录 —— 玩一局就有了', 'No records yet — play a round'))   // ★ 同上
@@ -951,6 +979,8 @@ build() {
     this.trendKey = key;
     const todaySerial: number = RecapStats.daySerialFromMs(Date.now());
     const vals: number[] = [0, 0, 0, 0, 0, 0, 0];
+    const solved: number[] = [0, 0, 0, 0, 0, 0, 0];
+    const msSum: number[] = [0, 0, 0, 0, 0, 0, 0];
     const labels: string[] = [];
     const recs: PlayRecord[] = GameLog.recent(LOG_WINDOW);
     const first: number = todaySerial - 6;
@@ -960,8 +990,17 @@ build() {
         const idx: number = serial - first;
         if (idx >= 0 && idx < 7) {
           vals[idx] = vals[idx] + 1;
+          if (recs[i].ok) {
+            solved[idx] = solved[idx] + 1;
+          }
+          msSum[idx] = msSum[idx] + (recs[i].ms > 0 ? recs[i].ms : 0);
         }
       }
+    }
+    // 副图数值：分钟保留 2 位小数（0.01 分钟精度），负值/空值保持 0（组件按非负几何）
+    const mins: number[] = [0, 0, 0, 0, 0, 0, 0];
+    for (let k = 0; k < 7; k++) {
+      mins[k] = Math.round(msSum[k] / 600) / 100;
     }
     let bestIdx: number = -1;
     let bestCnt: number = 0;
@@ -986,6 +1025,8 @@ build() {
     this.trendValues = vals;
     this.trendLabels = labels;
     this.trendCaption = cap;
+    this.trendSolved = solved;
+    this.trendMins = mins;
   }
 
   private trendVals(): number[] {
@@ -1001,6 +1042,17 @@ build() {
   private trendCap(): string {
     this.computeTrend();
     return this.trendCaption;
+  }
+
+  /** RC814：副图取值（通关局数 / 游玩分钟）—— 与主图同一次 computeTrend 缓存 */
+  private trendSolvedVals(): number[] {
+    this.computeTrend();
+    return this.trendSolved;
+  }
+
+  private trendMinVals(): number[] {
+    this.computeTrend();
+    return this.trendMins;
   }
 
   /** 「近期」的一行：图标 + 标签（左）+ 值（右）；值最多占 58%，长游戏名不会把标签挤没 */

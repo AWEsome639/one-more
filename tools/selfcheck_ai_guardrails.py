@@ -3280,6 +3280,24 @@ def main():
         rc813_i18n_ok,
     ))
     checks.append(('RC813 candlestick rollout II: GOneMoreRun daily-challenge last-7-days scores rendered as CandleChart (replacing the plain text line, @StorageProp omrDailyHistory, test-date filtered, negative clamped, day-number ticks, tiny-screen text fallback) + GameHost result overlay "最近 7 局" score trend from GameLog recent 7 rounds of the same game (2+ rounds & max>0, height>=480 guard, computed after recordResult) + I18n EXTRA key 最近 7 局 x30 langs; UI/code never contains the literal two-character name', rc813_ok))
+    # RC814: 蜡烛形态推广 III —— 统计页「近 7 天」三行蜡烛（游玩局数主图 + 通关局数 / 游玩时长副图；零新增 i18n）
+    rc814_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    rc814_keys_ok = True
+    for _k in ['游玩局数', '通关局数', '游玩时长']:
+        _row = next((ln for ln in rc811_i18n_lines if ln.startswith('  "' + _k + '": {')), '')
+        if _row == '' or not all(('"' + _lg + '": "') in _row for _lg in rc813_langs):
+            rc814_keys_ok = False
+    rc814_ok = all((
+        'private trendSolved: number[] = [];' in rc814_st and 'private trendMins: number[] = [];' in rc814_st,
+        'solved[idx] = solved[idx] + 1;' in rc814_st and 'msSum[idx] = msSum[idx] + (recs[i].ms > 0 ? recs[i].ms : 0);' in rc814_st and 'mins[k] = Math.round(msSum[k] / 600) / 100;' in rc814_st,
+        'this.trendSolved = solved;' in rc814_st and 'this.trendMins = mins;' in rc814_st,
+        'private trendSolvedVals(): number[] {' in rc814_st and 'private trendMinVals(): number[] {' in rc814_st,
+        "Text(this.t('游玩局数', 'Rounds played'))" in rc814_st and "Text(this.t('通关局数', 'Rounds cleared'))" in rc814_st and "Text(this.t('游玩时长', 'Time played'))" in rc814_st,
+        'values: this.trendSolvedVals(),' in rc814_st and 'values: this.trendMinVals(),' in rc814_st and rc814_st.count('CandleChart({') == 3 and rc814_st.count('chartH: 34,') == 2 and rc814_st.count('showLabels: false') == 2,
+        'K线' not in rc814_st,
+        rc814_keys_ok,
+    ))
+    checks.append(('RC814 candlestick rollout III: StatsTab last-7-days card now shows three candlestick rows from one memoised computeTrend pass (main: plays w/ day ticks + busiest-day caption; sub: daily cleared counts and daily play minutes from GameLog.recent(800), chartH 34, no duplicated ticks), labels reuse existing 32-language keys 游玩局数 / 通关局数 / 游玩时长 (zero new i18n keys), no forbidden two-character name in the file', rc814_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
