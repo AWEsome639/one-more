@@ -1,0 +1,28 @@
+{
+ "id": "chalk_and_talk",
+ "name": "边写边说",
+ "enName": "Chalk And Talk",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a dual-task game that judges word categories while writing when a moving cursor crosses a star (Chalk and Talk). Centred, filling about three quarters of the square, a small dark-slate chalkboard with looping chalk doodles, a bright golden cursor arrow landing on a sparkling chalk star at the board edge, and a plump cream speech bubble floating above filled with abstract chatter squiggles. Background: soft chalk-dust blue wash with dusky smudges. Palette: slate blue, chalk white, golden yellow, coral, mint, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a chalkboard with a cursor on a star and a speech bubble. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename chalk_and_talk.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/chalk_and_talk/chalk_and_talk.png .",
+ "raw": {
+  "bytes": 2821228,
+  "sha256": "d2c0324c8d3a61b6676c277c713f18a3d103f7950578a994aa7286bdd792206f"
+ },
+ "src": {
+  "bytes": 2079570,
+  "sha256": "a42a570c633ba91fb3390c45b55749224794d12fb7919ab94e7a3b8aa45eb49b"
+ },
+ "gico": {
+  "bytes": 153460,
+  "sha256": "c8fbb3f4d07d8028ed8d520265d8c0d85479a7b82c9fe765dca721b0ffb9796b",
+  "file": "gico_chalk_and_talk.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A8AAAE",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

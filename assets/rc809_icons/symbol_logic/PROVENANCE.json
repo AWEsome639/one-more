@@ -1,0 +1,28 @@
+{
+ "id": "symbol_logic",
+ "name": "符号逻辑",
+ "enName": "Symbol Logic",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a symbol-algebra puzzle where shapes stand in for unknown values (Symbol Logic). Centred, filling about three quarters of the square, a cheerful brass balance scale with a plump coral circle on one pan and a neat stack of three blue triangles on the other, a glowing golden mystery orb hovering over the centre pivot with sparkle trails suggesting a hidden sum. Background: parchment-cream wash with warm sepia edges. Palette: parchment cream, coral, cobalt blue, brass, jade green, plum; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a scale balancing shapes and a glowing orb. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename symbol_logic.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/symbol_logic/symbol_logic.png .",
+ "raw": {
+  "bytes": 2569431,
+  "sha256": "dcf15db57fee3acd9092b84bf7b79507313b7fca3362180b4bfc2c0a3f3dfcfe"
+ },
+ "src": {
+  "bytes": 1822133,
+  "sha256": "9e6f2864402098def9e0b674f6d5195ec05356482df7cdfc658d5142e9aca2a2"
+ },
+ "gico": {
+  "bytes": 132071,
+  "sha256": "623f106c316134021d0af8cd91d0c99ab2c5775942d4fc4b62cbd13c1bf8b2d2",
+  "file": "gico_symbol_logic.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DECDB3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

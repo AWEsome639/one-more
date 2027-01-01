@@ -1,0 +1,28 @@
+{
+ "id": "g2048",
+ "name": "2048",
+ "enName": "2048",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sliding and merging tile puzzle (2048). Centred, filling about three quarters of the square, a warm walnut four-by-four tray holding chunky stacked square tiles that grow from small cream ones to larger amber and coral ones, their blank faces embossed with simple dot clusters and curved inlays, two tiles merging in a burst of honey-colored light with a few stray sparkles. Background: warm sand wash with muted olive corners. Palette: cream, amber, coral, teal, walnut brown, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: big stacked glowing tiles on a wooden tray. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename g2048.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/g2048/g2048.png .",
+ "raw": {
+  "bytes": 2852770,
+  "sha256": "27750a16c8580dcf8aad37699a578d41fc386e028c0e258fb3a25b6b45559d3a"
+ },
+ "src": {
+  "bytes": 1875138,
+  "sha256": "30188165a3890abac4c54a65f2a56f0e89339d55da598564250738d9afafe4eb"
+ },
+ "gico": {
+  "bytes": 149103,
+  "sha256": "bb6f8f223a2f7f7db3d4b066a0aec5f924158ad558963272d6ae481421c2ed6a",
+  "file": "gico_g2048.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D2B28C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "calculation_sprint",
+ "name": "计算冲刺",
+ "enName": "Calculation Sprint",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a timed arithmetic sprint game (Calculation Sprint). Centred, filling about three quarters of the square, a dynamic round golden stopwatch with fluttering little white wings, dashing from left to right with bold motion streaks and puff clouds, its blank face decorated with tick dots and a bright coral hand, while tiny cross-shaped and diamond-shaped sparklers trail behind it like arithmetic sparks. Background: vivid tangerine-red wash. Palette: cherry red, golden yellow, white, cobalt blue, tangerine; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a winged golden stopwatch dashing with speed streaks. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename calculation_sprint.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/calculation_sprint/calculation_sprint.png .",
+ "raw": {
+  "bytes": 2937855,
+  "sha256": "4248671e9f8eb61aab355b139e9db64318ba882f31681fc23c2dedcbc59fa2be"
+ },
+ "src": {
+  "bytes": 2108233,
+  "sha256": "bd505b783ce60a852cb131e64fa578d5ee5f0f600251269a3e61db277f3b51ce"
+ },
+ "gico": {
+  "bytes": 151317,
+  "sha256": "0a6ef9d9c429098f4ddd92850d777bc1835d861fa73d9e8bcf08e2fa763c0d5e",
+  "file": "gico_calculation_sprint.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E98467",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

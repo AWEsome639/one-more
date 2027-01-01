@@ -1,0 +1,28 @@
+{
+ "id": "kakurasu_sums",
+ "name": "黑白和",
+ "enName": "Kakurasu Sums",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a row-and-column blackening sum puzzle (Kakurasu Sums). Centred, filling about three quarters of the square, a rounded grid of charcoal-black and cream tiles where one full column glows amber and one full row glows coral, with glowing golden counter orbs lined along the top edge and right edge like abacus beads; a small wooden abacus with two flipped beads rests in the foreground and tiny arithmetic sparkles drift above the lit row. Background: muted olive wash. Palette: olive green, charcoal, cream, amber, terracotta; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a black-and-cream grid with one glowing row and column. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename kakurasu_sums.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/kakurasu_sums/kakurasu_sums.png .",
+ "raw": {
+  "bytes": 2940273,
+  "sha256": "4a19f36e9646f5b0259294e01ecee461b5df060e645f36bd295d60c483ee881b"
+ },
+ "src": {
+  "bytes": 2051287,
+  "sha256": "e2bc8cc9730bf19f5c7ba99f1181830bdc69513ab40564f5581d3e9d8aa1f947"
+ },
+ "gico": {
+  "bytes": 151846,
+  "sha256": "adf0e951e91d93fd93ed81f553c9b8aab0ebf0574acf7dc410c177b88b943775",
+  "file": "gico_kakurasu_sums.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#75674B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "vigilance_task",
+ "name": "警觉任务",
+ "enName": "Vigilance Task",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a long-haul vigilance game where you tap only when a special target symbol appears (Vigilance Task). Centred, filling about three quarters of the square, a radiant golden diamond held in a soft spotlight at the centre, surrounded by a fading carousel of pale grey moons, squares and triangles drifting past, a tiny brass bell with a glowing alert spark perched on the corner. Background: deep dusk-blue wash with silver stars. Palette: dusk blue, gold, silver grey, coral, cream, violet; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: one golden diamond glowing among dull shapes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename vigilance_task.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/vigilance_task/vigilance_task.png .",
+ "raw": {
+  "bytes": 2902087,
+  "sha256": "7d8e8ce2f2092153a6a6cbe97ae5d1e9536d83dbc908bc17a62c11fd9a45d5af"
+ },
+ "src": {
+  "bytes": 2050287,
+  "sha256": "84fb61c8e9a5e4adb8d7e67fb0f4f61bebbfff91cbbf33c6b8a08c0afba8e1ef"
+ },
+ "gico": {
+  "bytes": 152315,
+  "sha256": "b14dff42385118c7c421d14789c8ffdebf5af896b238a7cebdad4b3540f8d4a7",
+  "file": "gico_vigilance_task.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#4A5672",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

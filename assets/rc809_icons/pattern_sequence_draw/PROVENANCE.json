@@ -1,0 +1,28 @@
+{
+ "id": "pattern_sequence_draw",
+ "name": "画规律",
+ "enName": "Pattern Sequence Draw",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a pattern game about drawing the next shape in a sequence (Pattern Sequence Draw). Centred, filling about three quarters of the square, a row of four rounded cards each showing a simple painted shape in bright colors, a circle, a triangle, a circle and a triangle, leading to one blank card where a plump paintbrush is drawing the next glowing golden circle, a wooden paint palette with dollops of red, yellow and blue beside it, colorful paint drips. Background: cream painting-canvas wash with pastel splatter corners. Palette: bright red, sunny yellow, cobalt blue, leaf green, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the row of shape cards and the active paintbrush. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename pattern_sequence_draw.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/pattern_sequence_draw/pattern_sequence_draw.png .",
+ "raw": {
+  "bytes": 2732535,
+  "sha256": "d59751fe73a1d93d1b5e7a59197b645b97a256d0440b2635b9f656806f918fbd"
+ },
+ "src": {
+  "bytes": 1891599,
+  "sha256": "929c863bf993ef111855bfc6a3ee594d6cb736993a5519923e788b00314ae452"
+ },
+ "gico": {
+  "bytes": 147102,
+  "sha256": "e6abad5ff0b2efa79f7b33f4621628ce1dfa1800d031fb0f1c133c9111439acb",
+  "file": "gico_pattern_sequence_draw.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DBC5AA",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

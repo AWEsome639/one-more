@@ -1,0 +1,28 @@
+{
+ "id": "chimp_test",
+ "name": "黑猩猩测验",
+ "enName": "Chimp Test",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a cheeky memory test where hidden spots must be recalled in ascending order (Chimp Test). Centred, filling about three quarters of the square, a cheerful cartoon chimpanzee with round ears and a playful grin holding up a blank wooden tile dotted with a cluster of bright pips, while a ring of other blank tiles floats face-down around it, a peeled banana and a golden star nearby. Background: jungle-green wash with banana-yellow sun rays. Palette: jungle green, banana yellow, warm brown, cream, coral, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a grinning chimp holding a dotted tile. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename chimp_test.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/chimp_test/chimp_test.png .",
+ "raw": {
+  "bytes": 3129247,
+  "sha256": "2986ef217cdbb0212ba3d9bca5bf3459ae85b8689e2c4731797bd1f52ccbb8c5"
+ },
+ "src": {
+  "bytes": 2166982,
+  "sha256": "a77da94cd97a60c8ac5e7645efdf7a812658901181694d2f058d5d5cdaf499b3"
+ },
+ "gico": {
+  "bytes": 165799,
+  "sha256": "00129724da560e2c5347994a528eaf17a2e891b37e3de0860fe748cc0aa5e091",
+  "file": "gico_chimp_test.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B0A36F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

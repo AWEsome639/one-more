@@ -1,0 +1,28 @@
+{
+ "id": "nonogram",
+ "name": "数织",
+ "enName": "Nonogram",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a picture-revealing tile grid puzzle (Nonogram). Centred, filling about three quarters of the square, a six-by-six mosaic of rounded square tiles where deep sea-blue filled cells are emerging to form the silhouette of a cheerful little whale with a ruby-red accent tile at its heart, while empty cells stay pale ivory; a chunky magnifying glass hovers over one corner and a few paint splatters glint around the frame. Background: pale sky wash. Palette: sea blue, off-white, sail red, golden sand, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a whale silhouette forming in a square tile grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename nonogram.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/nonogram/nonogram.png .",
+ "raw": {
+  "bytes": 2691751,
+  "sha256": "495dc2eb56fa8ff231ec30b423b2dccf52f886e14d437a88a1012d229b6b22e3"
+ },
+ "src": {
+  "bytes": 1927754,
+  "sha256": "3a4a5dff65a3097f88c7507ad0444db8df50a720c066c8e01cafe8e110cc2f13"
+ },
+ "gico": {
+  "bytes": 144869,
+  "sha256": "128b7225573206068d2c44e7be08e689f157afeb3a33de7771d5d8bd6140f9de",
+  "file": "gico_nonogram.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C2C6C6",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

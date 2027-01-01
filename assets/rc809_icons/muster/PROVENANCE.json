@@ -1,0 +1,28 @@
+{
+ "id": "muster",
+ "name": "点将",
+ "enName": "Muster",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a card-rack order board game (Muster). Centred, filling about three quarters of the square, a wooden card rack holding four ivory order cards each illustrated with a simple emblem, a little crown, a castle tower, a horse head and a round pawn, one card glowing gold as it slides forward, beside a small five-by-five board where a red knight and king piece stand on a luminous move path. Background: aged parchment wash with crimson corners. Palette: parchment ivory, crimson, walnut brown, honey gold, slate blue, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a rack of four emblem cards beside a small board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename muster.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/muster/muster.png .",
+ "raw": {
+  "bytes": 1788848,
+  "sha256": "d4a57881614505e32f4c5f5c4cd41e3ddc7f86f81fd6f726d874575fb77e506b"
+ },
+ "src": {
+  "bytes": 1904857,
+  "sha256": "d10091ef64e8247411591afdcdeaa69c9bd692c9493e3e17096fcdb46dc9268e"
+ },
+ "gico": {
+  "bytes": 145595,
+  "sha256": "c991205a11b7531fa42b156a3d5d448535b5fd33149e0c79a39d777b7a5ffd3c",
+  "file": "gico_muster.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CCB5A0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

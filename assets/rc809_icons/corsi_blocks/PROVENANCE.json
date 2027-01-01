@@ -1,0 +1,28 @@
+{
+ "id": "corsi_blocks",
+ "name": "空间广度",
+ "enName": "Corsi Blocks",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial memory game about repeating a sequence of tapped blocks (Corsi Blocks). Centred, filling about three quarters of the square, a warm maple board carrying nine glossy sky-blue cubes in a loose three-by-three pattern, a bright dotted golden path hopping from cube to cube with tiny footprint-like sparkles on each visited block, the last cube glowing cream, a soft glowing fingertip spark hovering above it. Background: warm maple-wood wash with honey corners. Palette: maple brown, sky blue, cream, coral, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the nine cubes linked by a dotted hopping trail. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename corsi_blocks.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/corsi_blocks/corsi_blocks.png .",
+ "raw": {
+  "bytes": 2728123,
+  "sha256": "8d9c01a025ec968bfe8fff5432c66eef83351f6e3e1aefeb34d8a3b65cadb484"
+ },
+ "src": {
+  "bytes": 1784579,
+  "sha256": "b2f2287387c9ae97624185bd14675245d23e95c2819f5b45aa701c8ef82ccd03"
+ },
+ "gico": {
+  "bytes": 138169,
+  "sha256": "0c85359d0edf3ab6b21bc29ba54a16023c632a5068dbc1455617b5255f71b966",
+  "file": "gico_corsi_blocks.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D6A778",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

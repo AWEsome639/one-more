@@ -1,0 +1,28 @@
+{
+ "id": "yahtzee",
+ "name": "快艇骰子",
+ "enName": "Yahtzee",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a dice roll and score tabletop game about rolling five dice and filling categories. Centred, filling about three quarters of the square, five chunky ivory dice with round pips tumbling across a pale blue score sheet ruled with thirteen empty rounded boxes and no writing, one die landing on a glowing five-pip face, a cheerful wooden pencil resting beside the sheet, and little motion arcs behind the airborne dice. Background: bright sky-blue wash with soft white cloud puffs. Palette: sky blue, ivory, charcoal pips, sunny yellow, coral, warm wood; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: five tumbling dice above a ruled score grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename yahtzee.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/yahtzee/yahtzee.png .",
+ "raw": {
+  "bytes": 2645346,
+  "sha256": "ff7eedc1de5b1980ef6dd22c46afcf78df25f8b42707e37223c2aeebf01acd8f"
+ },
+ "src": {
+  "bytes": 1920340,
+  "sha256": "891a6663b45d203499352117dc32da977f6d7163956ea102df04d75bdd288229"
+ },
+ "gico": {
+  "bytes": 144762,
+  "sha256": "0f100f589eb33c1fa5184a1e46d58b55ca801ec7ca5cfb10cb9a8b9291bc3836",
+  "file": "gico_yahtzee.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#ADC2CD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

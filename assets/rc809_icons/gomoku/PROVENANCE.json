@@ -1,0 +1,28 @@
+{
+ "id": "gomoku",
+ "name": "五子棋",
+ "enName": "Gomoku",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a five-in-a-row stone board game (Gomoku). Centred, filling about three quarters of the square, a pale cherry-wood board with tiny gold star points, five glossy obsidian-black stones aligned in a bold diagonal row glowing at their edges, one last black stone dropping into place along a golden motion streak, and a single ivory-white blocking stone off to one side. Background: soft sakura-pink wash with coral corners. Palette: obsidian black, ivory white, cherry wood gold, honey gold, sakura pink, leaf green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: five black stones in a diagonal row on wood. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename gomoku.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/gomoku/gomoku.png .",
+ "raw": {
+  "bytes": 2897784,
+  "sha256": "4ac9eda8ecb0c1d2fe16fde358d47fcf56d38b7922cca4068e08d0e1a8b7d930"
+ },
+ "src": {
+  "bytes": 1919311,
+  "sha256": "dde281d86ab4983b45cb081857d5b24a8695eca9380c32985eebbfcf4f6d3d44"
+ },
+ "gico": {
+  "bytes": 156543,
+  "sha256": "c86bde82d2f02eadccfed66fcc554025b5b7fb5d3fe818801b83cfad3f0c9c41",
+  "file": "gico_gomoku.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BB886C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

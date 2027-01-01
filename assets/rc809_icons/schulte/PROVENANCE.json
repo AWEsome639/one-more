@@ -1,0 +1,28 @@
+{
+ "id": "schulte",
+ "name": "舒尔特方格",
+ "enName": "Schulte Table",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a speed focus grid-tapping game (Schulte Table). Centred, filling about three quarters of the square, a square five-by-five tray of creamy tiles each stamped with a simple soft-colored dot or tiny star, a glowing golden dotted trail hopping from tile to tile in a lively sweep, a plump rounded red stopwatch tucked in the lower corner with its hand spinning, tiny sparks of focus around it. Background: soft lemon-cream wash with sky-blue corners. Palette: lemon yellow, cream, sky blue, signal red, honey gold, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a square grid of dotted tiles beside a red stopwatch. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename schulte.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/schulte/schulte.png .",
+ "raw": {
+  "bytes": 2788237,
+  "sha256": "538485a477d68234f2501667d46543c0181f0ded5e099e9a35722acb4672c338"
+ },
+ "src": {
+  "bytes": 1839615,
+  "sha256": "b4a2f717ba4ca7280c73a03b23014c8d38a66eff27da438c8c670327103ed9a2"
+ },
+ "gico": {
+  "bytes": 139462,
+  "sha256": "64bb91697020508458c5084255c27ba11a671486d23b7f6571c3cd61a4d499ae",
+  "file": "gico_schulte.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D5B794",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

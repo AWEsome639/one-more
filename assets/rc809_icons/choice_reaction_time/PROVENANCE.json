@@ -1,0 +1,28 @@
+{
+ "id": "choice_reaction_time",
+ "name": "选择反应",
+ "enName": "Choice Reaction Time",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a reaction game about choosing the correct signal quickly (Choice Reaction Time). Centred, filling about three quarters of the square, a chunky traffic-signal block with two glowing round lamps, a bright green lamp beside a bold forward-pointing cream chevron and a glowing red lamp beside a simple square stop tile, a little lightning bolt zigzagging between them, and a round rubber button being pressed down with a golden flash. Background: bright pale slate wash with sky-grey corners. Palette: signal red, leaf green, sunny yellow, slate grey, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two glowing signal lamps and pressed button. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename choice_reaction_time.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/choice_reaction_time/choice_reaction_time.png .",
+ "raw": {
+  "bytes": 2658249,
+  "sha256": "dc7a650fe8b62b8d2622d894aa27c8f6db5d977a7c4483c20bda9412a7bb6382"
+ },
+ "src": {
+  "bytes": 1878106,
+  "sha256": "296cbf67ffe5bf36869c42b68d6b225cfdd77e537a239845e97eb4bea88290c3"
+ },
+ "gico": {
+  "bytes": 141758,
+  "sha256": "ec0d4bc1f5de3f8af3b717095655bc1d6284ff5523c6ef6b09ecd6516135a595",
+  "file": "gico_choice_reaction_time.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D3D0BE",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

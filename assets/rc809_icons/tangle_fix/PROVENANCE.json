@@ -1,0 +1,28 @@
+{
+ "id": "tangle_fix",
+ "name": "解缠",
+ "enName": "Tangle Fix",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tangle-untangling path rearrangement puzzle (Tangle Fix). Centred, filling about three quarters of the square, a colorful knot of cherry-red, teal, mustard and sky-blue yarn cords twisted together in the middle, with two round wooden spools at either end gently pulling the strands straight and neat; tiny starbursts pop where the loops loosen, a few loose fiber curls drift around, and soft shadows ground the spools. Background: oat-milk wash. Palette: cherry red, teal, mustard, sky blue, natural linen; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two wooden spools pulling a tangled braid straight. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename tangle_fix.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/tangle_fix/tangle_fix.png .",
+ "raw": {
+  "bytes": 2667017,
+  "sha256": "a1dcccc92eb39fa1345daae30b173ce1da1f964976df6441d8dc2458fe85f39d"
+ },
+ "src": {
+  "bytes": 1998212,
+  "sha256": "4bd037b73051a9c9955060f289bd3e79f1ddfefc81d0322ee2777b5e12b7c179"
+ },
+ "gico": {
+  "bytes": 147530,
+  "sha256": "1593145b8e560f7fa39db46b223c42f9a14b07804460976ddf28a895d084a9ef",
+  "file": "gico_tangle_fix.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DDC3AF",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

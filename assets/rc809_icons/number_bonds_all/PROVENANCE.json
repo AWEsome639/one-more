@@ -1,0 +1,28 @@
+{
+ "id": "number_bonds_all",
+ "name": "数字拆分",
+ "enName": "Number Bonds All",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number-splitting practice game (Number Bonds All). Centred, filling about three quarters of the square, a long string of glossy golden beads stretched horizontally, snipped into two unequal groups by a pair of small round-tipped storybook scissors, the cut ends curling apart with little glowing sparks, a couple of stray beads bouncing away and a soft ribbon tied at one end. Background: butter-yellow wash with warm cream corners. Palette: golden yellow, plum purple, mint green, cream, soft brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the bead string cut into two glowing groups. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename number_bonds_all.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/number_bonds_all/number_bonds_all.png .",
+ "raw": {
+  "bytes": 2711863,
+  "sha256": "fd7a27d3f1527657816d32433e1e61efd115fc77aeb64d999e048cb52bc18ba9"
+ },
+ "src": {
+  "bytes": 1777420,
+  "sha256": "d46e81ee3c50d532f295c32afa4f4847d64b368f352d4fe1d94195724ca08356"
+ },
+ "gico": {
+  "bytes": 142682,
+  "sha256": "ee0a13c17b2aaf777874514355cdaa650ddfa467a432fe873beffc0e484b4e16",
+  "file": "gico_number_bonds_all.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DECA99",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

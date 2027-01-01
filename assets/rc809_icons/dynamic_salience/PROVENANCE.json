@@ -1,0 +1,28 @@
+{
+ "id": "dynamic_salience",
+ "name": "动态凸显",
+ "enName": "Dynamic Salience",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about noticing the most salient item in a scene (Dynamic Salience). Centred, filling about three quarters of the square, a cluster of muted smoky-grey and dusty-violet pebbles and simple shapes, with one brilliant glowing hot-pink diamond popping out in the center surrounded by bright golden spotlight rays and a ring of little sparkles, the surrounding shapes fading softly away. Background: smoky grey-violet wash with dim charcoal corners. Palette: hot pink, warm gold, charcoal grey, dusty violet, white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the one bright pink diamond among muted shapes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename dynamic_salience.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/dynamic_salience/dynamic_salience.png .",
+ "raw": {
+  "bytes": 2002496,
+  "sha256": "a3aaf2d782c275fde6b1db382c27b316981788a09fa0691ed109792bed842f58"
+ },
+ "src": {
+  "bytes": 2035523,
+  "sha256": "8e266aa7aac9119f54d8ea8de1f720c48ceda0cfb008cea6c855f5949e8e6c06"
+ },
+ "gico": {
+  "bytes": 147009,
+  "sha256": "f4d190f8607ee93490896540c9729c5642fe26b9ceb16935795f0b877ff55e48",
+  "file": "gico_dynamic_salience.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#5E535E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

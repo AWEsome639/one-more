@@ -1,0 +1,28 @@
+{
+ "id": "path_intersect",
+ "name": "路径交叉",
+ "enName": "Path Intersect",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a non-crossing path-linking logic puzzle (Path Intersect). Centred, filling about three quarters of the square, four plump rounded cords in coral, teal, mustard and plum running in smooth parallel curves between pairs of round wooden pegs on a pale sand board, kept neatly apart without crossing, each pair ending in a matching colored bead; one cord glows warm gold and a small rolled ribbon rests at the corner. Background: peach-sand wash. Palette: coral, teal, mustard, plum, wood tan; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four colored ribbons curving between paired wooden pegs. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename path_intersect.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/path_intersect/path_intersect.png .",
+ "raw": {
+  "bytes": 2873339,
+  "sha256": "dc115a66a32859a3adbf14cb40680bd47b76ebf20de93179d6d60c3c4000f6a5"
+ },
+ "src": {
+  "bytes": 1975956,
+  "sha256": "2fc6c1f5afa6db2dfd7dba4148903596e990bf260926e9df483470381402dd6e"
+ },
+ "gico": {
+  "bytes": 145812,
+  "sha256": "93e5d118e8fc3c00f35dba657f9a1d22f5bfbbf3242756f9bf41d2355bb73fd0",
+  "file": "gico_path_intersect.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CE997B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

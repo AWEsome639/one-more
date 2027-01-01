@@ -1,0 +1,28 @@
+{
+ "id": "hex",
+ "name": "六角连",
+ "enName": "Hex",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a rhombus connection board game (Hex). Centred, filling about three quarters of the square, a tilted rhombus board of pale hexagonal cells, its left and right edges glowing warm tangerine and its top and bottom edges glowing cool cerulean, a twisting chain of coral stones linking left to right while a second chain of turquoise stones stretches top to bottom, nearly meeting at the center. Background: deep plum wash with soft peach corners. Palette: tangerine, cerulean blue, ivory, plum purple, mint green, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a rhombus honeycomb with orange and blue chains crossing. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename hex.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/hex/hex.png .",
+ "raw": {
+  "bytes": 3032870,
+  "sha256": "af91abf547662cfb2c3d52bf96309cec1066b256f06c8b0c3d7b7870f916d122"
+ },
+ "src": {
+  "bytes": 2015835,
+  "sha256": "0fcb2e4018db48b48653f8d107f18493de559cef731464b545044f42f0ff2c6a"
+ },
+ "gico": {
+  "bytes": 157780,
+  "sha256": "b263c482de9d0e5114895758a89d4749a6dacd7df07f11607ce274daa86ede2b",
+  "file": "gico_hex.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7F4C5D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

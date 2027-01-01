@@ -1,0 +1,28 @@
+{
+ "id": "shell_game",
+ "name": "猜球",
+ "enName": "Shell Game",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tracking game that follows a ball hidden under three shuffling cups (Shell Game). Centred, filling about three quarters of the square, three glossy coconut-shell cups on a striped cloth, the centre cup tipped up to reveal a cheerful red rubber ball with a little shine star, curved motion arcs and a few loose shell chips swirling around. Background: tropical-turquoise wash with white foam. Palette: tropical turquoise, coconut brown, cherry red, sand cream, lime green, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three cups with a red ball peeking out. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename shell_game.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/shell_game/shell_game.png .",
+ "raw": {
+  "bytes": 1917605,
+  "sha256": "446e399f368ba6909142d08e7324784ceb5a61d928547c9043916d96b350d7bc"
+ },
+ "src": {
+  "bytes": 2162177,
+  "sha256": "29816088de3c5154569c93e00dd0dde920c9673a2cb7847489e2ce9c86ce587e"
+ },
+ "gico": {
+  "bytes": 160960,
+  "sha256": "504f2302b8eefdeaf6cdecfdb346501d6d0466ab16ec449ac56a397f389145b0",
+  "file": "gico_shell_game.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9FBAA0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

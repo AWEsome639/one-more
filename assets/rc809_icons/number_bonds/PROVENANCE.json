@@ -1,0 +1,28 @@
+{
+ "id": "number_bonds",
+ "name": "数字键",
+ "enName": "Number Bonds",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number puzzle about splitting a number into two parts (Number Bonds). Centred, filling about three quarters of the square, one large glossy coral bead at the top connected by two curved golden branches to two smaller beads below, a turquoise and a cream one, forming a neat three-bead bond triangle, tiny connecting chains with soft glow between them, a few loose beads and little sparkles nearby. Background: soft peach-blush wash with creamy corners. Palette: coral orange, turquoise, cream, warm gold, soft brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the three connected beads in a bond triangle. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename number_bonds.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/number_bonds/number_bonds.png .",
+ "raw": {
+  "bytes": 2606161,
+  "sha256": "74257c8997e1ddba9ee108e0f20292ff2be28f15f7137e91c0563d98cef6b0f4"
+ },
+ "src": {
+  "bytes": 1711925,
+  "sha256": "854e51d40688772c6c328ef2b0632c66e5c811071a638ac3e8aaf4db961747ee"
+ },
+ "gico": {
+  "bytes": 132750,
+  "sha256": "7572053768d9866a9c6f9febe94b1abfb543c84c5f942b33a61e6923e2954457",
+  "file": "gico_number_bonds.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#F3C5AC",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

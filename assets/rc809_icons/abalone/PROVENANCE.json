@@ -1,0 +1,28 @@
+{
+ "id": "abalone",
+ "name": "阿巴龙",
+ "enName": "Abalone",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a hexagonal board game about pushing rival marbles off the board. Centred, filling about three quarters of the square, a honeycomb hexagonal playing board holding glossy glass marbles, a compact wedge of pearl-white marbles pushing three onyx-black marbles toward the edge, with the leading black marble tipping over the honeycomb rim into a small spiral seashell below a splash of tiny droplets. Background: seaside aqua wash with soft foamy wave curls. Palette: seaside aqua, pearl white, onyx black, coral, sand cream, sea green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the hex board with black and white glass marbles and a falling marble. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename abalone.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/abalone/abalone.png .",
+ "raw": {
+  "bytes": 2987640,
+  "sha256": "b8b7129dd43dd71df77eadfaf71c4d7eafaf220ec8fd45294fc87fd95f5add5a"
+ },
+ "src": {
+  "bytes": 2118704,
+  "sha256": "9c1d6b107713ede78f19791bee6df0950e3cea757ac034dad0b9d1fcb829a85a"
+ },
+ "gico": {
+  "bytes": 164029,
+  "sha256": "ab360137943fe75ddcbc837b95aafb7cd5a7a2094843a7436e761e3d83b0042a",
+  "file": "gico_abalone.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B9C3B7",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

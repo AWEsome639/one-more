@@ -1,0 +1,28 @@
+{
+ "id": "oxymoron_hunt",
+ "name": "矛盾修辞",
+ "enName": "Oxymoron Hunt",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a language game that picks the self-contradictory phrase among several (Oxymoron Hunt). Centred, filling about three quarters of the square, a curious round medallion split cleanly in two, a warm flickering flame on one side and a cool icy snowflake on the other, fused at the centre, with a tiny silver bell and a soft floating feather circling it. Background: half ember-orange, half frost-blue wash. Palette: ember orange, frost blue, gold, cream, slate, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a medallion half flame and half snowflake. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename oxymoron_hunt.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/oxymoron_hunt/oxymoron_hunt.png .",
+ "raw": {
+  "bytes": 3048612,
+  "sha256": "16ed147670cd2b854cb171c2ee18379268fd252b9b3de288390b088f0becf4e4"
+ },
+ "src": {
+  "bytes": 2132930,
+  "sha256": "dbba629db9d7b1bdf6c25617861035eba0dbbfd7569aef9e8b9294a2a4f85aa0"
+ },
+ "gico": {
+  "bytes": 158426,
+  "sha256": "1b66330a61549b5be067934f4730a0566f85920468ca1d81a0dd8660cc533263",
+  "file": "gico_oxymoron_hunt.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B6968A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

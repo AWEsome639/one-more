@@ -1,0 +1,28 @@
+{
+ "id": "laser_link",
+ "name": "激光连线",
+ "enName": "Laser Link",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a laser-and-mirror puzzle game steering beams into receivers (Laser Link). Centred, filling about three quarters of the square, two vivid ruby-red laser beams bouncing off angled silver mirrors and crossing the board to reach two glowing crystal receivers, each burst blooming with a warm star flare; a couple of small round mirror stands tilt at neat angles in the beam path. Background: deep midnight blue-violet wash with starry dark corners. Palette: ruby laser red, silver, cyan, gold, midnight blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two red laser beams bouncing off mirrors into crystals. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename laser_link.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/laser_link/laser_link.png .",
+ "raw": {
+  "bytes": 3107964,
+  "sha256": "480d1e26422024ecf080d3407fd36f1f28c83d57190db40bb7ba93ede84b35f6"
+ },
+ "src": {
+  "bytes": 2155378,
+  "sha256": "3e82dc5c9c27cd47fa62b2976a558dfca9d936c252aaddf23bc41775c7f194b3"
+ },
+ "gico": {
+  "bytes": 157844,
+  "sha256": "711fa8c297b313693073c93afe0cc70dac4fb782e6d5be30980e51eeebb0c029",
+  "file": "gico_laser_link.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#42496E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

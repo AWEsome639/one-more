@@ -1,0 +1,28 @@
+{
+ "id": "bagh_chal",
+ "name": "虎羊棋",
+ "enName": "Bagh-Chal",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a Himalayan tiger and goats strategy game played on a lined five-by-five board. Centred, filling about three quarters of the square, a warm sandstone five-by-five grid board with diagonal crossing lines, four stylized orange tiger tokens with simple stripes and round ears placed at the corners, one tiger leaping in a bright golden arc over a cream goat token, and a cluster of round cream goat tokens forming a linked chain to corner another tiger. Background: dawn-pink Himalayan wash with soft blue mountain mist. Palette: dawn pink, snow blue, tiger orange, cream, sandstone, forest green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: tiger tokens at the corners and a leaping tiger over a goat. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename bagh_chal.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/bagh_chal/bagh_chal.png .",
+ "raw": {
+  "bytes": 2800044,
+  "sha256": "22d17b71066af3daa91e3d73758889dab9f79429cd0bea34628d5b93cebd2d5c"
+ },
+ "src": {
+  "bytes": 1965488,
+  "sha256": "9c0b9545ec776572ff492d46c2381f67c7ccc567fdb32865f9b7a9aaf63ff076"
+ },
+ "gico": {
+  "bytes": 147171,
+  "sha256": "59dee32ce11be0685f98aebaf93a99af41c538f49deb460aa499c14369df388b",
+  "file": "gico_bagh_chal.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B7A697",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

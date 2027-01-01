@@ -1,0 +1,28 @@
+{
+ "id": "lights_out",
+ "name": "灭灯",
+ "enName": "Lights Out",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a toggling-lights grid puzzle game (Lights Out). Centred, filling about three quarters of the square, a rounded three-by-three panel of chunky glowing button lamps, warm golden bulbs alternating with deep blue unlit ones, one central dome pressed down with a cross-shaped ripple of bright golden light spreading to its four neighbors; a few tiny electric sparks and a short curly cord with a round plug curl at the bottom edge. Background: deep midnight blue wash. Palette: warm gold, electric yellow, deep blue, copper, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a three-by-three grid of glowing lamps with one pressed. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename lights_out.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/lights_out/lights_out.png .",
+ "raw": {
+  "bytes": 2994880,
+  "sha256": "63a7d63c0cbbbacb4f28879e4793fa297e15f41fc4b4d8ff990d554815c11131"
+ },
+ "src": {
+  "bytes": 2107960,
+  "sha256": "2a0902f2abb008b349cdca4b43659391c922019f3f920e41e9ed280aed30527e"
+ },
+ "gico": {
+  "bytes": 147690,
+  "sha256": "ad4b22b51655ea31f05476e4153d6d735d5a284e9416cdf7b0b010dd52c7cd91",
+  "file": "gico_lights_out.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#543B40",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "geometric_vision",
+ "name": "几何直觉",
+ "enName": "Geometric Vision",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a quick geometry judgment game comparing two shapes (Geometric Vision). Centred, filling about three quarters of the square, two chunky shapes built from small square grid cells floating side by side: a warm coral stepped polyomino on the left and a cool teal hooked polyomino on the right, both sitting on a faint twelve-cell grid, with a glowing golden measuring arc and a little balance arrow hovering between them. Background: soft sky-grey wash with cool cream corners. Palette: teal, coral, slate grey, gold, warm cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two blocky shapes side by side on a dotted grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename geometric_vision.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/geometric_vision/geometric_vision.png .",
+ "raw": {
+  "bytes": 2405335,
+  "sha256": "6340bdbfde4c225d2fefc5f9daf7be4298a762b6f722768e2193bd491f3988b5"
+ },
+ "src": {
+  "bytes": 1737589,
+  "sha256": "ec03d75f1ac22bd0226d33c23a8de961f2667356a5e77da9cf4567085652b14a"
+ },
+ "gico": {
+  "bytes": 122577,
+  "sha256": "a9b8332e7e8738da27d50cc418d9707450f4dca0ddeb7161d8dd3aeb8ade59fb",
+  "file": "gico_geometric_vision.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D6D2D0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "trace_path",
+ "name": "描路径",
+ "enName": "Trace Path",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual memory game about retracing a glowing path from memory. Centred, filling about three quarters of the square, a five-by-five grid of pale round stepping stones with a bright winding route of glowing amber cells leading from a little red flag at the bottom left to a tiny golden trophy at the top right, a soft fingertip-shaped wooden pointer tapping the next glowing cell, and a few cells fading dim as their light goes out. Background: fresh mint-green wash with faint graph paper lines. Palette: mint green, amber glow, ruby flag, honey gold, cream, slate blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the winding bright path across a grid from flag to trophy. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename trace_path.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/trace_path/trace_path.png .",
+ "raw": {
+  "bytes": 2895283,
+  "sha256": "1aa5befc4b628e0d77d0bb6364a470940da0ad2868655aad3206036df346b701"
+ },
+ "src": {
+  "bytes": 2029630,
+  "sha256": "7938ee723dfafb9ab3a004e73ce9aa82b8f7ab8d699ba8a5631c4e57f1aec763"
+ },
+ "gico": {
+  "bytes": 152643,
+  "sha256": "f78e59d05da56c135a4eb1a9b99375f5c0b4b41fa4cc107aa88d9ba5eea7c72b",
+  "file": "gico_trace_path.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BCC3AC",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

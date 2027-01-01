@@ -1,0 +1,28 @@
+{
+ "id": "peripheral_focus",
+ "name": "周边视野",
+ "enName": "Peripheral Focus",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual attention game that reads flickering symbols in your peripheral vision while you stare at the centre (Peripheral Focus). Centred, filling about three quarters of the square, a bold dark-ink plus sign inside a soft cream target ring at the centre, surrounded near the corners by softly blurred glowing shapes, a teal star, a coral triangle and a gold crescent, flickering like things glimpsed at the edge of sight. Background: pale dove-grey wash with a lavender vignette. Palette: dove grey, cream, teal, coral, gold, lavender; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a central crosshair ringed by flickering shapes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename peripheral_focus.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/peripheral_focus/peripheral_focus.png .",
+ "raw": {
+  "bytes": 2428454,
+  "sha256": "f7a17eb42efffa8cabed2b2e5857b295682fc4e4fcdfd5dccb7c27c92a51c671"
+ },
+ "src": {
+  "bytes": 1738042,
+  "sha256": "03c6f21fbbe178ee7804f67b6ec023b39d754c87d62c869c3beef41184eb5986"
+ },
+ "gico": {
+  "bytes": 124698,
+  "sha256": "bae851df71cc25064d90a54ce74819317c104e47b7e7cce33be65821138febc4",
+  "file": "gico_peripheral_focus.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C7BEC2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

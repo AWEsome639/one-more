@@ -1,0 +1,28 @@
+{
+ "id": "semantic_distance",
+ "name": "语义距离",
+ "enName": "Semantic Distance",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-meaning distance quiz game (Semantic Distance). Centred, filling about three quarters of the square, a small brass ship anchor planted in the centre with two plump blank speech bubbles floating at different distances from it, the near bubble glowing warm coral and leaning close, the far bubble pale blue and drifting off, joined by a curved dotted measuring ribbon and a chunky double-headed arrow, with a tiny heart beside the near bubble and a tiny cloud beside the far one. Background: soft apricot-parchment wash with warm cream edges. Palette: coral orange, dusty teal, mustard gold, parchment cream, ink brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: an anchor with two speech bubbles at different distances. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename semantic_distance.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/semantic_distance/semantic_distance.png .",
+ "raw": {
+  "bytes": 2705398,
+  "sha256": "04c2b979c4f243f5d0d58d2d17ba2c4a4c282c39d25b6fc59be01ff3204e0e26"
+ },
+ "src": {
+  "bytes": 1932813,
+  "sha256": "937461c6628d2dc75e057c97d932685bc8bcf6ac5b70e114c183fa6fc5b95c43"
+ },
+ "gico": {
+  "bytes": 143476,
+  "sha256": "c9f33efadf936dc5736eb73ae1b930fa638c4d298334bee793a6b9b0c1ddcfe9",
+  "file": "gico_semantic_distance.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DAC6A9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "path_recall",
+ "name": "路径回忆",
+ "enName": "Path Recall",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game recalling a path of lit cells (Path Recall). Centred, filling about three quarters of the square, a grid board where a chain of rounded tiles lights up in glowing amber along a winding path, with little stepping-stone sparkles and tiny footprints hopping from tile to tile while the first tiles fade into soft dotted ghosts behind; a tiny glowing star marks the end of the trail. Background: warm autumn-cream wash with soft cinnamon corners. Palette: amber orange, teal, plum, warm cream, cinnamon brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a winding path of glowing amber tiles with tiny footprints. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename path_recall.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/path_recall/path_recall.png .",
+ "raw": {
+  "bytes": 3104120,
+  "sha256": "97a3d0191a2a1bc23169094873311acff6fa609f36f3f4d6dd334e23c098de75"
+ },
+ "src": {
+  "bytes": 2078989,
+  "sha256": "528caf96d561b21676b572e44f3eab68063af258318c2d8b9147364821498b4d"
+ },
+ "gico": {
+  "bytes": 154766,
+  "sha256": "bd674957cebba27da7c0dbec4120f58975f0af63aa947555011fdb9644c0542d",
+  "file": "gico_path_recall.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A17056",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

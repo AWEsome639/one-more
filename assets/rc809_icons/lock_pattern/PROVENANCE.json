@@ -1,0 +1,28 @@
+{
+ "id": "lock_pattern",
+ "name": "图案锁",
+ "enName": "Lock Pattern",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a one-stroke pattern lock puzzle (Lock Pattern). Centred, filling about three quarters of the square, nine round cream-and-brass dots in a neat three-by-three grid joined by one thick glowing turquoise stroke zig-zagging through the dots, bright sparkles at every visited dot, and a small rounded brass padlock resting at the lower right. Background: warm honey parchment wash with soft plum corners. Palette: turquoise, honey gold, cream, plum purple, brass brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing zigzag stroke across nine dots and a padlock. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename lock_pattern.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/lock_pattern/lock_pattern.png .",
+ "raw": {
+  "bytes": 3135186,
+  "sha256": "16692c2109becd1dfef39641f3d1580ced896fde177653f65543e08497ad469b"
+ },
+ "src": {
+  "bytes": 2077926,
+  "sha256": "c965203bc474c23659bde30284c7f2f093f919383933e908906da7b7236b683b"
+ },
+ "gico": {
+  "bytes": 158065,
+  "sha256": "68baba54cc757e87ea9dd665f92e1ed5891054c04fc6820f069b606fd06f9e08",
+  "file": "gico_lock_pattern.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CBA77F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

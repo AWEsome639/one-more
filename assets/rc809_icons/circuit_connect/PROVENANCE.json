@@ -1,0 +1,28 @@
+{
+ "id": "circuit_connect",
+ "name": "电路连接",
+ "enName": "Circuit Connect",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a circuit-routing puzzle game rotating components to power a path (Circuit Connect). Centred, filling about three quarters of the square, a three-by-three board of chunky rounded tiles carrying thick copper circuit traces with little glowing nodes, one continuous path lit bright electric yellow running from the top-left corner to the bottom-right corner, where a small round lightbulb burns with a happy golden glow; a tiny lightning bolt sparkles above the board. Background: dark circuit-teal wash with deep navy corners. Palette: teal, electric yellow, copper, cream, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing lightning path across a tile board to a lightbulb. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename circuit_connect.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/circuit_connect/circuit_connect.png .",
+ "raw": {
+  "bytes": 2972339,
+  "sha256": "4396d6ae0b53ea5a51b9563e4df823a537b5bc9881b160645876b29816a635ef"
+ },
+ "src": {
+  "bytes": 2086958,
+  "sha256": "c510fb62f4a0a3659d61a1512ecf7161e18796abd0ffa7ad0e0137bedb7c15bf"
+ },
+ "gico": {
+  "bytes": 152960,
+  "sha256": "5c25c5da77aa526e61bda333725f13a76235af4e826587434a5750a3901c1cec",
+  "file": "gico_circuit_connect.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#84938A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

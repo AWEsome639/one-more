@@ -1,0 +1,28 @@
+{
+ "id": "posner_spatial_cueing",
+ "name": "空间提示",
+ "enName": "Posner Spatial Cueing",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a reaction game where a directional cue flashes before a target appears on one side (Posner Spatial Cueing). Centred, filling about three quarters of the square, a calm cream fixation dot with a slender glowing cue arrow pointing left toward a bright golden star that pops into a rounded square, quick speed lines radiating from the star, while the matching square on the right stays dim and empty. Background: soft dawn-blue wash with a peach horizon glow. Palette: dawn blue, peach, golden yellow, coral red, white, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: an arrow cue pointing at a glowing side target. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename posner_spatial_cueing.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/posner_spatial_cueing/posner_spatial_cueing.png .",
+ "raw": {
+  "bytes": 2578166,
+  "sha256": "12fb5af7f5db0484bc6b7f4b67b3dfc310049fbf0712de65d30b72bc23f506ee"
+ },
+ "src": {
+  "bytes": 1830138,
+  "sha256": "33f9d41e940a5ecfd6b3a97a147519ecd5e240796f74d9055d22080fc3005d37"
+ },
+ "gico": {
+  "bytes": 128249,
+  "sha256": "aa289273781472126ae95710c2f7ebebe326e98b3267b05991e9bc77c2114877",
+  "file": "gico_posner_spatial_cueing.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C1C5C8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

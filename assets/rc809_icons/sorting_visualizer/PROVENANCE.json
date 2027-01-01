@@ -1,0 +1,28 @@
+{
+ "id": "sorting_visualizer",
+ "name": "排序可视化",
+ "enName": "Sorting Visualizer",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sorting-algorithm visualization game (Sorting Visualizer). Centred, filling about three quarters of the square, a row of ten plump rounded vertical bars arranged like organ pipes, stepping up from tiny to tall in a smooth rainbow from coral through tangerine, gold, mint, azure and violet, with two bars high in the air swapping places along a curved dashed arrow; tiny sparkles and a small brass metronome sit at the base of the bars. Background: charcoal-indigo wash. Palette: coral, tangerine, gold, mint, azure, violet, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a rising staircase of rainbow bars with one bar swapping. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sorting_visualizer.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sorting_visualizer/sorting_visualizer.png .",
+ "raw": {
+  "bytes": 2840802,
+  "sha256": "227b15b17032c541367dce411e5cf7465285eb3b3480643d2cede11d27aba736"
+ },
+ "src": {
+  "bytes": 1880279,
+  "sha256": "d25ce7b318a2a6bd5718821d18ce66e656d85d4020b9860c71239564749e3f17"
+ },
+ "gico": {
+  "bytes": 138482,
+  "sha256": "58455721865a7a612d3150036b8d264bed2500b1dbd1681c7022d67d96a7721d",
+  "file": "gico_sorting_visualizer.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#62515A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "color_word_match_up",
+ "name": "色词匹配",
+ "enName": "Color Word Match Up",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game matching ink colors to color swatches without reading (Color Word Match Up). Centred, filling about three quarters of the square, a wooden artist's palette dabbed with bright red, yellow, blue and green paint, a plump paintbrush beside it smearing a red stroke across a blank cream card, a small stack of blank colored swatch cards fanning out with one glowing golden match spark between the stroke and its matching swatch, paint drops. Background: rainbow pastel white wash with soft cloudy corners. Palette: bright red, sunny yellow, cobalt blue, leaf green, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the palette and brush painting a red stroke. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename color_word_match_up.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/color_word_match_up/color_word_match_up.png .",
+ "raw": {
+  "bytes": 2883877,
+  "sha256": "3bd6b60522b83657aaa32e671bb2a91485652e8d0b95f0bea39c9aca52d3c449"
+ },
+ "src": {
+  "bytes": 1992216,
+  "sha256": "03712b17921c8c180f48848930c462d2163187f3c854c7033d9b39410fec02e6"
+ },
+ "gico": {
+  "bytes": 148393,
+  "sha256": "a450c0ae97f1abdb7e833b5d2a32b0ef897e315e5bbc8eb251f2ba7f3b79fdbb",
+  "file": "gico_color_word_match_up.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CEB497",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

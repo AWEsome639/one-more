@@ -1,0 +1,28 @@
+{
+ "id": "divisibility_dash",
+ "name": "整除冲刺",
+ "enName": "Divisibility Dash",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a timed divisibility-check math game (Divisibility Dash). Centred, filling about three quarters of the square, a glossy golden honeycomb bar being sliced by a bright silver blade into neat identical cubes that fly apart in equal clusters, with lively speed lines trailing behind; a sparkling emerald star and tiny crumbs glint around the cut, with a ring of small golden beads circling the bar like a halo. Background: bright cobalt wash. Palette: cobalt blue, honey gold, silver, emerald green, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a golden bar sliced into equal cubes with speed lines. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename divisibility_dash.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/divisibility_dash/divisibility_dash.png .",
+ "raw": {
+  "bytes": 2018620,
+  "sha256": "28f81e9b0d93809fe28f546c09b71705f7e4618af20662fe9d473d0801ff914f"
+ },
+ "src": {
+  "bytes": 2302214,
+  "sha256": "2ab7b2b2faf86624487c736b3e433e2cafdc1275b480be9a758a2230c77dc126"
+ },
+ "gico": {
+  "bytes": 163815,
+  "sha256": "a06ca795ba42644f39e8fddaaead0dae7f2ba9e81105f92ce8400dc74266c14e",
+  "file": "gico_divisibility_dash.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#92A4AC",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

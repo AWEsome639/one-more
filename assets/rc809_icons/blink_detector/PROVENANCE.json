@@ -1,0 +1,28 @@
+{
+ "id": "blink_detector",
+ "name": "眨眼检测",
+ "enName": "Blink Detector",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a quick-reaction attention game catching an owl's brief blinks (Blink Detector). Centred, filling about three quarters of the square, a plump round forest owl perched on a twig, its huge golden eyes caught mid-wink with one eye closed and a sparkle star popping beside the eyelid; curved motion lines and tiny clock-hand swirls suggest a quick blink, and two small feathers drift down around it. Background: midnight-blue wash with soft violet corners. Palette: midnight blue, golden amber, leaf green, warm cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a round owl winking one huge golden eye. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename blink_detector.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/blink_detector/blink_detector.png .",
+ "raw": {
+  "bytes": 1808912,
+  "sha256": "12a8c6296b0337631b625b28113c2bcb335718012d25eeac1fc6445b2ba72d97"
+ },
+ "src": {
+  "bytes": 2039627,
+  "sha256": "9ca44406e1b41fa06331f96a6637f7a1e131106915e5dcc29a4c44a6f3231671"
+ },
+ "gico": {
+  "bytes": 147832,
+  "sha256": "620ec5d5334a9a7828d5014099df4e2b53e8f04c15c3ccc4a21c3e647bf00a04",
+  "file": "gico_blink_detector.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#3C4459",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

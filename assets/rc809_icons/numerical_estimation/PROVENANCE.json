@@ -1,0 +1,28 @@
+{
+ "id": "numerical_estimation",
+ "name": "数值估算",
+ "enName": "Numerical Estimation",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an estimation game about guessing amounts (Numerical Estimation). Centred, filling about three quarters of the square, a brass spyglass telescope angled toward a glass jar packed with colorful round beads, a curved dotted bracket arc hovering over the jar like a rough guess, a few floating beads and a soft golden thinking swirl above the jar's mouth, tiny measurement tick shapes on a little wooden ruler. Background: periwinkle twilight wash with dusty blue corners. Palette: brass gold, periwinkle blue, cyan, sandy cream, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the telescope pointing at the full bead jar. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename numerical_estimation.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/numerical_estimation/numerical_estimation.png .",
+ "raw": {
+  "bytes": 2892276,
+  "sha256": "4490d456899b12730dff63d763e93c7f9b377abb6654c1b93f841f601fadb4f9"
+ },
+ "src": {
+  "bytes": 1881278,
+  "sha256": "dc0de476a10cdff066d72aebb40128203e61498b1375cedb9dff178fb812c8e3"
+ },
+ "gico": {
+  "bytes": 149820,
+  "sha256": "4406ffc3f1e044d56ca780970058b39d42a507527af7ce4fb3269b6ae3e60652",
+  "file": "gico_numerical_estimation.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C1B5B2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "sudoku",
+ "name": "数独",
+ "enName": "Sudoku",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic nine-by-nine number grid logic puzzle (Sudoku). Centred, filling about three quarters of the square, a chunky ivory nine-by-nine grid with thick dark-ink lines dividing it into nine big boxes, several cells filled with glossy blank tiles in coral, amber and gold carrying simple dot pips rather than digits, one glowing tile lifting on a sparkle above the board; a slim indigo ribbon bookmark curls over one corner. Background: cobalt-indigo wash. Palette: indigo blue, ivory, amber, coral red, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a nine-by-nine grid with a few glowing colored tiles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sudoku.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sudoku/sudoku.png .",
+ "raw": {
+  "bytes": 2877814,
+  "sha256": "d0fdd73ac1514b5b0bbec7e87320d817db66aaa12cd8cb32789dc22ec91375c0"
+ },
+ "src": {
+  "bytes": 1998353,
+  "sha256": "44f56cbd146023798789404ae461ad00d4ffaceb2c5ebc199270d0f8faf59252"
+ },
+ "gico": {
+  "bytes": 144659,
+  "sha256": "b1521ffb46e5482e376427bd10469c893101e5359df3cc7c7a1b01829b5b5450",
+  "file": "gico_sudoku.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#918687",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

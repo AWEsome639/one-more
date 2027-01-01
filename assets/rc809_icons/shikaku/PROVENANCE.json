@@ -1,0 +1,28 @@
+{
+ "id": "shikaku",
+ "name": "数方",
+ "enName": "Shikaku",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a rectangular-partition grid logic puzzle (Shikaku). Centred, filling about three quarters of the square, a square tin tray of stained-glass-like rounded rectangles in tangerine, berry red, mint and butter yellow, fitted together like a colorful chocolate-bar quilt, each piece stamped with a few simple round dot pips; one golden rectangle lifts slightly with a sparkle, and a tiny wooden roller rests beside the tray. Background: light vanilla wash. Palette: tangerine, berry red, mint, butter yellow, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a colorful quilt of rectangular tiles with dot pips. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename shikaku.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/shikaku/shikaku.png .",
+ "raw": {
+  "bytes": 2969514,
+  "sha256": "d9007a737b87156ef9ff660f5fc4aa202f16d8640a446e93157ff36c126d9b0e"
+ },
+ "src": {
+  "bytes": 2084768,
+  "sha256": "be3bca484674537b9026bbb63e01ea149f38565acdcc1e8bbd8050cc8428674a"
+ },
+ "gico": {
+  "bytes": 157309,
+  "sha256": "86551879fa41512aa88c409d819c3fdfa3110ece91f14669600be81f45f97fe9",
+  "file": "gico_shikaku.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C9B396",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

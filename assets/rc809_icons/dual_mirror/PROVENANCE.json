@@ -1,0 +1,28 @@
+{
+ "id": "dual_mirror",
+ "name": "双镜像",
+ "enName": "Dual Mirror",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a mirrored twin-board light puzzle (Dual Mirror). Centred, filling about three quarters of the square, two oval silver hand mirrors facing each other, each mirror showing the same glowing teal grid of square lights, a single golden ripple leaping between them in perfect mirror symmetry, tiny starry glints around the frames. Background: deep twilight violet wash with soft starry dust corners. Palette: teal, silver, violet, honey gold, midnight blue, blush pink; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two facing mirrors with twin glowing grids. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename dual_mirror.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/dual_mirror/dual_mirror.png .",
+ "raw": {
+  "bytes": 2957309,
+  "sha256": "6ea05aa3f221a346db3a351a54062048905155d93860d1c89a317de9ebe901dc"
+ },
+ "src": {
+  "bytes": 2015385,
+  "sha256": "acc5f95c9f8fb1aaf9a8418a334631126489c5aae7188c4cd6a22755195345b0"
+ },
+ "gico": {
+  "bytes": 152872,
+  "sha256": "9308b4594d7a7f46c9b26b6939a90536bd648b936e96528b52765888fcc1e907",
+  "file": "gico_dual_mirror.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#5A4A66",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

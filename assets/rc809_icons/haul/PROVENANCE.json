@@ -1,0 +1,28 @@
+{
+ "id": "haul",
+ "name": "搬山",
+ "enName": "Haul",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a knight-pushes-boxes grid puzzle (Haul). Centred, filling about three quarters of the square, a stout walnut wooden knight chess piece with a cheerful carved horse head leaning forward to push a plump brick-red striped wooden crate across a sandy six-by-six board toward a glowing golden target ring, with tiny dust puffs and a dotted arrow path behind. Background: sage-green wash with warm wheat corners. Palette: walnut brown, sage green, wheat gold, brick red, honey gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a knight piece pushing a crate toward a golden ring. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename haul.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/haul/haul.png .",
+ "raw": {
+  "bytes": 2901011,
+  "sha256": "a38a8776de3272fc874beb0db37f850a49c526e97d6c065efe7180745e0a25e1"
+ },
+ "src": {
+  "bytes": 1861250,
+  "sha256": "644ab0145dd819329d47bb994d3757bbad99efd08af632c7a3c6d86e947aa629"
+ },
+ "gico": {
+  "bytes": 147007,
+  "sha256": "f3c82eec773bf53e1b9a03d00616b4601949487d4c65a6326ca97cb6a8b4e5b2",
+  "file": "gico_haul.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B8AA7B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

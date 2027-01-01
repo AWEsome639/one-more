@@ -1,0 +1,28 @@
+{
+ "id": "mental_calendar",
+ "name": "万年历",
+ "enName": "Mental Calendar",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a calendar date puzzle (Mental Calendar). Centred, filling about three quarters of the square, a chunky spiral-bound desk calendar with blank creamy grid squares, one square circled in bright coral with a glowing starburst, a tiny smiling sun and crescent moon orbiting the corner, a small yellow pencil tucked along the edge and a few floating date dots. Background: clear morning-sky blue wash with fluffy white corners. Palette: sky blue, sunshine yellow, coral red, cream, warm grey; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the desk calendar with one circled square. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename mental_calendar.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/mental_calendar/mental_calendar.png .",
+ "raw": {
+  "bytes": 2605962,
+  "sha256": "8d710d37efdbea072ea6b7d548bbd0974336ef01b7e825e21a2a371578a09959"
+ },
+ "src": {
+  "bytes": 1803696,
+  "sha256": "cf96408dd49159d9c9459375c66e70ee113c5a76d9609d32f3fca1011c17d4fb"
+ },
+ "gico": {
+  "bytes": 139571,
+  "sha256": "84759acc4c5e5df2fca219dce954f3a71b3614d7a848c593d65011ceb9b92a8b",
+  "file": "gico_mental_calendar.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B1C3C9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

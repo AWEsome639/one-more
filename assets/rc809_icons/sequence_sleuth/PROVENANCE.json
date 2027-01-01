@@ -1,0 +1,28 @@
+{
+ "id": "sequence_sleuth",
+ "name": "数列侦探",
+ "enName": "Sequence Sleuth",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a detective game about finding the next item in a sequence (Sequence Sleuth). Centred, filling about three quarters of the square, a round brass magnifying glass hovering over a trail of stepping-stone cards laid out in a row, the stones painted with simple repeating shapes in teal and mustard, one stone missing and glowing as a bright dashed outline, a small deerstalker cap and a curved trail of tiny footprints leading to it. Background: detective sepia wash with smoky brown corners. Palette: sepia, mustard yellow, teal, cream, chocolate brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the magnifier over the row of shape stones. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sequence_sleuth.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sequence_sleuth/sequence_sleuth.png .",
+ "raw": {
+  "bytes": 2045875,
+  "sha256": "09ed968fdec992f8ce6a8424770c764d2965158f0f5e0595ac05e18923d3354f"
+ },
+ "src": {
+  "bytes": 2076657,
+  "sha256": "c60441e6eada669dd668ac558b8c1f6b9ad3d493ccde9edfdd0f819eb86498e3"
+ },
+ "gico": {
+  "bytes": 155407,
+  "sha256": "098f2d12d54e79b2fb47a9d61e38097ffd068e981cbca038ae60d22e893c77ff",
+  "file": "gico_sequence_sleuth.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AE8C62",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

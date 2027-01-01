@@ -1,0 +1,28 @@
+{
+ "id": "pixel_mimic",
+ "name": "像素临摹",
+ "enName": "Pixel Mimic",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual puzzle game about copying a pixel picture cell by cell. Centred, filling about three quarters of the square, two square eight-by-eight mosaic boards side by side, the left one showing a crisp finished pixel picture of a yellow duck wearing a blue hat, the right one being filled in with the same pattern where most squares are already placed and a few empty squares still glow pale, a round paintbrush dabbing one bright square in the middle. Background: washed graph-paper blue with soft eraser smudges. Palette: sunny yellow, raspberry red, sky blue, soft lilac, charcoal, warm cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the twin pixel boards with a little duck pattern stand out. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename pixel_mimic.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/pixel_mimic/pixel_mimic.png .",
+ "raw": {
+  "bytes": 2680561,
+  "sha256": "7bd2cfe449a9cdb8e9bd02ac06d8e6c4e8117c603550a33bd6916d56fd6ae5ac"
+ },
+ "src": {
+  "bytes": 1891408,
+  "sha256": "60a1357b34b6b92b33939ff25b3b07d420b61206c9f21e7449f1b299867f3bd0"
+ },
+ "gico": {
+  "bytes": 132870,
+  "sha256": "2486b6a83de0434eefbdb99d376562ed355303f8225516e3ebe6f098f7aa53a9",
+  "file": "gico_pixel_mimic.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B0C4D5",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

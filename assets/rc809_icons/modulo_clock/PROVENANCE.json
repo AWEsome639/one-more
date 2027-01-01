@@ -1,0 +1,28 @@
+{
+ "id": "modulo_clock",
+ "name": "模钟",
+ "enName": "Modulo Clock",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a clock-reading game about modular twelve arithmetic (Modulo Clock). Centred, filling about three quarters of the square, a round copper-framed clock face with twelve mint-green dot markers instead of numbers, two short chunky hands pointing at warm glowing highlights, and a ring of beads outside the rim arranged in groups of twelve with one leftover bead shining coral, a small cogwheel peeking from behind. Background: copper sunset wash with warm terracotta corners. Palette: copper orange, mint green, cream, cocoa brown, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the round copper clock with bead ring. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename modulo_clock.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/modulo_clock/modulo_clock.png .",
+ "raw": {
+  "bytes": 2876613,
+  "sha256": "2b12b4c7ea53381c923f3698bffaa5f81d67bfc83d3c71f3c7e632c59dd5f00d"
+ },
+ "src": {
+  "bytes": 1875626,
+  "sha256": "a8f205bbad71a253c1e3ad2d2bba3ed17c8a21c1751e9c9085777795d228ef16"
+ },
+ "gico": {
+  "bytes": 147014,
+  "sha256": "73e818f5ce73903bff2b9a9c4d074f96e5a44ba501b9917ffdc49427c6b31c72",
+  "file": "gico_modulo_clock.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BD8461",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "gokigen_naname",
+ "name": "斜线数回",
+ "enName": "Gokigen Naname",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a diagonal-line loop logic puzzle (Gokigen Naname). Centred, filling about three quarters of the square, a pale rounded grid crossed by bold diagonal ink strokes, some vermilion and some charcoal, forming slashes and backslashes that connect corner to corner into lively paths; each cell holds one simple round clue bead, a curving green vine threads through the intersections, and a tiny red paper lantern perches at one corner. Background: pale matcha wash. Palette: matcha green, charcoal, vermilion, rice white, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: bold diagonal strokes crossing a grid of round beads. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename gokigen_naname.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/gokigen_naname/gokigen_naname.png .",
+ "raw": {
+  "bytes": 2747709,
+  "sha256": "eeec380cabe04be504de91b9053d9f4e6eecd0f855e02c122611a0fb12fa0ee9"
+ },
+ "src": {
+  "bytes": 2002619,
+  "sha256": "9961bbea5fd5455c7759ab55932fd8339271e26017bbfc717ba9c23ad0200334"
+ },
+ "gico": {
+  "bytes": 152726,
+  "sha256": "ab1dc7311f4d92a0fc3fa2f29de878f76e57b49e1a74f31a2f41cc6f15b4708d",
+  "file": "gico_gokigen_naname.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A9A48D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

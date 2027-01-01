@@ -1,0 +1,28 @@
+{
+ "id": "focus_tunnel",
+ "name": "聚焦隧道",
+ "enName": "Focus Tunnel",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual focus game finding a target inside a narrowing glow (Focus Tunnel). Centred, filling about three quarters of the square, a deep glowing tunnel of concentric rounded rings tightening toward a bright golden bullseye target at its heart, the outer rings dimmed in soft shadow while the inner glow shines luminous cyan and gold, with tiny sparkle motes floating along the tunnel walls. Background: deep dark navy wash with velvet black corners. Palette: dark navy, luminous cyan, gold, magenta glow, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing tunnel of rings narrowing to a gold target. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename focus_tunnel.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/focus_tunnel/focus_tunnel.png .",
+ "raw": {
+  "bytes": 2721637,
+  "sha256": "54f470375959d291f979e496d80374161227513d031902410e3462be00e822a4"
+ },
+ "src": {
+  "bytes": 1914460,
+  "sha256": "61f30daf311ae6cab562bd8c63ebea025a3503c01be01fcf7a86b8e5710e9fe6"
+ },
+ "gico": {
+  "bytes": 135395,
+  "sha256": "61e933f8f72eb77a8e72d68aaf3c189d0f65a0f43f0d5ccf38e08b21b45144bd",
+  "file": "gico_focus_tunnel.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#212139",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

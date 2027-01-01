@@ -1,0 +1,28 @@
+{
+ "id": "farkle",
+ "name": "贪心骰子",
+ "enName": "Farkle",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a push-your-luck dice game about rolling six dice and banking points before losing them. Centred, filling about three quarters of the square, six plump cream dice skittering across a ruby-red felt dice tray, three of them with single-dot and five-dot faces glowing bright gold, a swirling golden spark trail curling around the dice like a lucky flame, and one die wobbling on its edge about to tip. Background: deep ruby felt wash with stitched gold border corners. Palette: deep ruby, cream, gold, charcoal pips, jade, warm wood; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: six dice on a red tray with a golden spark swirl. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename farkle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/farkle/farkle.png .",
+ "raw": {
+  "bytes": 3112478,
+  "sha256": "673f62c8e1a41f2de3326a105bf725e88a64fce0323137fe2b00b9f510737f91"
+ },
+ "src": {
+  "bytes": 2195964,
+  "sha256": "44d9b0ef583c7762d812af193dfb5d9f8558442536122d8fdcbc6ca066cb7e72"
+ },
+ "gico": {
+  "bytes": 162790,
+  "sha256": "8cf96dffdc6d2b30311129ad1fa5242fc4aa19d4d368eefb19e173b42127a448",
+  "file": "gico_farkle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7D3F30",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

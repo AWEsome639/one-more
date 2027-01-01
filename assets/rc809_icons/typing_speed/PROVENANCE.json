@@ -1,0 +1,28 @@
+{
+ "id": "typing_speed",
+ "name": "打字速度",
+ "enName": "Typing Speed",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a typing-speed word game (Typing Speed). Centred, filling about three quarters of the square, a chunky retro typewriter with one big round amber keycap pressed down and glowing, ribbons of cream paper curling up from the carriage, while bold motion streaks and a little brass stopwatch fly beside it to show fast typing; all keys are plain round buttons with no characters. Background: cobalt blue wash with deep navy vignette. Palette: cobalt blue, warm cream, coral red, brass gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a big round typewriter key and a curling paper ribbon. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename typing_speed.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/typing_speed/typing_speed.png .",
+ "raw": {
+  "bytes": 2970939,
+  "sha256": "90112e2947bc065368eb60eb8c4b6a1d3f0c542549bc715142ec6a3a14efe929"
+ },
+ "src": {
+  "bytes": 2153748,
+  "sha256": "ab294f847bcf76fb01b33df8bad87e6b12eaa731db7bca0b5772c7207fbc732a"
+ },
+ "gico": {
+  "bytes": 159110,
+  "sha256": "3233a2e1bdaaf9c9534d33d12849c3d0f4719eef5f2f8120db8f37e586efeec2",
+  "file": "gico_typing_speed.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#586E92",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

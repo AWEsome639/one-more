@@ -1,0 +1,28 @@
+{
+ "id": "chinese_checkers",
+ "name": "中国跳棋",
+ "enName": "Chinese Checkers",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a star-board jumping race game (Chinese Checkers). Centred, filling about three quarters of the square, a six-pointed star wooden board in warm oak dotted with round holes, clusters of glossy pegs in ruby, sapphire, emerald, marigold and violet, one ruby peg hopping high across a glowing dotted arc toward the opposite star tip. Background: soft coral-peach wash with lavender corners. Palette: ruby red, sapphire blue, emerald green, marigold, violet, oak brown, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a six-pointed star board with colourful pegs. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename chinese_checkers.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/chinese_checkers/chinese_checkers.png .",
+ "raw": {
+  "bytes": 2948944,
+  "sha256": "33b442e64cae6774124b60d38787afeced36f7c9981c98a04d0c9d0024f26aa1"
+ },
+ "src": {
+  "bytes": 1912435,
+  "sha256": "ce4109327380a76f88f4c44c3c619e6c7cda74c7ebe7fac6ca4237875d814c43"
+ },
+ "gico": {
+  "bytes": 152437,
+  "sha256": "88d1f6aa04142301b59d41bbed4de8349cdfdfb9e01b788bb2a498cdc50f5b59",
+  "file": "gico_chinese_checkers.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D48E7E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

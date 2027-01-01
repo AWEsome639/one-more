@@ -1,0 +1,28 @@
+{
+ "id": "tangram",
+ "name": "七巧板",
+ "enName": "Tangram",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a geometric puzzle game about filling a silhouette with tangram bricks. Centred, filling about three quarters of the square, a dark plum rabbit-shaped shadow silhouette on a warm wooden tray, mostly filled in with four bright lacquered geometric bricks in coral, turquoise, saffron and cream, with one triangle brick hovering just above the last empty matching gap and a soft golden outline tracing the silhouette. Background: warm rice-paper cream wash with faint bamboo shadows. Palette: rice-paper cream, coral, turquoise, saffron, plum shadow, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the rabbit-shaped silhouette filled with bright geometric bricks. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename tangram.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/tangram/tangram.png .",
+ "raw": {
+  "bytes": 3048735,
+  "sha256": "4628b942ff3f00059d260a3e30d432fec5803c709ed460f167bc299c26aac9cc"
+ },
+ "src": {
+  "bytes": 2063697,
+  "sha256": "334c51e73c5e52a011beb2f5edfb53af4af9ce55da3e3d9c2158869b4ef78460"
+ },
+ "gico": {
+  "bytes": 156610,
+  "sha256": "a4e94b6c2b4ba286c5f7a7a50bada9dadbeecf3b013b833c8b9d96a308e6fac7",
+  "file": "gico_tangram.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#915C44",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

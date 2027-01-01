@@ -1,0 +1,28 @@
+{
+ "id": "goofspiel",
+ "name": "竞价战争",
+ "enName": "Goofspiel",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a bidding card game about playing bid cards against prize cards to outguess a rival. Centred, filling about three quarters of the square, two fanned hands of face-down cards with crimson and cobalt patterned backs facing each other across a glowing center prize card bearing a big golden star, one face-down bid card sweeping up toward the prize with a bold golden arrow, and tiny prize cards with gem and crown emblems fanned behind. Background: emerald card-table wash with soft gold filigree corners. Palette: emerald green, crimson, cobalt blue, gold, cream, ivory; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two card fans competing over a glowing star prize card. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename goofspiel.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/goofspiel/goofspiel.png .",
+ "raw": {
+  "bytes": 3176041,
+  "sha256": "d9bc409cbbd674079299ebeea21ce656d7e79b60628dec09e3090395bc9f06a5"
+ },
+ "src": {
+  "bytes": 2309322,
+  "sha256": "d2fa628848ba81fc676a322a6c1c7c75e6070c279f449d5e1668c10bbf5616a8"
+ },
+ "gico": {
+  "bytes": 169389,
+  "sha256": "796290cd963e605255600ec607d17efd98001fffb28f899821bcb2c16ef64d46",
+  "file": "gico_goofspiel.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#687C6A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

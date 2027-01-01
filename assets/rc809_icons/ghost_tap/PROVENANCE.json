@@ -1,0 +1,28 @@
+{
+ "id": "ghost_tap",
+ "name": "幽灵点击",
+ "enName": "Ghost Tap",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about tapping targets that appear and fade like ghosts (Ghost Tap). Centred, filling about three quarters of the square, a small friendly cartoon ghost shaped like a soft white sheet with two simple dark button eyes and a little wavy tail, popping out of a glowing lavender target ring, with two fainter translucent ghost silhouettes fading behind it, golden sparkles and a bright tapping starburst at the ring's center. Background: spooky lavender-blue night wash with misty corners. Palette: soft lavender, ghost white, teal, warm gold, deep blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the cute white ghost rising from a glowing ring. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename ghost_tap.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/ghost_tap/ghost_tap.png .",
+ "raw": {
+  "bytes": 2821715,
+  "sha256": "a762460df15491e5393fc00cb292564c16da9ab995a6eed883a7184c05050ee1"
+ },
+ "src": {
+  "bytes": 1927626,
+  "sha256": "d895cc8dbef145851f11995a81ac979f07c97790d0f9d0c0128632180a8111da"
+ },
+ "gico": {
+  "bytes": 140616,
+  "sha256": "2526c7fe62d7db8794db39dcfe80bd2e17cd79f9c2ec2dab0de29115f4b283c2",
+  "file": "gico_ghost_tap.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7A789C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

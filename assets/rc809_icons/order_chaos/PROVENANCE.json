@@ -1,0 +1,28 @@
+{
+ "id": "order_chaos",
+ "name": "秩序与混沌",
+ "enName": "Order and Chaos",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a five-in-a-row versus chaos board game (Order and Chaos). Centred, filling about three quarters of the square, a smoky six-by-six grid board with a glowing golden line of five tokens made of cream crosses and charcoal rings, while the lower corner swirls into a whirlwind of tumbling loose crosses and rings in coral and pale gold. Background: smoky slate-blue wash with soft amber corners. Palette: amber gold, cream, slate blue, charcoal, terracotta, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing five-token line inside a swirling board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename order_chaos.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/order_chaos/order_chaos.png .",
+ "raw": {
+  "bytes": 1966074,
+  "sha256": "c99f7b0e2451369730a116acdaae06b57dc598f37882a068bc2d3f7562ded0ac"
+ },
+ "src": {
+  "bytes": 2083088,
+  "sha256": "f7571cd87e794064ce5d5d30be4792e5093cb0aa97f35c63bcfc275716bbe0d4"
+ },
+ "gico": {
+  "bytes": 159927,
+  "sha256": "6f4e719351366221d6e7d3dfe4daf76f69d719ca9f209adecfcc74f558a74a0d",
+  "file": "gico_order_chaos.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#938B80",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

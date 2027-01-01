@@ -1,0 +1,28 @@
+{
+ "id": "sim",
+ "name": "涂边",
+ "enName": "Sim",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a triangle-avoiding edge-colouring game (Sim). Centred, filling about three quarters of the square, six bright brass beads arranged in a hexagon and linked by a web of fine dark lines, a chubby paintbrush colouring one line coral pink, a small triangle of three coral edges glowing like a warning ember, several other lines already painted teal blue. Background: deep charcoal-blue wash with soft peach corners. Palette: coral pink, teal blue, brass gold, cream, charcoal, peach; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: six brass beads linked by a web of coloured lines. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sim.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sim/sim.png .",
+ "raw": {
+  "bytes": 3044997,
+  "sha256": "0d7806334801a35adddbd3182e68cb9e6722ae587d0e8d71653cce4f8b1dc1fe"
+ },
+ "src": {
+  "bytes": 2070658,
+  "sha256": "ced66e1b64b0a58e32b4f819c8f8ab498338073052c82562f1a5e4f8394666b3"
+ },
+ "gico": {
+  "bytes": 161369,
+  "sha256": "eea7683744e0326a6e4d93be0ca7dfaaf218d7467817547b46bfddfaa1972e7c",
+  "file": "gico_sim.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#6C696A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

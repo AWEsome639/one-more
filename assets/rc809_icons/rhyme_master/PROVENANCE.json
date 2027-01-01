@@ -1,0 +1,28 @@
+{
+ "id": "rhyme_master",
+ "name": "押韵大师",
+ "enName": "Rhyme Master",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sound game that picks the word rhyming with a target word (Rhyme Master). Centred, filling about three quarters of the square, two plump silver tuning forks standing side by side, both quivering in unison with identical concentric golden sound rings rippling out and intertwining, tiny musical-note confetti shapes floating around them. Background: velvet-violet wash with magenta stage glow. Palette: velvet violet, silver, gold, magenta, cream, teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two tuning forks with matching golden sound rings. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename rhyme_master.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/rhyme_master/rhyme_master.png .",
+ "raw": {
+  "bytes": 3015264,
+  "sha256": "fbb2a4428fd7ab26dcac7b1831eb8ba3fd7c7ed1d1bde2ec4d2c369f632ab24a"
+ },
+ "src": {
+  "bytes": 2057058,
+  "sha256": "4fa911e515755a3d3a4648be1a785323ffe4eb66030bce01a672ff8a74a9458c"
+ },
+ "gico": {
+  "bytes": 151333,
+  "sha256": "31a501b39c269db1246f1587ada27b93b47445c6800e7c8709066408fc15ad59",
+  "file": "gico_rhyme_master.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#834E61",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

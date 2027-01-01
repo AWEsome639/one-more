@@ -1,0 +1,28 @@
+{
+ "id": "algebraic_inequality_solver",
+ "name": "解不等式",
+ "enName": "Algebraic Inequality Solver",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an inequality-solving seesaw puzzle game (Algebraic Inequality Solver). Centred, filling about three quarters of the square, a chunky wooden seesaw tilted with one big glowing ruby gem on the raised left end and a pile of three smaller sun-yellow gems on the lowered right end, a bold glowing golden arrow-ribbon curving toward the heavier side; soft sparkles, a tiny green hill and drifting clouds sit beneath. Background: rose-coral wash. Palette: ruby red, sun yellow, rose pink, turquoise, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a tilted seesaw with one ruby gem outweighing yellow gems. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename algebraic_inequality_solver.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/algebraic_inequality_solver/algebraic_inequality_solver.png .",
+ "raw": {
+  "bytes": 2773572,
+  "sha256": "1a780891092ae182a00add17d39f4aad826e1d6ecffd3943a805086db45616c1"
+ },
+ "src": {
+  "bytes": 1945551,
+  "sha256": "436cd5ced221484dd645330f3c84a8fb25b8e8cf15cfba4a930bcfd18fb34d6a"
+ },
+ "gico": {
+  "bytes": 140239,
+  "sha256": "069f0a2a12050d42536a7654e4dc6706d896e406baaf6b7ebf06da26b641894a",
+  "file": "gico_algebraic_inequality_solver.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DCAE9D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

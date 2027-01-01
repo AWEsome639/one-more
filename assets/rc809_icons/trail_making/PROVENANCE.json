@@ -1,0 +1,28 @@
+{
+ "id": "trail_making",
+ "name": "连线测验",
+ "enName": "Trail Making",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a speeded trail game that alternates between two kinds of markers to link them in order (Trail Making). Centred, filling about three quarters of the square, a winding S-shaped dotted trail linking a chain of little candy-coloured tokens that alternate between round suns and triangular stars, from a big glowing golden start token to a crowned finish token, a pencil tip resting on the trail. Background: warm sand-yellow wash with pale turquoise flecks. Palette: sand yellow, tangerine, turquoise, raspberry, cream, graphite; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a winding trail linking alternating shapes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename trail_making.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/trail_making/trail_making.png .",
+ "raw": {
+  "bytes": 1790993,
+  "sha256": "4bb69d1b12c8c8ef989d8faaa9c73ac2a204acbfa21bb853517e11c626e4ddc8"
+ },
+ "src": {
+  "bytes": 2039939,
+  "sha256": "1d7212af7e3769cd267d876e6bf25e523117d0fbccf46a73cb1c3f6e9ab531b6"
+ },
+ "gico": {
+  "bytes": 145521,
+  "sha256": "32d83ed3c1d4a5c00c7d873710618eff9983f650a0e0c077cd321cbdf2508fc9",
+  "file": "gico_trail_making.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E6C88C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

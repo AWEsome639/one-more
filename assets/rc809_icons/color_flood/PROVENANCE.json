@@ -1,0 +1,28 @@
+{
+ "id": "color_flood",
+ "name": "色彩洪水",
+ "enName": "Color Flood",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a flood-fill color puzzle game (Color Flood). Centred, filling about three quarters of the square, a big curling wave of vivid coral water sweeping across a rounded four-by-four mosaic of tiny multicolored tiles in turquoise, lemon, mint and violet, repainting every tile it touches a single glowing coral; sparkling droplets leap from the crest, and a tiny golden starfish rests on one corner of the board. Background: pale seafoam wash. Palette: coral, turquoise, lemon yellow, mint, deep teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a coral wave washing over a mosaic of colored tiles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename color_flood.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/color_flood/color_flood.png .",
+ "raw": {
+  "bytes": 2652955,
+  "sha256": "8790ca4fac8b8f8639bc4d174f8cf1c9665609bc06c40a31c792b25d9f44052a"
+ },
+ "src": {
+  "bytes": 1894034,
+  "sha256": "5008e6407b11e71ccac3bc4438f807731f72d095b05521bbcee1e24c16c1ddfa"
+ },
+ "gico": {
+  "bytes": 139266,
+  "sha256": "e455d4405a086dfec55ae0f17722886bfcad4dbbcbc8d4836b40ee7d4a9ddbcc",
+  "file": "gico_color_flood.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B4D0CB",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

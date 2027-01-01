@@ -1,0 +1,28 @@
+{
+ "id": "tafl",
+ "name": "维京棋",
+ "enName": "Hnefatafl",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a Viking-era strategy board game about shielding the king piece to a corner. Centred, filling about three quarters of the square, an open wooden grid board with a tall golden king piece wearing a tiny crown at the center, ringed closely by four slate-blue shield-shaped warrior pieces, and a glowing golden corner square at the board edge with a dotted golden escape path curving from the king toward it, a round painted wooden shield resting in the corner. Background: cold fjord steel-blue wash with soft snowflake specks. Palette: steel blue, frost white, golden amber, slate, walnut, crimson trim; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the golden king piece in a ring of shields with corner glow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename tafl.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/tafl/tafl.png .",
+ "raw": {
+  "bytes": 3025328,
+  "sha256": "c5ba28a05a4ebbfa4dd77f7bd4e15dd2e7ffe85b519231b924117b4aade69223"
+ },
+ "src": {
+  "bytes": 2143077,
+  "sha256": "3c0b00c02036de2610090f6d5cac309521815d478f2ee203357ca75fda1b653a"
+ },
+ "gico": {
+  "bytes": 167525,
+  "sha256": "5bbb99b65a4a9a4f4f2f6774ed7cb22604bfd4ed68b8eafd58aa83c67584fbfc",
+  "file": "gico_tafl.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#82858F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

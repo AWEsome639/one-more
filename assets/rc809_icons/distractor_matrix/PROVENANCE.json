@@ -1,0 +1,28 @@
+{
+ "id": "distractor_matrix",
+ "name": "干扰矩阵",
+ "enName": "Distractor Matrix",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a focus game counting target symbols among distractors (Distractor Matrix). Centred, filling about three quarters of the square, a four-by-four panel of mixed shapes, with bright golden stars that glow and tiny round blue pebbles that fade into the background; a soft spotlight beam falls on one star and a few loose sparkles drift above, making the stars clearly stand out from the faded blue distractors. Background: slate grey-blue wash with cool stone corners. Palette: gold, slate blue, coral, warm cream, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a grid of glowing gold stars among faded blue dots. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename distractor_matrix.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/distractor_matrix/distractor_matrix.png .",
+ "raw": {
+  "bytes": 2818355,
+  "sha256": "ddd8100acd0502043c7a4321b94928df618dd43aaeafa28a745b4a643df2c7db"
+ },
+ "src": {
+  "bytes": 1943577,
+  "sha256": "c2785e0e60e47ffc566cecf9624d99dd3cfb694641d9fb562d34b803ba4f2956"
+ },
+ "gico": {
+  "bytes": 142968,
+  "sha256": "ff79a83f814f0ee1a1006558bf07d80ffaee851cedbd409e0b090281f9768069",
+  "file": "gico_distractor_matrix.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A29A90",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

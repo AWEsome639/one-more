@@ -1,0 +1,28 @@
+{
+ "id": "sum_pyramid",
+ "name": "数字金字塔",
+ "enName": "Sum Pyramid",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number pyramid puzzle where lower pairs sum to the block above (Sum Pyramid). Centred, filling about three quarters of the square, a small stepped pyramid built of chunky sandstone blocks, each block cradling glowing turquoise orbs, pairs of orbs from the lower row joined by golden light threads flowing into a single brighter orb in the block above, a few floating beads and sparkles at the apex. Background: warm sandstone wash with desert-dune corners. Palette: sand gold, turquoise, terracotta, cream, deep brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the stepped pyramid of glowing orbs. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sum_pyramid.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sum_pyramid/sum_pyramid.png .",
+ "raw": {
+  "bytes": 2803712,
+  "sha256": "795d1585a3d63126af74ccceff8ecc99354c27fe4142eeaf03a4cdb7b9e516f9"
+ },
+ "src": {
+  "bytes": 1974986,
+  "sha256": "581948fb64d74cdf698e140b756ecd00d2b5b6feb17ffe0cbc4fc512f65e8853"
+ },
+ "gico": {
+  "bytes": 141953,
+  "sha256": "a13e9803e2dced5a2c712f2ce453973409a4e7684b78100614285a0fc1865495",
+  "file": "gico_sum_pyramid.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DEBD92",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

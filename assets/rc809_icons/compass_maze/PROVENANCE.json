@@ -1,0 +1,28 @@
+{
+ "id": "compass_maze",
+ "name": "罗盘迷宫",
+ "enName": "Compass Maze",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a maze game where a compass ribbon gives the next direction (Compass Maze). Centred, filling about three quarters of the square, a round brass compass rose with a bright red-and-gold needle resting on a folded parchment maze map, and a little ribbon strip curling beneath it stamped with chunky arrowheads in different directions, while a small gold trail of arrow shapes leads toward a tiny star flag at the corner. Background: parchment-tan wash with warm brass corners. Palette: brass gold, navy blue, coral red, parchment cream, ink brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a brass compass with a ribbon of arrowheads. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename compass_maze.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/compass_maze/compass_maze.png .",
+ "raw": {
+  "bytes": 2966392,
+  "sha256": "1cefaad659984c82a57584ec6597633a03df6d14e06ccec89e7771d15bfd4048"
+ },
+ "src": {
+  "bytes": 2169367,
+  "sha256": "5db843cd2f6b26512bbcf40afc7f457af749b79522d46afcb9f3d58844c09879"
+ },
+ "gico": {
+  "bytes": 164723,
+  "sha256": "06e8b0751a4be5103c4e51b4c7f1cef973eef06e8227c786754192cb634906aa",
+  "file": "gico_compass_maze.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CFAB82",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

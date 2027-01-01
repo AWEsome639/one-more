@@ -1,0 +1,28 @@
+{
+ "id": "hue_sort",
+ "name": "色相排序",
+ "enName": "Hue Sort",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a colour perception puzzle game sorting tiles by hue (Hue Sort). Centred, filling about three quarters of the square, sixteen glossy colour tiles arranged in a slightly scrambled four-by-four grid, with one diagonal row snapping into a smooth rainbow gradient from crimson through orange, yellow, green, teal and violet, glowing softly at the neat end, while a pair of tiles mid-swap arcs above with sparkles. Background: soft ivory wash with pale blush corners. Palette: full rainbow gradient, crimson, teal, violet, warm ivory; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a grid of colour tiles forming a glowing rainbow row. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename hue_sort.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/hue_sort/hue_sort.png .",
+ "raw": {
+  "bytes": 2711683,
+  "sha256": "b302885cfef14e4fe9a1b5e5e34a98a7a0c010d8e763f0132cd535d74c86fa0c"
+ },
+ "src": {
+  "bytes": 1912687,
+  "sha256": "23d94483251e41e29fbf3d960ac84483c04b623917478024e4570e4ddc77ad0a"
+ },
+ "gico": {
+  "bytes": 142170,
+  "sha256": "c03e64e2427e367abe072b1be6cc3f434457b5d2eb792f887e1fb411fb0d66e7",
+  "file": "gico_hue_sort.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C4B4AE",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

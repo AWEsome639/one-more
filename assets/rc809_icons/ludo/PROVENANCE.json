@@ -1,0 +1,28 @@
+{
+ "id": "ludo",
+ "name": "飞行棋",
+ "enName": "Ludo",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a roll-and-race aeroplane board game (Ludo). Centred, filling about three quarters of the square, a cheerful cross-shaped board with four rounded corner hangars in cherry red, butter yellow, sky blue and leaf green, four plump toy propeller planes, one cherry-red plane lifting off beside a chunky ivory die showing six golden pips, a dotted rainbow flight path curving toward the golden home circle. Background: candy sky-blue wash with warm cream corners. Palette: cherry red, butter yellow, sky blue, leaf green, ivory, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a toy plane taking off beside a six-pip die on a cross board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename ludo.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/ludo/ludo.png .",
+ "raw": {
+  "bytes": 2906641,
+  "sha256": "e642d697d3cf11c927c2120fd8b31f39ffdd54a48e0be7611167cb2a550587f7"
+ },
+ "src": {
+  "bytes": 1980888,
+  "sha256": "d00601b116e98aa18d1504da4d9551843c6fcc8ed7413d9fdbe6de54f15fceab"
+ },
+ "gico": {
+  "bytes": 158402,
+  "sha256": "0fe420cd899621ea6e60f07942989a5c556cfb7785e6c85457687507dace8704",
+  "file": "gico_ludo.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B2B4AD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

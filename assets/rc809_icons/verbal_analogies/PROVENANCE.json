@@ -1,0 +1,28 @@
+{
+ "id": "verbal_analogies",
+ "name": "词语类比",
+ "enName": "Verbal Analogies",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-relationship analogy puzzle game (Verbal Analogies). Centred, filling about three quarters of the square, an old golden balance scale perfectly level, holding two pairs of glossy round tokens: on the left pan a small coral bead matched with a larger coral bead, on the right pan a small teal bead matched with a single glowing star-shaped token, with a pair of short parallel gold bars floating between the pans. Background: deep forest-green wash with mossy corners. Palette: forest green, gold, coral, ivory, ink green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a golden balance scale weighing matched tokens. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename verbal_analogies.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/verbal_analogies/verbal_analogies.png .",
+ "raw": {
+  "bytes": 2754055,
+  "sha256": "fa1c8acee4869ae99e7a76cab052b3b9f75d1dcbf0aac34a080afe026856f39c"
+ },
+ "src": {
+  "bytes": 1994383,
+  "sha256": "db63728e87b4dcb93e3ed7f7da56d72c5ccb3a8cbb56fda6a185bc76b0732c40"
+ },
+ "gico": {
+  "bytes": 144623,
+  "sha256": "428ade10f9cb9f6b642950ef5df9c895a80ac30ab0625161d138bda38da704da",
+  "file": "gico_verbal_analogies.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#47583B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

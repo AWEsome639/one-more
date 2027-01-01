@@ -1,0 +1,28 @@
+{
+ "id": "word_association_recall",
+ "name": "词汇联想",
+ "enName": "Word Association Recall",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game pairing words with their associated ideas (Word Association Recall). Centred, filling about three quarters of the square, two plump blank speech bubbles floating side by side and tied together with a glowing heart-shaped knot of golden thread; one bubble is vivid coral and crisp, the other softly fading into mist with a dotted outline like a half-remembered thought, and a little fluff of thought-cloud puffs drifts behind them. Background: periwinkle dusk wash with soft plum corners. Palette: periwinkle blue, coral, plum, warm gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two speech bubbles linked by a heart-shaped thread. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename word_association_recall.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/word_association_recall/word_association_recall.png .",
+ "raw": {
+  "bytes": 1714791,
+  "sha256": "a7188c245d28e7e32e538f82f63d622a6ce9c832cf8a9cf4a6a0632c7d4c17d0"
+ },
+ "src": {
+  "bytes": 1931910,
+  "sha256": "9e71e73c509381cfa5e1dca3c72683168b1b5f537b1119f9b242d02072e0dded"
+ },
+ "gico": {
+  "bytes": 131537,
+  "sha256": "9252fb6214a9009cb1f5bacdece9ff1844b3184fe8e58b7501dd7b09fd343b66",
+  "file": "gico_word_association_recall.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A59EBE",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

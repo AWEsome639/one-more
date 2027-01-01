@@ -1,0 +1,28 @@
+{
+ "id": "letter_grid_swapper",
+ "name": "字母换位",
+ "enName": "Letter Grid Swapper",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a swap puzzle that exchanges tiles in a grid until every row lines up (Letter Grid Swapper). Centred, filling about three quarters of the square, a three-by-three sliding puzzle tray of glossy rounded candy-coloured tiles, each stamped with a simple abstract mark, two tiles, one coral and one teal, lifted mid-swap with curved golden exchange arrows looping between them. Background: candy-shop lavender wash with white sprinkles. Palette: lavender, coral, teal, lemon, white, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a square tile tray with two tiles swapping. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename letter_grid_swapper.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/letter_grid_swapper/letter_grid_swapper.png .",
+ "raw": {
+  "bytes": 1821889,
+  "sha256": "f6996854afa23e7d9502686085c00362f9c89e59681a4598f41d3d21eb53c4bd"
+ },
+ "src": {
+  "bytes": 2069944,
+  "sha256": "e8e52d81dd11873dddea42806eb9ed3494facbac5331385c4d4812500035c9b1"
+ },
+ "gico": {
+  "bytes": 158565,
+  "sha256": "8a5b16c91b644bbbf878d53cc4f09de6ee032e3e5874d5d200d3d331b1db5e79",
+  "file": "gico_letter_grid_swapper.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BB9EAD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

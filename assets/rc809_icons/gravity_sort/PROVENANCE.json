@@ -1,0 +1,28 @@
+{
+ "id": "gravity_sort",
+ "name": "重力排序",
+ "enName": "Gravity Sort",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a physics sorting game tilting the board so coloured balls fall into order (Gravity Sort). Centred, filling about three quarters of the square, a tilted wooden ball-sorting board with little chutes and pockets, glossy marbles in ruby, cobalt and sunflower rolling down together in colour groups, with bright motion streaks and a few bouncing sparkles where the balls click into their slots. Background: warm honey-tan wash with toasted cream corners. Palette: honey wood, ruby red, cobalt blue, sunflower yellow, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: coloured marbles rolling down a tilted wooden board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename gravity_sort.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/gravity_sort/gravity_sort.png .",
+ "raw": {
+  "bytes": 1820761,
+  "sha256": "9aedc151334cd1b10db321c5508538ff910b92812dcbf6b2549ec40c398ddbd0"
+ },
+ "src": {
+  "bytes": 2064431,
+  "sha256": "aedf4c86cf0d4025ed3f1c1eac7da135d15a36606ef164bc7ba4dcabf109f706"
+ },
+ "gico": {
+  "bytes": 147825,
+  "sha256": "91c0197f342b4caf4c098b6cf62cadfa6c49bf02f09181c03de92c2b253d376e",
+  "file": "gico_gravity_sort.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E0C2A4",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

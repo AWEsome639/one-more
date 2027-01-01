@@ -1,0 +1,28 @@
+{
+ "id": "knights_knaves",
+ "name": "骑士与无赖",
+ "enName": "Knights & Knaves",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a truth and lies logic puzzle about knights who always tell the truth and knaves who always lie. Centred, filling about three quarters of the square, two rounded game pieces facing each other on a tiny floating island, a polished silver knight helmet piece with a glowing halo and a speech bubble holding a bright golden sun, and a dark hooded rogue piece with a sly shadow aura and a speech bubble holding a forked smoky swirl, with a small brass balance scale between them. Background: muted lavender-grey wash with soft mist bands. Palette: lavender grey, polished silver, midnight purple, gold, slate, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the silver knight and dark hooded piece with two speech bubbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename knights_knaves.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/knights_knaves/knights_knaves.png .",
+ "raw": {
+  "bytes": 1744434,
+  "sha256": "bd3807fbb1e803b29b5ca280c3d179c1912b1bfe40090842cb9ed21ada7cbb5c"
+ },
+ "src": {
+  "bytes": 1951699,
+  "sha256": "feeefb5e20b67878c59be3f0f2115a35f17f9276a58baabae9b3e8cbd173f6a7"
+ },
+ "gico": {
+  "bytes": 145037,
+  "sha256": "fe9763bdbbb2a579a30cf8a7e45d4201a45c5588b8c83f919cefe0cb03f699c0",
+  "file": "gico_knights_knaves.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A69AA3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

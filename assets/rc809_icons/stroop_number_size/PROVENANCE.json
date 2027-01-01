@@ -1,0 +1,28 @@
+{
+ "id": "stroop_number_size",
+ "name": "数字大小",
+ "enName": "Stroop Number Size",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a size-versus-value puzzle where a misleading font size must be ignored to judge the value (Stroop Number Size). Centred, filling about three quarters of the square, a playful seesaw scale balancing an oversized pale pastel plum against a tiny but deeply saturated purple grape, little tick-mark flowers along the ruler beam and a glowing level bubble at the pivot. Background: peach-cream wash with soft apricot edges. Palette: peach, plum purple, lime green, butter yellow, coral, chocolate; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a huge pale fruit and tiny dark fruit on a seesaw. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename stroop_number_size.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/stroop_number_size/stroop_number_size.png .",
+ "raw": {
+  "bytes": 1697241,
+  "sha256": "2d031dff95163435d80b0a54ad4ed4d5710c13d34ca98d53e846a8cd582edb29"
+ },
+ "src": {
+  "bytes": 1927870,
+  "sha256": "d6b30bafd77f27cba55f303ce5f2dd800f8e084bc4cd96dd661876ac69730f09"
+ },
+ "gico": {
+  "bytes": 141387,
+  "sha256": "940146eab58443ce9da8c2cd4f99f24d1a0d708ce10b66c7e94a88a46660ba92",
+  "file": "gico_stroop_number_size.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E7C1A2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

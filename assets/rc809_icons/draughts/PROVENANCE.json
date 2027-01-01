@@ -1,0 +1,28 @@
+{
+ "id": "draughts",
+ "name": "国际跳棋",
+ "enName": "Draughts",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an international long-capture draughts game (Draughts). Centred, filling about three quarters of the square, a deep walnut ten-by-ten board with dark playing squares, tall ridged ivory discs and smaller charcoal discs, one ivory disc caught in a chain of jumps over two charcoal discs along looping golden dotted arcs, and one crowned ivory king disc with a tiny golden crown emblem. Background: deep charcoal-brown wash with warm gold corners. Palette: ivory, charcoal, walnut brown, royal blue, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: an ivory disc chain-jumping over dark discs. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename draughts.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/draughts/draughts.png .",
+ "raw": {
+  "bytes": 2930401,
+  "sha256": "d94696c6bb58198186d583e434b72d3b05fefe96b90464660638bcf2729f5d6d"
+ },
+ "src": {
+  "bytes": 1906713,
+  "sha256": "285b6a29014722b0fcefa63836951c2089a4754210d3aa79fefda7ff3e01565a"
+ },
+ "gico": {
+  "bytes": 150654,
+  "sha256": "44f081dfb169d3118816ad5dc20238a4154356932268217333f8bd36658a5943",
+  "file": "gico_draughts.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#3E312E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

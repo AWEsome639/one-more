@@ -1,0 +1,28 @@
+{
+ "id": "ultimate_tic_tac_toe",
+ "name": "终极井字棋",
+ "enName": "Ultimate Tic-Tac-Toe",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a nested nine-board tic-tac-toe strategy game (Ultimate Tic-Tac-Toe). Centred, filling about three quarters of the square, a large rounded wooden frame holding nine small three-by-three boards, three of the little boards glowing amber with rows of three golden stars, a plump tangerine arrow sweeping from one small board toward the next, and a glossy turquoise ring dropping into a cell with a small spark. Background: warm marigold wash with dusty teal corners. Palette: marigold, turquoise, gold star yellow, walnut brown, cream, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: nine mini grids with starry rows and a sweeping arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename ultimate_tic_tac_toe.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/ultimate_tic_tac_toe/ultimate_tic_tac_toe.png .",
+ "raw": {
+  "bytes": 3137431,
+  "sha256": "5163d9a7081a461edc6e710ebf6b3087933ceb73bd519c72ac7e2b929b257162"
+ },
+ "src": {
+  "bytes": 2073242,
+  "sha256": "fafa136be80b0a910ebad3c62e9976417aa297628777c17485aed91e05f3dc3a"
+ },
+ "gico": {
+  "bytes": 158806,
+  "sha256": "9ed7cf3fbccf6cb7cd8f51d96cf506754c43105a03351cc46d912f323b4d1c99",
+  "file": "gico_ultimate_tic_tac_toe.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AC8252",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

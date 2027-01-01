@@ -1,0 +1,28 @@
+{
+ "id": "subitizing_rush",
+ "name": "数量直觉",
+ "enName": "Subitizing Rush",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a fast estimation game where you see how many dots flash by at a glance (Subitizing Rush). Centred, filling about three quarters of the square, a scatter of five plump round candy dots, three coral and two golden, clustered inside a soft cream cloud shape, surrounded by quick radiating flash lines as if caught in a brief pop of light. Background: soft cloud-grey wash with lemon-yellow warmth. Palette: coral, golden yellow, cloud grey, cream, teal, berry pink; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a small cluster of five bright candy dots. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename subitizing_rush.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/subitizing_rush/subitizing_rush.png .",
+ "raw": {
+  "bytes": 1677051,
+  "sha256": "7fae4d1dcbe6110a7c4bc1c077e47d2815139d3467f756d1b19ba2a9888ce4cf"
+ },
+ "src": {
+  "bytes": 1894742,
+  "sha256": "a2769280ffcd8760dfc74568075970a2bfbdde118e80258f566d80db4602b33d"
+ },
+ "gico": {
+  "bytes": 135722,
+  "sha256": "ef1ca4f15a0cb2354ac628556531117968b613e2d0055138a0a54bb6d5c9cd96",
+  "file": "gico_subitizing_rush.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D9CBBE",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

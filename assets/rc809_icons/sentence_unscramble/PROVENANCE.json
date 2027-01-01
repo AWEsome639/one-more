@@ -1,0 +1,28 @@
+{
+ "id": "sentence_unscramble",
+ "name": "句子重组",
+ "enName": "Sentence Unscramble",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sentence-reordering word puzzle game (Sentence Unscramble). Centred, filling about three quarters of the square, six colourful blank rectangular word tiles tumbling in scrambled order above a curled parchment scroll, with a sweeping curved arrow showing them sliding back into one neat straight line on the scroll; the tiles carry only plain stripes and dots, never readable characters, and a feather quill rests at the side. Background: light sky-blue wash with soft cloud wisps. Palette: sky blue, cream, coral red, navy ink, butter yellow; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: six tilting tiles snapping into one line on a scroll. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sentence_unscramble.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sentence_unscramble/sentence_unscramble.png .",
+ "raw": {
+  "bytes": 1701393,
+  "sha256": "953bf2b105ce3ddb0893bccd205e948a3ef674ad431b5126f8b89760dca81f80"
+ },
+ "src": {
+  "bytes": 1921929,
+  "sha256": "708df8c71141d1e6423b457b1a8bead2d16c2ea1d45bbec10bdcf5d073c92cdc"
+ },
+ "gico": {
+  "bytes": 139961,
+  "sha256": "47e0126ae576ffd568355601294b817375a0f9935ff72603fc168c61006a16f2",
+  "file": "gico_sentence_unscramble.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B5C5D0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

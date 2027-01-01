@@ -1,0 +1,28 @@
+{
+ "id": "exponent_tower",
+ "name": "指数塔",
+ "enName": "Exponent Tower",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a quick math game about calculating power towers (Exponent Tower). Centred, filling about three quarters of the square, a tall tiered tower of glowing square blocks rising in steep multiplicative growth, each tier built from bright stacked exponent beads and doubled cubes, small electric sparks and upward arrows of light swirling around the top, a few loose glowing cubes tumbling at the base. Background: dusky royal-plum wash with soft violet corners. Palette: electric violet, lime green, warm gold, deep plum, soft lavender; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the tall glowing tiered tower silhouette. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename exponent_tower.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/exponent_tower/exponent_tower.png .",
+ "raw": {
+  "bytes": 2775364,
+  "sha256": "782f333eecaf1ecc742655b936e25914d713e7738a3b3a4beb1e61a773bbaa8e"
+ },
+ "src": {
+  "bytes": 1830509,
+  "sha256": "ec79f1e461cbb81175f902b56adcfc8ec0a5b9b1a3f079c7be789a284d41b658"
+ },
+ "gico": {
+  "bytes": 139030,
+  "sha256": "b2fd7de5f789f4fc214c6761557ec10aebbbf8fdf92acbe14d99ca1e7bc8d9c0",
+  "file": "gico_exponent_tower.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#744264",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

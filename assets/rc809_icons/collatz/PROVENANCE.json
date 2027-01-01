@@ -1,0 +1,28 @@
+{
+ "id": "collatz",
+ "name": "考拉兹",
+ "enName": "Collatz",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a Collatz sequence stepping-stone math game (Collatz). Centred, filling about three quarters of the square, a bouncy spiral staircase of glossy teal and coral pebbles climbing and looping through the air, some pebbles splitting into pairs and triples along the path, all arriving at one large luminous golden pebble at the bottom with a soft halo; tiny sparkles mark each hop and a curly lavender ribbon winds around the steps. Background: deep aubergine wash. Palette: plum purple, teal, coral, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a spiral pebble staircase ending at one glowing golden bead. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename collatz.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/collatz/collatz.png .",
+ "raw": {
+  "bytes": 2721783,
+  "sha256": "864526930181f5398b024f41152caef36005be056b1fd7f76f1f4aec77dbfc64"
+ },
+ "src": {
+  "bytes": 1979194,
+  "sha256": "033da8d668a57b6746395e0a7ef9c1f969ba09682ce6b25fc23d3c697c81db6c"
+ },
+ "gico": {
+  "bytes": 145722,
+  "sha256": "f3ae8c48f90fe60bd22dc0a0c727560aec26f21f545ce2b4897d35b0ccc390ca",
+  "file": "gico_collatz.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#6F4759",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

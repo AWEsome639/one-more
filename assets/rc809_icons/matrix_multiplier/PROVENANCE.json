@@ -1,0 +1,28 @@
+{
+ "id": "matrix_multiplier",
+ "name": "矩阵乘法",
+ "enName": "Matrix Multiplier",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a quick matrix multiplication game (Matrix Multiplier). Centred, filling about three quarters of the square, two small grids of tiny glowing colored beads floating at the left and top of a larger result grid, a bold luminous cross-shaped spark at the point where they meet, soft dotted light lines connecting rows to columns and filling the big grid with turquoise and plum beads. Background: dark charcoal-teal wash with smoky edges. Palette: turquoise, plum purple, warm gold, slate grey, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the big bead grid with two smaller grids feeding it. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename matrix_multiplier.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/matrix_multiplier/matrix_multiplier.png .",
+ "raw": {
+  "bytes": 2896279,
+  "sha256": "9c978d520c85bce148b3b61abb638b5707695aea9aeeb7d431a50546535d6795"
+ },
+ "src": {
+  "bytes": 1923167,
+  "sha256": "1e86a567c28b06aec532edf97f1a81e214110dfc7d8f71fbc20ac4a32bf3242d"
+ },
+ "gico": {
+  "bytes": 148967,
+  "sha256": "71c74ccd070965c37b8e74067e7d9efc35e91e0f1f1bf64a4674045311f83b28",
+  "file": "gico_matrix_multiplier.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#585C5A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

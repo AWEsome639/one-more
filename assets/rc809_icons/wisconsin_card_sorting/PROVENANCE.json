@@ -1,0 +1,28 @@
+{
+ "id": "wisconsin_card_sorting",
+ "name": "威斯康星卡片",
+ "enName": "Wisconsin Card Sorting",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a card-sorting game that follows a hidden rule based on colour, shape or count (Wisconsin Card Sorting). Centred, filling about three quarters of the square, three fanned blank playing cards with simple painted motifs, one crimson, one leaf-green and one sky-blue, each marked with a few tiny star or circle pips, dropping into three little sorting trays marked by a colour swatch, a shape token and a cluster of three dots. Background: warm oatmeal wash with dotted cream edges. Palette: oatmeal, crimson, leaf green, sky blue, mustard, sepia; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: painted cards sorting into three trays. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename wisconsin_card_sorting.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/wisconsin_card_sorting/wisconsin_card_sorting.png .",
+ "raw": {
+  "bytes": 2761199,
+  "sha256": "0010a1a4efff3bb3f62bbdec7d6f617cd7f15164978f87059b2c16f06525b060"
+ },
+ "src": {
+  "bytes": 1964736,
+  "sha256": "b0f23d615e0b7a668e686c0721da8ea77f9b9616f31a3cc8a6cc260f36b69c5e"
+ },
+ "gico": {
+  "bytes": 146488,
+  "sha256": "d0471a33b9ced47b0e59ea616b83f96b86b404d3d3a8a78cc4caf05ed1c5138e",
+  "file": "gico_wisconsin_card_sorting.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D8BCA5",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

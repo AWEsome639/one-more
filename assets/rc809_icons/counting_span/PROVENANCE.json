@@ -1,0 +1,28 @@
+{
+ "id": "counting_span",
+ "name": "计数广度",
+ "enName": "Counting Span",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about counting objects and remembering the totals (Counting Span). Centred, filling about three quarters of the square, a small wooden counting frame with two rows of glossy berry-red and mint beads, a bright cluster of glowing mint beads gathered under a soft little spotlight, and a tiny star-shaped token floating above with a golden glow like a remembered total, sparkles around the frame. Background: strawberry-milk wash with pale pink corners. Palette: berry red, mint green, cream, warm gold, soft rose; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the small bead frame with one glowing bead cluster. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename counting_span.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/counting_span/counting_span.png .",
+ "raw": {
+  "bytes": 2603130,
+  "sha256": "3a03935c95ba18a3883887931a36c3d7772e53115ca321ebf887d3c2868e3f80"
+ },
+ "src": {
+  "bytes": 1824262,
+  "sha256": "d941d3202a5a146fb349a1e0f3ed496dedb278c66598f25c6e07bfb58a5ff207"
+ },
+ "gico": {
+  "bytes": 131346,
+  "sha256": "ca5903b3260a1f3799b79b0f354986bd7a31a74f9d9a8ebb419ad2da2edace14",
+  "file": "gico_counting_span.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#F1C5B9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

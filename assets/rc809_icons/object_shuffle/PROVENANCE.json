@@ -1,0 +1,28 @@
+{
+ "id": "object_shuffle",
+ "name": "物体换位",
+ "enName": "Object Shuffle",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tracking puzzle where lidded boxes swap places to hide a gem (Object Shuffle). Centred, filling about three quarters of the square, three round lacquered boxes with ribboned lids caught mid-swap, the middle one tilted up to reveal a sparkling diamond gem tucked underneath, curved swap arrows and little motion dashes swirling around them. Background: plum-purple wash with rose-blush edges. Palette: plum, cherry red, rose pink, diamond white, warm gold, magenta; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three swapping boxes with a shining gem. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename object_shuffle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/object_shuffle/object_shuffle.png .",
+ "raw": {
+  "bytes": 1878675,
+  "sha256": "004232bd6b5f27473d9f318d0aa23127c0d68ce80a411da2eca0883d1446925d"
+ },
+ "src": {
+  "bytes": 2095294,
+  "sha256": "6b044a88905a1a33bcc98e8cae329cf81100f4d4ddabde1435374e24a4bb57fa"
+ },
+ "gico": {
+  "bytes": 150003,
+  "sha256": "3b530e8d929e84662472e5237298eef68e16b03897ccb6e7800cd50e02f96120",
+  "file": "gico_object_shuffle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B98896",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

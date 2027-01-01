@@ -1,0 +1,28 @@
+{
+ "id": "binary_matrix_rank_all",
+ "name": "矩阵秩进阶",
+ "enName": "Binary Matrix Rank All",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a matrix math puzzle game working with rows of zeros and ones (Binary Matrix Rank All). Centred, filling about three quarters of the square, a floating six-by-six grid of glossy two-tone pebbles, half luminous mint and half charcoal, arranged like a matrix; one whole row glows bright cyan and slides over another row with a shimmering sparkle trail, while faint grid lines glow beneath like a tiny chalkboard. Background: deep navy-slate wash with indigo corners. Palette: luminous mint, charcoal, glowing cyan, gold, deep navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing six-by-six pebble matrix with one bright row. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename binary_matrix_rank_all.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/binary_matrix_rank_all/binary_matrix_rank_all.png .",
+ "raw": {
+  "bytes": 2947277,
+  "sha256": "72ece8b204e0db1bd518f04a972dedb95dcc52a829bb59aa1ae20c626df0d054"
+ },
+ "src": {
+  "bytes": 2123057,
+  "sha256": "3c0414e8eade0218f6e27d6ecabf8eb0234a579411b0681f5d237a3e61bd857d"
+ },
+ "gico": {
+  "bytes": 154868,
+  "sha256": "6b44a3f1c4420fc3e353951f51d07871dd632d827c56578c75e1494a4d7da823",
+  "file": "gico_binary_matrix_rank_all.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#2B4960",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

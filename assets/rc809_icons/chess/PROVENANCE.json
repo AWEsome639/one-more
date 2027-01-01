@@ -1,0 +1,28 @@
+{
+ "id": "chess",
+ "name": "国际象棋",
+ "enName": "Chess",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic checkmate chess game (Chess). Centred, filling about three quarters of the square, a glossy ivory knight with a flowing mane and a tipped obsidian-black king with its tiny golden crown rolling off, set on a walnut-and-cream checkered board, soft golden victory glints around the fallen king and a faint star above the knight. Background: royal velvet-blue wash with warm gold corners. Palette: ivory, obsidian black, royal blue, walnut brown, honey gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a white knight beside a toppled black king. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename chess.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/chess/chess.png .",
+ "raw": {
+  "bytes": 2990028,
+  "sha256": "2152e6486e7653612ece51256f89b358876490cbf5a57e5d9f09627a18cb7305"
+ },
+ "src": {
+  "bytes": 1905126,
+  "sha256": "03924a11f2e2878ec27526043aa36495ac88e751e8c913d20da0ac3362ac734d"
+ },
+ "gico": {
+  "bytes": 150503,
+  "sha256": "039d98484cf0a27d45cb71149514eb3e09abed1ee4eba1435053ac99f94ba01c",
+  "file": "gico_chess.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#384C73",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

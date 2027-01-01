@@ -1,0 +1,28 @@
+{
+ "id": "dominosa",
+ "name": "多米诺拼盘",
+ "enName": "Dominosa",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a domino-tiling logic puzzle (Dominosa). Centred, filling about three quarters of the square, three chunky ivory domino tiles with rounded corners and simple coral and indigo pips lying on a soft sand-drawn grid, fitted together in a neat stepped chain, one tile tilted up slightly with a glint; a tiny striped beach shell and a scatter of glittering golden sand grains rest beside the chain. Background: warm sand wash. Palette: ivory, coral, indigo, sand beige, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three ivory domino tiles with colored dots on a grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename dominosa.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/dominosa/dominosa.png .",
+ "raw": {
+  "bytes": 2662878,
+  "sha256": "8daeffecf128adf36548e1048dedc52df6704c90630b26eba6687cee8250d614"
+ },
+ "src": {
+  "bytes": 1854838,
+  "sha256": "5e26f93dcd62c62cbab4926541181c95dfaaa4e94935cfdeadadb0af82031097"
+ },
+ "gico": {
+  "bytes": 144403,
+  "sha256": "f52ae0a117c2835c50720f9347cafc2206feb85282a4ae83f89676b75ef96eb0",
+  "file": "gico_dominosa.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E1CBB0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

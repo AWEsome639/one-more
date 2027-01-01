@@ -1,0 +1,28 @@
+{
+ "id": "mandelbrot",
+ "name": "分形探索",
+ "enName": "Mandelbrot",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a fractal exploration puzzle (Mandelbrot). Centred, filling about three quarters of the square, a large luminous fractal spiral teardrop with nested curling tendrils in turquoise, cobalt and gold around a dark indigo heart, a tiny golden plus-shaped sparkle at its center, delicate swirling buds and pixel-like flecks around the rim. Background: deep cosmic indigo wash with electric-cyan corners. Palette: turquoise, cobalt blue, honey gold, magenta, deep indigo, cyan; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing curling fractal spiral. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename mandelbrot.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/mandelbrot/mandelbrot.png .",
+ "raw": {
+  "bytes": 3208362,
+  "sha256": "ad2e882c69cb6c056bf585913ec857306de74e5c6951fb0b663f9e6233f8d5e1"
+ },
+ "src": {
+  "bytes": 2198387,
+  "sha256": "d00484cbd9241195146cd606d033fde35f9cf20127c680676aa4db8e89ac9d81"
+ },
+ "gico": {
+  "bytes": 165408,
+  "sha256": "fee3ccc286e4608d075976d52ebf92dc075696d95905aac5280176939d4c094f",
+  "file": "gico_mandelbrot.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#27446F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

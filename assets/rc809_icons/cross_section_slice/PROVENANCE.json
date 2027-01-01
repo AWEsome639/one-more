@@ -1,0 +1,28 @@
+{
+ "id": "cross_section_slice",
+ "name": "截面切片",
+ "enName": "Cross Section Slice",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial puzzle game imagining the cross-section of a block cube (Cross Section Slice). Centred, filling about three quarters of the square, a translucent five-by-five-by-five cube made of jelly-like blocks, cleanly sliced by a glowing golden plane that reveals a bright cross-section face dotted with a pattern of lit cells; a few thin slices peel away like cards with sparkle edges, showing the hidden layer inside. Background: pale peach wash with soft raspberry corners. Palette: peach, raspberry pink, mint green, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a translucent cube sliced open to show a glowing cross-section. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename cross_section_slice.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/cross_section_slice/cross_section_slice.png .",
+ "raw": {
+  "bytes": 2700247,
+  "sha256": "8f63cfb329d8b22ad21b78807f310b684d892bfef2244eb2d6b48b3927abbc5d"
+ },
+ "src": {
+  "bytes": 1904153,
+  "sha256": "2d96d78f4091887708cdde8d8019f09b7ab2139c2431cb7759a308535ffe2a0a"
+ },
+ "gico": {
+  "bytes": 136156,
+  "sha256": "8d49e1275f54dc447218efd8e34ad1de6736b9b2166c0367396d9bfa8972436f",
+  "file": "gico_cross_section_slice.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#F5C7B9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

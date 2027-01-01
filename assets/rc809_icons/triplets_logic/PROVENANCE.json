@@ -1,0 +1,28 @@
+{
+ "id": "triplets_logic",
+ "name": "三元逻辑",
+ "enName": "Triplets Logic",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a logic game about ordering three things from tallest to shortest using clues. Centred, filling about three quarters of the square, three plump wooden cat figurines of clearly different heights, small, medium and tall, perched on a curved wooden staircase, a golden ribbon arrow winding around them to show shortest to tallest order, and a small glowing thought bubble of connecting thread above them tying the clues together. Background: butter-yellow wash with soft cloud puffs. Palette: butter yellow, warm orange, teal, plum, cream, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three wooden cats in a clear height order on a stair. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename triplets_logic.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/triplets_logic/triplets_logic.png .",
+ "raw": {
+  "bytes": 2911500,
+  "sha256": "60a4fd962c2e18b8a0b140262dd9222be0eb59fc3dca34978d37bf12aa455e8b"
+ },
+ "src": {
+  "bytes": 1966112,
+  "sha256": "6ffe241af3e31250467b9914875d376d9f83ec2966d912791557eb73ce57f8b7"
+ },
+ "gico": {
+  "bytes": 148287,
+  "sha256": "d7103b4e3e8ad806d8b4f0c16923df769ea0254e8480a84b608ac42456a3b07d",
+  "file": "gico_triplets_logic.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C19D74",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

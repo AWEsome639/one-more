@@ -1,0 +1,28 @@
+{
+ "id": "slingshot",
+ "name": "弹弓靶场",
+ "enName": "Slingshot Range",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a projectile physics game about launching arrows at a target by choosing angle and speed. Centred, filling about three quarters of the square, a forked wooden slingshot on a small grassy mound, a feathered arrow nocked and ready, a dotted golden parabolic arc sweeping across the square to a round red-and-cream bullseye target mounted on a bale of hay at a higher level, and a fan-shaped gilded protractor arc with tick marks beside the slingshot. Background: meadow sunset-orange wash with soft hills. Palette: sunset orange, warm green, honey wood, crimson bullseye, cream, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the slingshot, dotted arc and distant round target. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename slingshot.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/slingshot/slingshot.png .",
+ "raw": {
+  "bytes": 2928875,
+  "sha256": "af6fe5c3a3fe82c5920e9fea1fcadc2c0d2ae3fc5f7cca3fd916a6a4dbb180c9"
+ },
+ "src": {
+  "bytes": 2016057,
+  "sha256": "b7f4e303d1ad64414305f2d323286f3dd96464548bbb6819f23b6abf094c81a2"
+ },
+ "gico": {
+  "bytes": 151456,
+  "sha256": "59ce86a92637451961570c520c4dbe555eb809fae51ea6c30c36d2d2116fd53c",
+  "file": "gico_slingshot.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B78F5B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "grundy",
+ "name": "格伦迪分堆",
+ "enName": "Grundy's Game",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a pebble-splitting strategy game about dividing a heap into two unequal heaps. Centred, filling about three quarters of the square, a plump mound of twenty small emerald and amethyst pebbles resting on a slate tile, splitting apart along two curved golden arrows into two clearly unequal smaller heaps, one of those heaps splitting again into two tiny piles, and a small geode with a glittering split seam beside them. Background: cool moss-green wash with soft slate chips at the corners. Palette: moss green, emerald, amethyst, slate grey, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the mound of pebbles branching into unequal smaller piles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename grundy.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/grundy/grundy.png .",
+ "raw": {
+  "bytes": 3047657,
+  "sha256": "d01b0b6d121e85aefe9df9a023282f6ef408d9e3589bfc2d6a182df8c63d7a27"
+ },
+ "src": {
+  "bytes": 2105290,
+  "sha256": "b5f7a5d85327bc0ace80ca1e1de866888941b46a1378b365cdb16ec0418ae637"
+ },
+ "gico": {
+  "bytes": 161584,
+  "sha256": "54fa1905d32468b9f3f3bf580f80487dcd1f3ca366099a666dd7be8e4c285505",
+  "file": "gico_grundy.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7E8A75",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

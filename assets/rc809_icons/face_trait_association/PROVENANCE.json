@@ -1,0 +1,28 @@
+{
+ "id": "face_trait_association",
+ "name": "人脸特征",
+ "enName": "Face Trait Association",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about linking a person with personality traits (Face Trait Association). Centred, filling about three quarters of the square, a smooth blank ivory oval portrait medallion with no facial features, framed in brushed gold, surrounded by three glowing trait tokens floating around it: a plump pink heart, a bright golden star and a turquoise spiral, each connected to the medallion by a thin ribbon thread, sparkles twinkling between. Background: pastel violet-pink wash with soft mint corners. Palette: violet, peach, mint green, warm gold, ivory; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the blank oval medallion with three glowing trait tokens. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename face_trait_association.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/face_trait_association/face_trait_association.png .",
+ "raw": {
+  "bytes": 2841731,
+  "sha256": "63dd879ac59d4b6c9a86792f95513d4ae53a8c7cae872f89bfa2904f13a4a631"
+ },
+ "src": {
+  "bytes": 1995315,
+  "sha256": "ae02a3b19914b572fec95d22ed7a56ce54de1e040996581b0ddb046791968587"
+ },
+ "gico": {
+  "bytes": 146966,
+  "sha256": "47dc273596141d99924cbba590da221a175b733e9869f76e6e7f2aec1ca9307c",
+  "file": "gico_face_trait_association.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D0B9BD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

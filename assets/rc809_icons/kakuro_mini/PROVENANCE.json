@@ -1,0 +1,28 @@
+{
+ "id": "kakuro_mini",
+ "name": "迷你数谜",
+ "enName": "Kakuro Mini",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tiny cross-sum number-grid puzzle (Kakuro Mini). Centred, filling about three quarters of the square, a slightly tilted chunky three-by-three lattice of rounded square cells in honey wood, three cells shaded plum like clue stones, the ivory cells filled with soft pastel washes, a plump yellow pencil resting across a corner with a bright golden spark, and a little string of beads lining one row and one column. Background: pale pistachio wash with warm cream corners. Palette: pistachio green, ivory, plum purple, marigold, coral, walnut brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a small three-by-three grid with a yellow pencil. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename kakuro_mini.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/kakuro_mini/kakuro_mini.png .",
+ "raw": {
+  "bytes": 2728952,
+  "sha256": "3260cc6a01db7e021600f7870faddbf02002b5c4637df1b0012ca1fa766a3b68"
+ },
+ "src": {
+  "bytes": 1819629,
+  "sha256": "005e7e8df581fcb84173c39c1482a1465fb43ed35c7ba5b6a15c01740ddbbed8"
+ },
+ "gico": {
+  "bytes": 140849,
+  "sha256": "66135ae7740e3253a07f8231e27adf76eea7a125e3ae0a5757c823fef83ad7c7",
+  "file": "gico_kakuro_mini.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BEA184",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

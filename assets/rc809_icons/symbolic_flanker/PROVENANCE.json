@@ -1,0 +1,28 @@
+{
+ "id": "symbolic_flanker",
+ "name": "符号侧抑制",
+ "enName": "Symbolic Flanker",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an attention game where you judge only the direction of the middle arrow and ignore its neighbours (Symbolic Flanker). Centred, filling about three quarters of the square, five chunky rounded arrows lined up in a row, the four outer ones pale sky-blue and all pointing left, the middle arrow bright coral-red pointing right and ringed by a glowing golden halo. Background: cool pale-blue wash with crisp white edges. Palette: sky blue, coral red, gold, cream, navy, mint; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: one coral arrow pointing opposite to four blue ones. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename symbolic_flanker.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/symbolic_flanker/symbolic_flanker.png .",
+ "raw": {
+  "bytes": 1565671,
+  "sha256": "b5430c24205635e156d6fb2712bc3d714dcc3a0e5427646ebd4dec770e1efb00"
+ },
+ "src": {
+  "bytes": 1783999,
+  "sha256": "a38ef817a95f24e526d961da32bec6f6bad246b17cfdb034c95df73f05c9934c"
+ },
+ "gico": {
+  "bytes": 122937,
+  "sha256": "3dcd5415b66693f97ed043dfa8e3f46afb6d9da3c4f2d0e79df5fa93240c5dc9",
+  "file": "gico_symbolic_flanker.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C8DFEB",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

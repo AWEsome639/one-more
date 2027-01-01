@@ -1,0 +1,28 @@
+{
+ "id": "treblecross",
+ "name": "连三成线",
+ "enName": "Treblecross",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a three-in-a-row strategy game played on a single row of twelve cells. Centred, filling about three quarters of the square, twelve small rounded wooden cells arranged in one long horizontal row, some holding plump crimson or slate-blue tokens stamped with a soft four-petal cross motif, and three adjacent crimson tokens in the middle shining bright and linked by a glowing golden ribbon to mark the winning line. Background: soft ivory wash with cherry-red corner blooms. Palette: ivory, cherry red, slate blue, gold, warm pine, ivy green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the long row of twelve cells with three glowing red tokens linked. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename treblecross.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/treblecross/treblecross.png .",
+ "raw": {
+  "bytes": 2630551,
+  "sha256": "346558ecd70f691fde3f8ffcfed3f316342da12283f39041394fbd6f4496d2f0"
+ },
+ "src": {
+  "bytes": 1893278,
+  "sha256": "5dc72906c63d68425d4b2a7044c633b6d131a82f8ab82c9e441bf40b4e9fd0b6"
+ },
+ "gico": {
+  "bytes": 140454,
+  "sha256": "b596d3b2e391d96b46f10ac65418161a88c43d780c9053bbcf42668bf3220e2d",
+  "file": "gico_treblecross.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DFBDA8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

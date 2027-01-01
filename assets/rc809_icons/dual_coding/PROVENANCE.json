@@ -1,0 +1,28 @@
+{
+ "id": "dual_coding",
+ "name": "双编码",
+ "enName": "Dual Coding",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about remembering both pictures and symbols together (Dual Coding). Centred, filling about three quarters of the square, a framed picture card showing a simple golden tree beside a long narrow scroll ribbon marked with a row of tiny abstract wavy shapes, a glowing golden bridge-arrow linking the picture and the ribbon together, a little paintbrush and a stack of blank tiles resting at the bottom, sparkles. Background: soft apricot wash with pale peach corners. Palette: apricot orange, sky blue, cherry red, cream, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the picture card linked to the symbol ribbon. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename dual_coding.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/dual_coding/dual_coding.png .",
+ "raw": {
+  "bytes": 2782763,
+  "sha256": "8f7e57afe008f542769e55c8be70feffeebe1ca0f736477214005dccdf9c1816"
+ },
+ "src": {
+  "bytes": 1991064,
+  "sha256": "46b2929ac0acb5ce2e9c23cdce02c5d9be4fa3bbaccf649ebef00c341593ac16"
+ },
+ "gico": {
+  "bytes": 148085,
+  "sha256": "760adec414581749fafcdc50d74df7ac003d912c84598b774882394850cbdced",
+  "file": "gico_dual_coding.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E6B489",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "continuous_paired_associate",
+ "name": "连续配对",
+ "enName": "Continuous Paired Associate",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory pair-matching puzzle (Continuous Paired Associate). Centred, filling about three quarters of the square, two neat columns of glossy oblong pebbles in coral, turquoise and plum, each left stone tied to its identical twin in the right column by a shimmering dotted pearl ribbon, the top pair glowing warm gold with tiny stars. Background: soft lavender wash with dusty lilac corners. Palette: plum purple, lilac, buttercream, turquoise, coral pink, pearl white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two columns of paired beads joined by bright ribbons. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename continuous_paired_associate.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/continuous_paired_associate/continuous_paired_associate.png .",
+ "raw": {
+  "bytes": 2717046,
+  "sha256": "4a1561d40d82f1c95eaa338a81805ae0c28a4619d3b1399714efc8fd166337d0"
+ },
+ "src": {
+  "bytes": 1759768,
+  "sha256": "dfb6d842c2fa465bd81b955a1580373e21fe575db3b66f06626276d7e927c189"
+ },
+ "gico": {
+  "bytes": 139941,
+  "sha256": "e1347524be7e06ad46ef603eb6f5611f13394da740ee631d3e2e2a744356d6f9",
+  "file": "gico_continuous_paired_associate.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DAB8C9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

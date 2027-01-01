@@ -1,0 +1,28 @@
+{
+ "id": "palindrome_builder",
+ "name": "回文构造",
+ "enName": "Palindrome Builder",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word puzzle that arranges tiles into a sequence reading the same both ways (Palindrome Builder). Centred, filling about three quarters of the square, a shimmering garden mirror standing upright on a lily pond, reflecting a perfectly symmetrical row of blank golden tiles above and an identical row mirrored below, tiny sparkles along the glowing mirror line, water lilies at its base. Background: twilight-jade wash with lotus-pink reflections. Palette: twilight jade, mirror silver, gold, lotus pink, cream, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a mirror repeating a row of tiles symmetrically. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename palindrome_builder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/palindrome_builder/palindrome_builder.png .",
+ "raw": {
+  "bytes": 3052474,
+  "sha256": "04042afb801a638a4af3802a9f5020eb13eeb6cb87fa6adf1e724a1e86175188"
+ },
+ "src": {
+  "bytes": 2106520,
+  "sha256": "d918035a9af61c940fbd23e25c2cbbf39bbdc829902549bf90e7cb6bf2590ae1"
+ },
+ "gico": {
+  "bytes": 159335,
+  "sha256": "9806391e62c37b2ea4e468e5ee83f8b23930ec61b7d5501553a19e9be06e9577",
+  "file": "gico_palindrome_builder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#76857F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

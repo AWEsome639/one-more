@@ -1,0 +1,28 @@
+{
+ "id": "nine_holes",
+ "name": "九孔棋",
+ "enName": "Nine Holes",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a place-then-move three-in-a-row board game (Nine Holes). Centred, filling about three quarters of the square, a rustic three-by-three grid of nine round hollows in a honey-wood board, three glossy cream button pieces lined up in a glowing row, three charcoal pebbles waiting nearby, and one cream piece caught sliding along a tiny dotted line toward the next hollow. Background: sandy cream wash with moss-green corners. Palette: cream, charcoal, moss green, honey wood, marigold, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three cream pieces in a row on a three-by-three board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename nine_holes.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/nine_holes/nine_holes.png .",
+ "raw": {
+  "bytes": 2973923,
+  "sha256": "4625be9065492c4e4da2f74a9d2c64887c80a1394760248d9ab941c24beddaa4"
+ },
+ "src": {
+  "bytes": 1957837,
+  "sha256": "764f98fe2fdf878c330a0eb3326783fb21db0633b0584c6ea908de6315fb2bae"
+ },
+ "gico": {
+  "bytes": 155508,
+  "sha256": "25ae0108d58c657bbb473b12c7e64086bf898d1da6d518b571d3a0ba419cb581",
+  "file": "gico_nine_holes.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D3BC96",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

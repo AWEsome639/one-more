@@ -1,0 +1,28 @@
+{
+ "id": "face_name_association",
+ "name": "人名配对",
+ "enName": "Face Name Association",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about associating a person with a name (Face Name Association). Centred, filling about three quarters of the square, a blank smooth oval cameo medallion in soft ivory with no facial features, mounted on a bright coral lanyard badge, beside it a blank golden ribbon nameplate tag tied with a neat bow, a glowing thread linking the medallion to the ribbon, tiny sparkles and a small paperclip. Background: coral-cream badge wash with soft navy corners. Palette: coral pink, navy blue, cream, warm gold, soft teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the blank oval cameo linked to a ribbon tag. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename face_name_association.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/face_name_association/face_name_association.png .",
+ "raw": {
+  "bytes": 1907014,
+  "sha256": "8857c914d6fd346e23cea9e33ce47bdbd1240037144b03d0c0a843c062963fd1"
+ },
+ "src": {
+  "bytes": 2147783,
+  "sha256": "b0bc38ed05e071bc8352a45b4945f8fd3963497c7b22e7a9f49d034503384247"
+ },
+ "gico": {
+  "bytes": 150853,
+  "sha256": "17dfc31798e1ae9c7b12972fc38fba2b59a4372300e1ed4d3e2c00c27cbe8334",
+  "file": "gico_face_name_association.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C8857D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

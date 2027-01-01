@@ -1,0 +1,28 @@
+{
+ "id": "context_clues",
+ "name": "上下文线索",
+ "enName": "Context Clues",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a vocabulary game that infers an unfamiliar word's meaning from the surrounding sentence (Context Clues). Centred, filling about three quarters of the square, a brass magnifying glass hovering over a warm parchment strip of abstract wavy squiggles, one word-sized patch glowing golden, with four round floating choice bubbles beside it holding simple pictograms, a tree, a key, a drop and a star. Background: sepia-tea wash with sage-green corners. Palette: sepia tea, gold, sage green, coral, cream, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a magnifier over a highlighted scroll with four bubbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename context_clues.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/context_clues/context_clues.png .",
+ "raw": {
+  "bytes": 2945632,
+  "sha256": "52258fd9eb3cc2b7d1c5021951e773b24c0f303b323cafd000004fdae9f7e2f2"
+ },
+ "src": {
+  "bytes": 2053263,
+  "sha256": "96c7e3ba7f896b1bf39eeeed5130937cf4e36947950da463b0800799d768dd2d"
+ },
+ "gico": {
+  "bytes": 154974,
+  "sha256": "a937c0259c8b64d7a7efbd7c36d715606c7168a1ee3940e8fbd3cd116ec11b5a",
+  "file": "gico_context_clues.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CEAC7E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

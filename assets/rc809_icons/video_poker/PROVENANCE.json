@@ -1,0 +1,28 @@
+{
+ "id": "video_poker",
+ "name": "视频扑克",
+ "enName": "Jacks or Better",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a draw-and-hold card machine game (Video Poker). Centred, filling about three quarters of the square, a rounded retro tabletop screen with a chunky wooden frame, its glowing mint glass showing five fanned ivory playing cards marked only with simple crimson heart and charcoal spade pips, two cards ringed by bright golden hold halos, tiny sparkles fluttering around the screen. Background: faded denim-blue wash with pale cream corners. Palette: ivory, crimson red, charcoal, honey gold, denim blue, mint green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a retro screen holding a fan of cards with two glowing halos. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename video_poker.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/video_poker/video_poker.png .",
+ "raw": {
+  "bytes": 2877253,
+  "sha256": "4dad387795d93e81b48991cbffa99f01bcabf1b8590a0ef3e99285acca99da10"
+ },
+ "src": {
+  "bytes": 1932790,
+  "sha256": "a99bc574d903a2ad0ab7f61666fba28ff6b647ba171fafc56a4e92faedea9a76"
+ },
+ "gico": {
+  "bytes": 145825,
+  "sha256": "b08c09d8b426908591fbb41acb8001e97f49863a9828ff87dfe36eef5e41e90c",
+  "file": "gico_video_poker.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#997C68",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "bubble_shooter",
+ "name": "弹珠消",
+ "enName": "Bubble Shooter",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a bubble-popping arcade puzzle (Bubble Shooter). Centred, filling about three quarters of the square, a cluster of glossy translucent bubbles in tangerine, turquoise and rose pink, three matching turquoise bubbles bursting into bright droplets, while a plump bubble floats up from a round seafoam launcher at the bottom along a curved dotted arc. Background: fresh aqua wash with soft white foam corners. Palette: tangerine, turquoise, rose pink, lemon yellow, seafoam green, pearl white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the bubble cluster popping above a round launcher. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename bubble_shooter.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/bubble_shooter/bubble_shooter.png .",
+ "raw": {
+  "bytes": 2787938,
+  "sha256": "3d8a249a1c8387938d28c9e48de30bf45122ca1d1fbc3a5b2da77e63a55cd1d4"
+ },
+ "src": {
+  "bytes": 1870487,
+  "sha256": "d8229a29ef3a1c0db7fd19fdb5a963a5953ac512520e206a19d1c28f333549f1"
+ },
+ "gico": {
+  "bytes": 148752,
+  "sha256": "6c118bee757e2e806e5df822582a87bc551237ed76d738a45f544f171eaee96e",
+  "file": "gico_bubble_shooter.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#ACD0CB",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

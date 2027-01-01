@@ -1,0 +1,28 @@
+{
+ "id": "complex_folding_nets",
+ "name": "复杂折纸",
+ "enName": "Complex Folding Nets",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a paper-folding puzzle game counting the layers of folded paper (Complex Folding Nets). Centred, filling about three quarters of the square, a long strip of origami paper accordion-folded into many crisp layers, its creases glowing softly, fanning open like a colourful hand of cards showing jade, rose and ivory sheets, with a small star-shaped hole punched through the marked point and little layered fans peeking out at the edges. Background: jade-green wash with soft mint corners. Palette: jade green, rose pink, ivory, gold, deep teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: an accordion-folded stack of colourful paper layers. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename complex_folding_nets.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/complex_folding_nets/complex_folding_nets.png .",
+ "raw": {
+  "bytes": 1862541,
+  "sha256": "e05bbbfa9e0d207eda29445edac112afcd06dbd04c93a3d6143bb4c7738c2bab"
+ },
+ "src": {
+  "bytes": 2088677,
+  "sha256": "a7efdb20e5b39cf1476291efe03fae95037f97c33c2265b12e513409f08fd40e"
+ },
+ "gico": {
+  "bytes": 150346,
+  "sha256": "0cc8d0fd610fb392660ee09ead4364b08dfea5828392e4c0e11113e3d0974ee9",
+  "file": "gico_complex_folding_nets.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#95AC9A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

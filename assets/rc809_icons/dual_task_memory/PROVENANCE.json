@@ -1,0 +1,28 @@
+{
+ "id": "dual_task_memory",
+ "name": "双任务记忆",
+ "enName": "Dual Task Memory",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about remembering while doing arithmetic at the same time (Dual Task Memory). Centred, filling about three quarters of the square, a small balanced seesaw with a tiny wooden abacus resting on one end and a neat stack of blank glowing cards on the other, a bright golden pivot star at the center, a little bead rolling along the seesaw board, swirling sparkles above the abacus and a looping arrow linking the two ends. Background: slate-lavender wash with smoky purple corners. Palette: lavender, warm gold, coral, navy blue, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the seesaw balancing an abacus and card stack. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename dual_task_memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/dual_task_memory/dual_task_memory.png .",
+ "raw": {
+  "bytes": 2719186,
+  "sha256": "823ac31e68937288eff08c2f035f0409cb08785a47850dd9786d3ecd23a07665"
+ },
+ "src": {
+  "bytes": 1933241,
+  "sha256": "b6a05df1b28310ceaef35248eddcc79b00e7fdf88356dcb23fb0d3053c40acb4"
+ },
+ "gico": {
+  "bytes": 141664,
+  "sha256": "d58df8ad6959f581f8d0bca20a4d9500cb718b995548488529a165a89b42a472",
+  "file": "gico_dual_task_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BEAAB5",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

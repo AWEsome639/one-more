@@ -1,0 +1,28 @@
+{
+ "id": "checkers",
+ "name": "跳棋",
+ "enName": "Checkers",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic diagonal-jump board game (Checkers). Centred, filling about three quarters of the square, two stacks of chunky ridged wooden checker discs in crimson red, one disc caught mid-hop over a charcoal-black disc with a swooping dotted arc, landing on a warm cream checkerboard tile, a tiny gold crown glint on the top red disc. Background: warm cream parchment wash with soft amber corners. Palette: crimson red, charcoal black, cream, honey gold, oak brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a red checker leaping over a black disc. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename checkers.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/checkers/checkers.png .",
+ "raw": {
+  "bytes": 2946702,
+  "sha256": "e32588082578d752643ec2145b8f5b1d75e122a9a0abb0c0078243480b44daaa"
+ },
+ "src": {
+  "bytes": 1996657,
+  "sha256": "1914598806fcef5dbd562a2fef1cd7d1e4da9a0388b3539026984eb022459181"
+ },
+ "gico": {
+  "bytes": 157944,
+  "sha256": "81b980c72b44cd1d3ac1122a1339c1348a13c00f0ac9a63e2831c44b476aec3e",
+  "file": "gico_checkers.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AB7454",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

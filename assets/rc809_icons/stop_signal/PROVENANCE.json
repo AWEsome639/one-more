@@ -1,0 +1,28 @@
+{
+ "id": "stop_signal",
+ "name": "停止信号",
+ "enName": "Stop Signal",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a response-inhibition game where you tap for go signals but hold back on a red stop signal (Stop Signal). Centred, filling about three quarters of the square, a bold red octagonal stop paddle with a cream raised-palm emblem in its centre blocking a bright green forward dash arrow, with a small brass signal lamp glowing amber above and a few tense speed lines. Background: slate-teal wash with signal-red splashes. Palette: signal red, jade green, cream, amber, slate teal, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a red stop paddle blocking a green arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename stop_signal.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/stop_signal/stop_signal.png .",
+ "raw": {
+  "bytes": 2980833,
+  "sha256": "5158052eb2a9ecf254055602b98930077523d6d043ca9f57e623a1b6f07f6198"
+ },
+ "src": {
+  "bytes": 2060936,
+  "sha256": "071c211e654a71165ca8ecfd28f736226745c12668b1667d7536ce45719c37d2"
+ },
+ "gico": {
+  "bytes": 150746,
+  "sha256": "66ce705bd588b437f31d26c8b0e9fcbf2756d9843ee9b87231ff52178dcf9e0a",
+  "file": "gico_stop_signal.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#616862",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

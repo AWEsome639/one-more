@@ -1,0 +1,28 @@
+{
+ "id": "n_queens",
+ "name": "N 皇后",
+ "enName": "N-Queens",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a chess puzzle game about placing queens so none attack each other. Centred, filling about three quarters of the square, a teal-and-cream chessboard holding four ornate golden queen pieces with small crown tops, one in each row and column, thin dotted rays of light tracing safe diagonals that never touch another queen, and one large central queen piece gleaming with a bright halo. Background: royal-teal wash with soft damask diamond pattern. Palette: royal teal, cream, antique gold, burgundy, ivory, sapphire; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the crowned queen pieces on a checkerboard with golden glow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename n_queens.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/n_queens/n_queens.png .",
+ "raw": {
+  "bytes": 3110726,
+  "sha256": "36d57930d12a17949067e4c90517a7766ff034fbc621a28dc0eadf3d44b012da"
+ },
+ "src": {
+  "bytes": 2276188,
+  "sha256": "405e2b36aff7dc69a16974b7f944a38cc9e66658013aa2307484912a5f48924c"
+ },
+ "gico": {
+  "bytes": 168664,
+  "sha256": "0dedf4edcfd40cdecc68194732fb7fe06c07a8a8aac93ab7cf80e3cd9191a152",
+  "file": "gico_n_queens.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#69786F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

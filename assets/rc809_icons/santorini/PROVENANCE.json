@@ -1,0 +1,28 @@
+{
+ "id": "santorini",
+ "name": "圣托里尼",
+ "enName": "Santorini",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a build-and-climb tower board game (Santorini). Centred, filling about three quarters of the square, a stepped stack of whitewashed cube blocks rising three tiers from a small ocean-blue grid board, topped by a tiny bright blue dome, a chubby red wooden builder pawn climbing the top step, and a magenta bougainvillea sprig curling beside the base. Background: sun-drenched sky-blue wash with whitewashed cream corners. Palette: whitewash white, aegean blue, coral red, bougainvillea magenta, sand gold, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a white stepped tower topped with a blue dome. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename santorini.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/santorini/santorini.png .",
+ "raw": {
+  "bytes": 2657303,
+  "sha256": "9aa947c43c4c9df93605f916d331791ac3511354a0f9c5521207dc28d9a7706b"
+ },
+ "src": {
+  "bytes": 1792466,
+  "sha256": "808cc29ba1d2ea14274fc6b96039f2ad6803350d9cee1d4f9271d79e04ad1185"
+ },
+ "gico": {
+  "bytes": 139107,
+  "sha256": "9620a84abf0f3c35b3d67b1d27d9b1e6c9920f710650ba1d338f2744a7b4c7fd",
+  "file": "gico_santorini.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#91BBD9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

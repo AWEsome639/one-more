@@ -1,0 +1,28 @@
+{
+ "id": "wordle",
+ "name": "猜词游戏",
+ "enName": "Wordle",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-guessing tile puzzle game (Wordle). Centred, filling about three quarters of the square, five chunky rounded square tiles in a neat row, all glossy blank mint green and glowing softly, one tile lifting and tilting mid-flip with a golden shimmer, while a second row of paler butter-yellow and dove-grey blank tiles hides underneath; tiny four-point sparkles and a ribbon of green confetti dance around them. Background: mint-cream wash. Palette: leaf green, butter yellow, dove grey, cream, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a row of five glowing green blank tiles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename wordle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/wordle/wordle.png .",
+ "raw": {
+  "bytes": 1550147,
+  "sha256": "30e2a87fa66fce83582d5b7649c9105916768c8317e74f08d37d2a54ed5255d7"
+ },
+ "src": {
+  "bytes": 1760858,
+  "sha256": "fcfd0af3b86635048fdc957a8fa44ae15bd1bb13978da1cdae09d4fbf2f6d626"
+ },
+ "gico": {
+  "bytes": 123060,
+  "sha256": "b4bc4168992d53d887a27fe2624e857da3306ab7b02bd00ba6cd445c9f111212",
+  "file": "gico_wordle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CCD7C1",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

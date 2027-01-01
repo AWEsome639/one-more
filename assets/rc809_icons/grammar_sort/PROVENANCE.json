@@ -1,0 +1,28 @@
+{
+ "id": "grammar_sort",
+ "name": "语法分类",
+ "enName": "Grammar Sort",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sorting game that files words into four grammar buckets (Grammar Sort). Centred, filling about three quarters of the square, four cheerful painted buckets in coral, teal, mustard and violet lined in a row, each catching blank cream tiles stamped with abstract curly marks as they tumble from above, the tiles bouncing along four separate arcs. Background: rainbow-pastel cream wash with soft confetti flecks. Palette: coral, teal, mustard, violet, cream, jade; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four coloured buckets catching falling tiles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename grammar_sort.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/grammar_sort/grammar_sort.png .",
+ "raw": {
+  "bytes": 2664025,
+  "sha256": "3bd05e4eafdde10b2fb7db1c23a1a2d3ee811d89bd719d50110a4e1e418a35c8"
+ },
+ "src": {
+  "bytes": 1918706,
+  "sha256": "0f3f1a01d088ca3ae6af5fd8923201d3ba97ecfc734547cb5feb4210feda2db6"
+ },
+ "gico": {
+  "bytes": 144468,
+  "sha256": "c5de84b78d4fb6b12dc7f0e18f84fafd95b66a5ff51bccc8c3a07aabb9fcf8e2",
+  "file": "gico_grammar_sort.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D8BFB3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

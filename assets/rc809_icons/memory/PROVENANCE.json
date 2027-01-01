@@ -1,0 +1,28 @@
+{
+ "id": "memory",
+ "name": "记忆翻牌",
+ "enName": "Memory",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a card-flipping memory matching game (Memory). Centred, filling about three quarters of the square, a playful scatter of rounded memory cards, two turned face up side by side each showing a cheerful little golden sun with a simple spiral center, linked by a soft glowing arc, four face-down cards around them with deep teal backs patterned in pale swirls. Background: soft lavender-blue wash with creamy corners. Palette: golden yellow, teal, lavender blue, cream, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two bright matching sun cards surrounded by card backs. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/memory/memory.png .",
+ "raw": {
+  "bytes": 2820305,
+  "sha256": "043a7c3ae5c96508f49e508a99255bf7aaf3461f5c472131a5a4f51073f0a690"
+ },
+ "src": {
+  "bytes": 1957586,
+  "sha256": "27fbbad55b357f841514706a6457d2886e59900c736073f43d90c40a20f4f198"
+ },
+ "gico": {
+  "bytes": 155479,
+  "sha256": "8348e5ac8e1936d69502dc689c04ea39977ce14c7ebc72db3bc7f52784b4b004",
+  "file": "gico_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B7B8BC",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

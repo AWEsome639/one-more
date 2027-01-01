@@ -1,0 +1,28 @@
+{
+ "id": "sokoban",
+ "name": "推箱子",
+ "enName": "Sokoban",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a box-pushing warehouse puzzle game (Sokoban). Centred, filling about three quarters of the square, a chunky oak crate bound with dark iron corner brackets, caught mid-slide across a worn stone floor toward a glowing golden target square, with two parallel scuff trails behind it, a tiny striped worker mole peeking eagerly from behind the crate, and a few stray straw wisps beside a small brass lantern. Background: warm brick-brown wash. Palette: crate oak, brick red, warm gold, slate grey, moss green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a big wooden crate beside a glowing golden target square. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sokoban.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sokoban/sokoban.png .",
+ "raw": {
+  "bytes": 2963378,
+  "sha256": "ca1c82b0fe4208df7c4f23eecaea6f8c89478d85e811e91037ea7e16a464c944"
+ },
+ "src": {
+  "bytes": 1937113,
+  "sha256": "33280d9ae0a75ceed7d3bd0eccaf17210b88b96aebeb78e5deae337ae1c94940"
+ },
+ "gico": {
+  "bytes": 153068,
+  "sha256": "1424c11e888d1005714cec990f7fb3fd0eb131ff224c6049b6c24262e2b923c1",
+  "file": "gico_sokoban.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#8B705B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

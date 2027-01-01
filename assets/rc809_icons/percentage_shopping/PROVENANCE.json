@@ -1,0 +1,28 @@
+{
+ "id": "percentage_shopping",
+ "name": "打折购物",
+ "enName": "Percentage Shopping",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a shopping discount percentage game (Percentage Shopping). Centred, filling about three quarters of the square, a plump paper shopping bag in coral pink with a bright golden pie-chart tag dangling from its handles, one generous wedge of the pie-chart highlighted as a glowing saving, a few gold coins and small wrapped boxes spilling from the open top, a little starburst sale spark above. Background: soft mint wash with pale cream corners. Palette: coral pink, mint green, warm gold, cream, chocolate brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the shopping bag with the dangling pie-chart tag. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename percentage_shopping.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/percentage_shopping/percentage_shopping.png .",
+ "raw": {
+  "bytes": 2722044,
+  "sha256": "ed65528ef542c81ed2254dbff1b5d528912b3229089addcc34744152a3a7b9e4"
+ },
+ "src": {
+  "bytes": 1833825,
+  "sha256": "2e65a3778a04927f1cb636fdef76ffcd7c9b71cf52eac8fe7409312db2924488"
+ },
+ "gico": {
+  "bytes": 142847,
+  "sha256": "e8920faf1e27bcf4f8baef8ee0a19cd94e3ab33f99147117be249423d6c968bd",
+  "file": "gico_percentage_shopping.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BEB9A0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

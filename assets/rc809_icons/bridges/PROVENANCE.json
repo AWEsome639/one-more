@@ -1,0 +1,28 @@
+{
+ "id": "bridges",
+ "name": "桥梁",
+ "enName": "Bridges",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an island-connecting bridge logic puzzle (Bridges). Centred, filling about three quarters of the square, two small rounded mossy-green islands sitting in a calm turquoise river, joined by two neat arched wooden plank bridges, each island marked with a few simple round pebble dots; a tiny striped sailboat floats below, reeds curl along the banks, and a single golden dragonfly hovers over the water. Background: river-teal wash. Palette: teal, moss green, ochre, plank brown, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two green islands linked by arched wooden bridges. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename bridges.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/bridges/bridges.png .",
+ "raw": {
+  "bytes": 2810649,
+  "sha256": "7ba157481b46cefb5f28e353d6651bd754cda28e05f925083da83e858ef5827f"
+ },
+ "src": {
+  "bytes": 2069300,
+  "sha256": "b6759fffc600c9cae598822d1dadcd79b3360766f4e0aea7999abf23ef9c932b"
+ },
+ "gico": {
+  "bytes": 156636,
+  "sha256": "7184b2b7afd2780fdc5e437a5d14e80eb7ed439604db7254fd31317383cdfdc2",
+  "file": "gico_bridges.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7C9F8D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

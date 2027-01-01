@@ -1,0 +1,28 @@
+{
+ "id": "arithmetic_chain",
+ "name": "算术链",
+ "enName": "Arithmetic Chain",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a continuous arithmetic chain game (Arithmetic Chain). Centred, filling about three quarters of the square, a curving chain of plump interlocking enamel links in emerald, tangerine and gold, each link shaped like a simple geometric mark such as a crossed bar or a short dash, leading from a small wooden starting block to a glowing golden star at the end; tiny sparkles pop where the links click together. Background: warm terracotta wash. Palette: emerald green, tangerine, gold, cream, terracotta; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a chain of colorful links ending at a glowing star. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename arithmetic_chain.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/arithmetic_chain/arithmetic_chain.png .",
+ "raw": {
+  "bytes": 2951939,
+  "sha256": "3ca334bb9f1e0b9369ecdbe2e672f307dd09fc0eb9988771bf141c82656269ff"
+ },
+ "src": {
+  "bytes": 2128135,
+  "sha256": "4bdc4e97fabb0f23321bfc4f447b282a7f4e301a47aa044e913bcecc2b31e6f7"
+ },
+ "gico": {
+  "bytes": 152114,
+  "sha256": "77d34b5a49d29863a1eec4134c0bea8bfd9c1690f3700594059196d8681f7371",
+  "file": "gico_arithmetic_chain.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B76747",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

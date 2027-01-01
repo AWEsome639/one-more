@@ -1,0 +1,28 @@
+{
+ "id": "stroop_test",
+ "name": "斯特鲁普",
+ "enName": "Stroop Test",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic colour-conflict puzzle where the ink colour disagrees with the mark it prints (Stroop Test). Centred, filling about three quarters of the square, a big splashy ink blot of emerald green paint stamped across a crimson-red brushstroke banner, a dripping violet paint tube and a painter's palette of clashing bright dabs beside it, tiny sparkles around the wet ink. Background: cream canvas wash with faint rainbow splatters. Palette: emerald green, crimson, violet, sunshine yellow, cream, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a green ink blot over a red brushstroke. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename stroop_test.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/stroop_test/stroop_test.png .",
+ "raw": {
+  "bytes": 1953617,
+  "sha256": "77b675bf71dfcd8273fb327a750d6597daf1b1e93a839991affec9cc73a75a8b"
+ },
+ "src": {
+  "bytes": 1992121,
+  "sha256": "3f08273795fca2c138743b5930a2345bbbf3163ac9b5247638c5533511296edf"
+ },
+ "gico": {
+  "bytes": 148168,
+  "sha256": "d1a40918bb6ff423e77d20a729ecb4600d15c6e874254625b1c86569e73fab4f",
+  "file": "gico_stroop_test.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DDC9B6",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

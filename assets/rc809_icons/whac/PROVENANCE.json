@@ -1,0 +1,28 @@
+{
+ "id": "whac",
+ "name": "打地鼠",
+ "enName": "Whac-a-Mole",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a fast whack-a-mole arcade game played on a board of holes. Centred, filling about three quarters of the square, a rounded wooden board with nine dark holes in a grid, a cheerful round brown mole with rosy cheeks popping up from the center hole, a padded golden mallet swinging down toward it with a curved motion arc and little star sparkles, a flat stopwatch beside the board, and a tiny green shoot on the corner. Background: fresh meadow-green wash with clover accents. Palette: meadow green, honey brown, golden yellow, cream, coral, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the mole popping from the board and a raised mallet. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename whac.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/whac/whac.png .",
+ "raw": {
+  "bytes": 3036509,
+  "sha256": "e6b66d3ec9d123c1b73796d6f815a2269c7a1d5c19ba8b02020e934308735b70"
+ },
+ "src": {
+  "bytes": 2069676,
+  "sha256": "dc1804f0d3aac1d0a199a0c8a6ee1ba1ee4a863888ecf500ed313af365039b1d"
+ },
+ "gico": {
+  "bytes": 157981,
+  "sha256": "60a1a625cf66c97fbe00d9593e2b9bcbde25953e1162b57387a8952553269444",
+  "file": "gico_whac.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#ADAD63",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

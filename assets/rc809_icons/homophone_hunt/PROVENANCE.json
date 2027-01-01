@@ -1,0 +1,28 @@
+{
+ "id": "homophone_hunt",
+ "name": "同音词",
+ "enName": "Homophone Hunt",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sound-matching game that picks the word sharing the same sound as a given pronunciation (Homophone Hunt). Centred, filling about three quarters of the square, a big friendly seashell cupped like an ear, listening to two golden hand-bells whose ripples of sound waves overlap and match in rhythm, sparkles at their meeting point and a small curly cloud of air. Background: seafoam-aqua wash with pearly bubbles. Palette: aqua, shell cream, gold, coral pink, navy, lavender; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a seashell between two ringing bells with matching waves. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename homophone_hunt.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/homophone_hunt/homophone_hunt.png .",
+ "raw": {
+  "bytes": 2821287,
+  "sha256": "b7a8d626cb1ca4ecaf786e1113350af0235a282c57aff35ed91144fa37a45e08"
+ },
+ "src": {
+  "bytes": 2002472,
+  "sha256": "21c380d2715866eea75742068f49c27079878c25944a90fc836828fc0a6f6f37"
+ },
+ "gico": {
+  "bytes": 146906,
+  "sha256": "340238ab6edbb9340aecd77e9b203315a72e8992da0baeecb5a0910adcc9a4fb",
+  "file": "gico_homophone_hunt.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AECECD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

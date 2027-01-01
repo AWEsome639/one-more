@@ -1,0 +1,28 @@
+{
+ "id": "tents_and_trees",
+ "name": "帐篷与树",
+ "enName": "Tents And Trees",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tree-and-tent matching logic puzzle (Tents and Trees). Centred, filling about three quarters of the square, a cozy rounded forest clearing board with three chubby deep-green pine trees and matching tiny ochre triangular tents pitched nearby one-to-one, arranged on a soft grassy grid; a tiny glowing campfire with curling smoke, a crescent moon and a few golden fireflies frame the peaceful campsite. Background: twilight forest-teal wash. Palette: pine green, tent ochre, campfire orange, twilight teal, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three round pine trees paired with tiny ochre tents. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename tents_and_trees.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/tents_and_trees/tents_and_trees.png .",
+ "raw": {
+  "bytes": 2943093,
+  "sha256": "bdc3c579b7720fddca0bac96ac45a14f349faaa6898d10ad6958dddfa146877e"
+ },
+ "src": {
+  "bytes": 2071844,
+  "sha256": "8e62b8142885436015e51ffa8900f47a9f6d4ca494d8945d082ab943d8b6d8d1"
+ },
+ "gico": {
+  "bytes": 154710,
+  "sha256": "23e340f2a35be0c20cabc1ea912ea8a827b539211f227576570e5bdda78af815",
+  "file": "gico_tents_and_trees.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#536F62",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

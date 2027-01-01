@@ -1,0 +1,28 @@
+{
+ "id": "blackjack",
+ "name": "21 点",
+ "enName": "Blackjack",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a hit-or-stand card game (Blackjack). Centred, filling about three quarters of the square, two plump ivory playing cards marked only with simple crimson heart and obsidian spade pips floating above a small emerald felt mat, one card tilted as if freshly drawn along a golden arc, a rounded golden balance scale hovering above them with tiny sparkles. Background: rich burgundy wash with warm gold corners. Palette: burgundy, ivory, crimson, emerald green, honey gold, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two bold cards beneath a golden balance scale. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename blackjack.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/blackjack/blackjack.png .",
+ "raw": {
+  "bytes": 2748375,
+  "sha256": "2b9752c64ae5e6eb0239b48889f1807daa8a2877553245e950132c4dcde095bc"
+ },
+ "src": {
+  "bytes": 1823938,
+  "sha256": "e2aac7669b542977a711f6e6e51654fe3fc430ae2db5022b8aae0896f83ecee8"
+ },
+ "gico": {
+  "bytes": 137764,
+  "sha256": "afa2be943b2631b2c231f275c95d7a34edc39ac17022e33aee5c78fbd7f66b8a",
+  "file": "gico_blackjack.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#88453A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "konane",
+ "name": "孔纳内",
+ "enName": "Konane",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a Hawaiian jump-and-capture board game played on a board full of stones. Centred, filling about three quarters of the square, a dark volcanic-stone grid board densely packed with smooth black and white beach pebbles, with one white pebble leaping in a bright golden arc over an adjacent black pebble, a small empty dark hole left behind, and the captured black pebble lifted aside with tiny dust sparkles. Background: warm sand wash blending into turquoise sea spray at the corners. Palette: warm sand, volcanic charcoal, pearl white, turquoise, golden sun, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the dark board of black and white pebbles with one leaping stone. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename konane.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/konane/konane.png .",
+ "raw": {
+  "bytes": 1866731,
+  "sha256": "be606fa6df757146578191f68267f4f684b690ff2bf00d9197bf63ceaf982e67"
+ },
+ "src": {
+  "bytes": 2071820,
+  "sha256": "2e1117b253b3f05e31de9700f9c868cf144f5ebca6c60a3a010e48ac242d5866"
+ },
+ "gico": {
+  "bytes": 160706,
+  "sha256": "3850300de2d4e0e1e9127723793dbe5b5a1f4bacbf64c6d1979e700c8baa3d05",
+  "file": "gico_konane.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BEB09C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

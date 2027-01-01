@@ -1,0 +1,28 @@
+{
+ "id": "spotlight_track",
+ "name": "聚光追踪",
+ "enName": "Spotlight Track",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tracking game that follows a bright spotlight hopping around a grid and remembers where it stops (Spotlight Track). Centred, filling about three quarters of the square, a chubby brass flashlight casting a warm cone of light onto a midnight-blue grid of rounded tiles, one tile glowing bright golden where the light pool lands, a curving trail of fading light dots marking its path across neighbouring tiles. Background: deep midnight-indigo wash with starry specks. Palette: midnight indigo, warm gold, cream light, tangerine, cyan, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a flashlight beam on one glowing grid tile. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename spotlight_track.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/spotlight_track/spotlight_track.png .",
+ "raw": {
+  "bytes": 1820165,
+  "sha256": "1dd1db7efe76c4e908a85073316ff82c0a6e9a8e4648ddc9d8ce179a08953fe9"
+ },
+ "src": {
+  "bytes": 2047173,
+  "sha256": "456e71048be3ab072319508671417ed88bb4f4d91c343ed6e4d8ea776c31d510"
+ },
+ "gico": {
+  "bytes": 143207,
+  "sha256": "d9d045765937630030a38f57cb7b6f3aa29c9a08f2cf198e03610de999184e1c",
+  "file": "gico_spotlight_track.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#2E3853",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

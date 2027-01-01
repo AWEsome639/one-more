@@ -1,0 +1,28 @@
+{
+ "id": "unit_converter_pro",
+ "name": "单位换算",
+ "enName": "Unit Converter Pro",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a unit conversion puzzle game (Unit Converter Pro). Centred, filling about three quarters of the square, a sturdy brass balance scale weighing a rolled measuring tape and wooden ruler on one pan against a glass measuring cup and a small thermometer on the other, the two pans perfectly level with a soft golden glow of equal weight, tiny floating conversion arrows looping between them. Background: steel-blue wash with pale grey corners. Palette: steel blue, orange, cream white, warm brown, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the level scale holding ruler and measuring cup. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename unit_converter_pro.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/unit_converter_pro/unit_converter_pro.png .",
+ "raw": {
+  "bytes": 2753458,
+  "sha256": "fc8690f93876990cbaab3dce51bf16462f24bb6f16954e08fd7b3f7fb18f8827"
+ },
+ "src": {
+  "bytes": 1998725,
+  "sha256": "d07b2bb9f05432a981e0b10b714ae91ccdae50e95e12a506c4d4af80e09786c7"
+ },
+ "gico": {
+  "bytes": 142749,
+  "sha256": "c2cc562449f6f7fbcc3468d16e96e46db19419058c31083870d1af38b6bac83c",
+  "file": "gico_unit_converter_pro.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#818E9B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

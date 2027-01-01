@@ -1,0 +1,28 @@
+{
+ "id": "radical_roots",
+ "name": "根式化简",
+ "enName": "Radical Roots",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number puzzle about simplifying radicals and roots (Radical Roots). Centred, filling about three quarters of the square, a young green sprout growing from a round garden pot, its leafy stem curling into a bold check-mark hook shape while bright root tendrils below spread into a neat forked fan, little glowing petals and floating seed sparkles around it, a tiny watering can beside the pot. Background: apple-green garden wash with sunny cream corners. Palette: leaf green, carrot orange, sky blue, cream, warm brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the curly-hooked sprout over a round pot. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename radical_roots.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/radical_roots/radical_roots.png .",
+ "raw": {
+  "bytes": 2905355,
+  "sha256": "737a2b21c567aba522e77f386ae72d3fd5430f4a8089c067f8a03648049a1ba4"
+ },
+ "src": {
+  "bytes": 1955073,
+  "sha256": "9c34e950df61fbad2dffef8bb80a90ef28a46a1190e8623f2663d0d2645acab0"
+ },
+ "gico": {
+  "bytes": 150064,
+  "sha256": "cd893400264d7a564c6c0eaecf09bf80831a9f133a719d051fefa591a143fde1",
+  "file": "gico_radical_roots.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C1C786",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

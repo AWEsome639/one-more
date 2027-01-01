@@ -1,0 +1,28 @@
+{
+ "id": "crazy_eights",
+ "name": "变色出牌",
+ "enName": "Crazy Eights",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a shedding card game about matching suit or rank where one special card is wild. Centred, filling about three quarters of the square, a fan of cream playing cards with big simple geometric suit pips in ruby hearts, golden diamonds, plum spades and green clovers, one card in front blazing with a rainbow swirl and an eight-petaled flower burst, while a curling ribbon of color shifts from ruby to cobalt between two cards to show the suit changing. Background: candy-pink wash with bouncing confetti curls. Palette: candy pink, ruby, cobalt, golden yellow, emerald, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the fanned suit cards with one glowing rainbow wild card. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename crazy_eights.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/crazy_eights/crazy_eights.png .",
+ "raw": {
+  "bytes": 2965238,
+  "sha256": "6e56702b17a90ba2ae341ca735fad650a97ed1c0c2b670f9d147d04de912d7a1"
+ },
+ "src": {
+  "bytes": 2118100,
+  "sha256": "50eaf6a37bbdf3dbaf6c3f2c4a2456264308af0326304fc62bc0367c11aff8a0"
+ },
+ "gico": {
+  "bytes": 157887,
+  "sha256": "de76213b0b9e73f09be7500bdd87c3a0f2ed6330a8bff9c7c7dea6a17fc61a21",
+  "file": "gico_crazy_eights.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E0A399",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "match3",
+ "name": "三连",
+ "enName": "Match 3",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a juicy fruit-swapping match-three puzzle (Match 3). Centred, filling about three quarters of the square, a honey-wood puzzle board where a row of three plump glossy strawberries pops in a splash of juicy red droplets, while an orange and a pair of plump blueberries hover mid-swap above them along a bright curved arrow, tiny seed sparkles scattering. Background: warm peach-pink wash with cream corners. Palette: strawberry red, peach orange, blueberry blue, leaf green, honey gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three red strawberries popping in a row with a swap arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename match3.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/match3/match3.png .",
+ "raw": {
+  "bytes": 2866073,
+  "sha256": "881a656fa43470734cba64f2464a146f07c1c3f0e1eaaf44f137f6f97d7b2459"
+ },
+ "src": {
+  "bytes": 1873576,
+  "sha256": "439044c16e43c06dd46cfc04c3d0822fe5ad3b2ba1acedae56e9cbb09ce08c00"
+ },
+ "gico": {
+  "bytes": 143346,
+  "sha256": "e10776652b74394ae1e191c4d966efcf589e25b053a4e629f8b2e73f1af60453",
+  "file": "gico_match3.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DB9C74",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

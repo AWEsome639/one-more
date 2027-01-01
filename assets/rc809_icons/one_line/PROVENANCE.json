@@ -1,0 +1,28 @@
+{
+ "id": "one_line",
+ "name": "一笔画",
+ "enName": "One Line",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a one-stroke line-tracing grid puzzle (One Line). Centred, filling about three quarters of the square, a small grid graph of rounded wooden nodes and soft pencil-grey edges, one thick glowing honey-orange line looping and zig-zagging through every edge in a single stroke, starting from a bright emerald start dot, with a chubby pencil tip following the line and tiny sparkles. Background: soft graph-paper blue-grey wash with pale yellow corners. Palette: honey orange, emerald green, pencil grey, paper cream, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: one continuous golden line looping across a dot grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename one_line.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/one_line/one_line.png .",
+ "raw": {
+  "bytes": 2765180,
+  "sha256": "a84bb87c5645cc78fc19d5e29b173e8d6cee2d5033a39132179e6ac536e92d82"
+ },
+ "src": {
+  "bytes": 1873150,
+  "sha256": "5affb86190e0f1d412d4096a353cb67235b2794485950cc2c94d02425eca2f72"
+ },
+ "gico": {
+  "bytes": 144630,
+  "sha256": "f4dcfe049231ff58479e3579feac1b4465ac4ebc3849df7283da7b0c8dcde053",
+  "file": "gico_one_line.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D1D5D0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

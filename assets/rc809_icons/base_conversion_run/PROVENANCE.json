@@ -1,0 +1,28 @@
+{
+ "id": "base_conversion_run",
+ "name": "进制转换",
+ "enName": "Base Conversion Run",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a timed base-conversion math game (Base Conversion Run). Centred, filling about three quarters of the square, two glowing circular arrows chasing each other around a faceted rainbow gem, while a cluster of six tiny square beads on the left transforms into a single larger hexagonal crystal on the right; a small silver stopwatch with a crimson hand floats above the gem, with electric blue sparkles and three speed lines behind it. Background: electric-blue wash. Palette: electric blue, magenta, sunny yellow, white, silver; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two glowing circular arrows around a gem and stopwatch. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename base_conversion_run.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/base_conversion_run/base_conversion_run.png .",
+ "raw": {
+  "bytes": 1900726,
+  "sha256": "6762be4e8b8614b7adfd332eeb8006aabb7b1a8fa42f24e63e007d24fca8ea2e"
+ },
+ "src": {
+  "bytes": 2154133,
+  "sha256": "73857af3edd682460f87cbf7ae4c4a0681f2c5657f07c95ff3370f271bfcbf5b"
+ },
+ "gico": {
+  "bytes": 146891,
+  "sha256": "63aa8c2ea4fab201eb2c80c09a2b25d5fc66391fd73029b351ccd704cc773297",
+  "file": "gico_base_conversion_run.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#2262BB",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

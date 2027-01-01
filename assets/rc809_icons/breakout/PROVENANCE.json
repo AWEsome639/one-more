@@ -1,0 +1,28 @@
+{
+ "id": "breakout",
+ "name": "打砖块",
+ "enName": "Breakout",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a brick-breaking arcade game (Breakout). Centred, filling about three quarters of the square, a glossy coral-red rubber ball ricocheting off a chubby mint-green paddle, smashing through a neat wall of rounded pastel bricks in butter yellow, peach, sky blue and rose, with two bricks cracking and tumbling away, tiny sparkle dust and a curved dotted bounce trail. Background: twilight teal wash with soft navy corners. Palette: coral red, mint green, butter yellow, sky blue, peach, deep teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the bright ball, tilted paddle and tumbling bricks. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename breakout.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/breakout/breakout.png .",
+ "raw": {
+  "bytes": 2828772,
+  "sha256": "5bc2cc41a284a35575baf275268d3a951fd5997bec97a63e4646e003e656cb24"
+ },
+ "src": {
+  "bytes": 1853572,
+  "sha256": "05aaac835ab9b64b29ca84bc7916fb77ef9711492fc4e666122e10144dd3daef"
+ },
+ "gico": {
+  "bytes": 140574,
+  "sha256": "016810f39a9832d79cf9d8228a1f7b569c9c7232c919e1b350bb32abf60baacd",
+  "file": "gico_breakout.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#839491",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

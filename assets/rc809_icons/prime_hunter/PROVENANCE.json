@@ -1,0 +1,28 @@
+{
+ "id": "prime_hunter",
+ "name": "素数猎手",
+ "enName": "Prime Hunter",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a treasure-hunting prime number game (Prime Hunter). Centred, filling about three quarters of the square, a brass magnifying glass sweeping over a rocky cluster of faceted crystals, one hidden crystal glowing bright turquoise like a rare prime gem while the surrounding crystals remain dull amber, a small explorer's pickaxe leaning on the rocks and a sparkle trail leading to the target. Background: desert-sand wash with warm sandstone corners. Palette: turquoise, amber, sandstone brown, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the magnifier over one glowing crystal among dull rocks. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename prime_hunter.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/prime_hunter/prime_hunter.png .",
+ "raw": {
+  "bytes": 3020464,
+  "sha256": "2839a6023ec2c9ec1d97775526a9f4b5d8a10ea8c864c7d82ea49c795e99180e"
+ },
+ "src": {
+  "bytes": 2114375,
+  "sha256": "c6017d5d63413bc58eb5e8e416c861c3aa9bc6ff252078b5680e7b61307129ab"
+ },
+ "gico": {
+  "bytes": 160384,
+  "sha256": "1df87531271d9882539b3a181f7a671bb2a6f8191054b486d45fa180c728014e",
+  "file": "gico_prime_hunter.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C4A383",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

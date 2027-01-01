@@ -1,0 +1,28 @@
+{
+ "id": "corsi_backward_span",
+ "name": "倒序空间",
+ "enName": "Corsi Backward Span",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial memory game about recalling block sequences backwards (Corsi Backward Span). Centred, filling about three quarters of the square, a small wooden board holding a neat three-by-three arrangement of chunky turquoise cubes, a dotted golden trail weaving through four of them and ending in a bold backward-looping arrow that curls back to the starting cube, one cube glowing coral at the trail's start, tiny sparkles. Background: deep teal wash with dark turquoise corners. Palette: turquoise, coral orange, cream, navy blue, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the cube board with a looping backward arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename corsi_backward_span.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/corsi_backward_span/corsi_backward_span.png .",
+ "raw": {
+  "bytes": 2863752,
+  "sha256": "fae71d6e7f9682ef5406357aa97a84f224e13e7185b9afad5c185e514555e500"
+ },
+ "src": {
+  "bytes": 2032127,
+  "sha256": "1fb9abc6cdf96720439ca23688c7d5d9f5f19d3859d2007c040f065c0e504bd4"
+ },
+ "gico": {
+  "bytes": 150273,
+  "sha256": "55d8ae0ef2fd2c3f48e195d1b46d65f59a4efab870592a358457f3fe658e3822",
+  "file": "gico_corsi_backward_span.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#4A6E71",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

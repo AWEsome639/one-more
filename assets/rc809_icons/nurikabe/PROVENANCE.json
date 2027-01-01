@@ -1,0 +1,28 @@
+{
+ "id": "nurikabe",
+ "name": "数墙",
+ "enName": "Nurikabe",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an island-and-wall grid logic puzzle (Nurikabe). Centred, filling about three quarters of the square, a winding slate-grey stone wall meandering like a little river between several bright mossy-green island tiles, each island topped with a single smooth white pebble, surrounded by warm rice-paper colored water; a tiny stone lantern stands at the bend and a curl of white mist softens the top edge. Background: warm rice-paper wash. Palette: moss green, slate stone grey, rice cream, indigo, vermilion red; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a winding stone wall between green islands with white pebbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename nurikabe.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/nurikabe/nurikabe.png .",
+ "raw": {
+  "bytes": 1881243,
+  "sha256": "d80f68727689fee2b0229e3867c4a529299cf522037bc95c08b50339cb281e59"
+ },
+ "src": {
+  "bytes": 2083527,
+  "sha256": "69ad46aa06b972b3569129de1d4041a4d7eb90bd17964384c47794aff79967ce"
+ },
+ "gico": {
+  "bytes": 160830,
+  "sha256": "35b20165545b687fcc0a7da5af6d8df1b2cd11af0c022965ae27d14e78584f21",
+  "file": "gico_nurikabe.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BAB9A1",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "staircase_memory",
+ "name": "阶梯记忆",
+ "enName": "Staircase Memory",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sequence-memory game that replays which steps of a staircase lit up in order (Staircase Memory). Centred, filling about three quarters of the square, a cheerful cobblestone staircase of six chunky steps rising from left to right, each step lit from beneath by a glowing watercolor orb in a rainbow run from rose to violet, a dotted golden arrow tracing the upward route. Background: soft lilac-dawn wash with peach clouds. Palette: lilac, rose, amber, jade, cerulean, violet, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a rising staircase of glowing coloured steps. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename staircase_memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/staircase_memory/staircase_memory.png .",
+ "raw": {
+  "bytes": 2907268,
+  "sha256": "c9d53a6c1ff787b945d2d31b62a8ef4673c5fc948820a5c7074e50f4b18c3849"
+ },
+ "src": {
+  "bytes": 2060759,
+  "sha256": "bf524dd77e33bf41c6793bd0b8f442c3cdd75834c5423390ebadacb219a7d31f"
+ },
+ "gico": {
+  "bytes": 152659,
+  "sha256": "651f0acf19352aae937e51a8e2ae49a57fb2d00a7816cd6a986f5a6d674013a7",
+  "file": "gico_staircase_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C5A9A9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

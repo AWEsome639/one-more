@@ -1,0 +1,28 @@
+{
+ "id": "grid_displacement",
+ "name": "网格位移",
+ "enName": "Grid Displacement",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial puzzle game following displacement steps across a grid (Grid Displacement). Centred, filling about three quarters of the square, a rounded grid board with a bright golden token sitting on its starting tile and a dashed glowing path of little footprint-like arrows hopping up, right and down across the cells to an empty destination ring; a couple of chunky chevron arrows float beside the board showing the moves. Background: soft coral-cream wash with pale peach corners. Palette: coral, teal, navy blue, warm gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a golden token with a dashed hopping path across a grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename grid_displacement.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/grid_displacement/grid_displacement.png .",
+ "raw": {
+  "bytes": 2784695,
+  "sha256": "28498d39e1cc76a57ce6911942b0815dec1f537f098acfe112155dee4a7e51d2"
+ },
+ "src": {
+  "bytes": 1925972,
+  "sha256": "a5581cb8a02500ce9ca00132a1659e062f33677291fac8aef56303cd3307f784"
+ },
+ "gico": {
+  "bytes": 143058,
+  "sha256": "b1d6a5afb5524cbbe5b4ffd792a96030a55d07303d7ca33a5a927ba0a97d1856",
+  "file": "gico_grid_displacement.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C19A8B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

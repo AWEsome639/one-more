@@ -1,0 +1,28 @@
+{
+ "id": "balance_scale",
+ "name": "天平称重",
+ "enName": "Balance Scale",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a weighing-and-measuring puzzle game (Balance Scale). Centred, filling about three quarters of the square, a sturdy antique market balance scale with a brass beam and two hanging shallow pans, one pan cradling a rosy-red apple and the other holding a neat cluster of small dark iron weights, balanced gently level; a little linen sack of flour and scattered crumbs rest beside the wooden base. Background: toasted biscuit wash. Palette: copper, apple red, charcoal iron, cream, sage green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a brass market scale weighing an apple against iron weights. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename balance_scale.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/balance_scale/balance_scale.png .",
+ "raw": {
+  "bytes": 1749875,
+  "sha256": "422f88d0c2bd6cc40b4552f86562084f2f264854144718df1d59a1442715e69a"
+ },
+ "src": {
+  "bytes": 1968361,
+  "sha256": "5c6be8e3029eb7bc20c0d1feec087c51e2dba4e54b66e797bb752c7926771928"
+ },
+ "gico": {
+  "bytes": 142539,
+  "sha256": "ac189e13dc7bb868e48e027c5653efa62d24b08abde43f42c11579b2ea8b47c3",
+  "file": "gico_balance_scale.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D8BC9E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

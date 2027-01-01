@@ -1,0 +1,28 @@
+{
+ "id": "sternberg_task",
+ "name": "斯滕伯格",
+ "enName": "Sternberg Task",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a short-term memory game about recognizing which fruit was in the list. Centred, filling about three quarters of the square, a small oval wooden memory tray holding four bright fruits in a row, a pear, a plum, a cherry and a strawberry, while in front a single plump apricot sits on a little round pedestal inside a bright golden spotlight ring, a brass magnifying glass hovering over it, and tiny memory sparkles drifting up from the tray. Background: soft vanilla-cream wash with faint orchard leaves at the corners. Palette: vanilla cream, apricot, plum purple, cherry red, leaf green, brass gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the fruit tray and single spotlighted fruit. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sternberg_task.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sternberg_task/sternberg_task.png .",
+ "raw": {
+  "bytes": 2802155,
+  "sha256": "41e85b45b9e15358cb203dac579e761ca4dcc5b12b75a51e5832f96aa3ff177c"
+ },
+ "src": {
+  "bytes": 1969807,
+  "sha256": "41e6f5df2f289d6773eb321c18abf7ce4507b5bc5880d4bc87476492458673d8"
+ },
+ "gico": {
+  "bytes": 146194,
+  "sha256": "458dc58a6b87b366ecc6aa93d4966c3606d8f83d02639ca8c99ec7217e00f7ff",
+  "file": "gico_sternberg_task.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E8D6BA",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "block_stacking_physics",
+ "name": "叠方块",
+ "enName": "Block Stacking Physics",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a physics stacking puzzle game fitting blocks into columns (Block Stacking Physics). Centred, filling about three quarters of the square, three tall vertical columns of different widths built from chunky rounded blocks in warm colours, each block snugly matching its column; the top block on the tallest column wobbles off-balance with a tiny motion star and a curved tilt arrow, while a few spare blocks wait in a little wooden tray. Background: kraft-paper tan wash with warm cream corners. Palette: kraft brown, teal, coral, butter yellow, warm cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three columns of stacked blocks with one wobbling on top. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename block_stacking_physics.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/block_stacking_physics/block_stacking_physics.png .",
+ "raw": {
+  "bytes": 2894024,
+  "sha256": "8018545dd67edabe20b009a812218de0152378c727d9d86938b20ae83b4296be"
+ },
+ "src": {
+  "bytes": 1996930,
+  "sha256": "fce3f18355f44562c52e2fdfaa2799f54d7c321ac562a9b8a0a69e286a06e8b7"
+ },
+ "gico": {
+  "bytes": 147656,
+  "sha256": "876b0c5ebf38d6fe990662634a1bde0f8fedef29589534f869f0bedec1476796",
+  "file": "gico_block_stacking_physics.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C09D75",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

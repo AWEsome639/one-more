@@ -1,0 +1,28 @@
+{
+ "id": "continuous_recognition",
+ "name": "连续再认",
+ "enName": "Continuous Recognition",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about judging whether items were seen before (Continuous Recognition). Centred, filling about three quarters of the square, a chunky retro camera with a bright cyan lens resting beside a long curling photo strip, the strip showing a repeating tiny scene of a kite, with one frame glowing warm gold as a recognized image and another fresh frame tinted mint, small sparkles and photo corners around. Background: light cyan wash with sepia vintage corners. Palette: teal cyan, sepia brown, coral, cream, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the camera beside the curling photo strip. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename continuous_recognition.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/continuous_recognition/continuous_recognition.png .",
+ "raw": {
+  "bytes": 2793961,
+  "sha256": "201e0f7b63500c95b46090ba27a1b830a6045e4fc5be083893d4f4af1fb8db88"
+ },
+ "src": {
+  "bytes": 1985621,
+  "sha256": "923cd21f7ce417ed8c5b82fdefdea1fdffc69a35d4403d25664242e92bf8bdc1"
+ },
+ "gico": {
+  "bytes": 150558,
+  "sha256": "43c53c8fc1d621a0a17658139d2ce479408ca42b8ca8361307b4e3158a476efa",
+  "file": "gico_continuous_recognition.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C4C6B9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

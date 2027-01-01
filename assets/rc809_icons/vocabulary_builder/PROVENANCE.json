@@ -1,0 +1,28 @@
+{
+ "id": "vocabulary_builder",
+ "name": "词汇构建",
+ "enName": "Vocabulary Builder",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a vocabulary-building word game (Vocabulary Builder). Centred, filling about three quarters of the square, an open illustrated book with a fresh green sapling sprouting from its spine and growing upward, its leaves unfurling into three stacked blank cream page cards fanning out like a staircase of words, with a few glowing golden dots and a tiny watering can resting beside the book. Background: olive-linen wash with warm sand corners. Palette: olive green, terracotta, leaf green, cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a green sprout growing from an open book. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename vocabulary_builder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/vocabulary_builder/vocabulary_builder.png .",
+ "raw": {
+  "bytes": 3017871,
+  "sha256": "f01f49454f2a53eb8e5badb6c985aaa105e767f41b1cfaf7588b26fcc8f99150"
+ },
+ "src": {
+  "bytes": 2190890,
+  "sha256": "ae43c97ccafe1ff6be2ebb4e0738538595da79a242090fe629370aefd5e51c32"
+ },
+ "gico": {
+  "bytes": 161611,
+  "sha256": "58f7164228bd18cbebd6b63eb7cc61e8e5322db608a35292946fe0a4ff7326e3",
+  "file": "gico_vocabulary_builder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B59D6A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

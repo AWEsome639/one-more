@@ -1,0 +1,28 @@
+{
+ "id": "symbol_digit_assoc",
+ "name": "符号数字",
+ "enName": "Symbol Digit Assoc",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a processing-speed game that matches abstract symbols to their paired values from a key (Symbol Digit Association). Centred, filling about three quarters of the square, a tidy fan of three cream reference cards across the top, each showing an abstract curly glyph beside a cluster of coloured dots, and below them a chunky cobalt-blue glyph tile with a golden pointer linking it to the matching dot card. Background: sage-green wash with cream paper light. Palette: sage green, cream, cobalt blue, vermilion, mustard, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: reference cards pairing glyphs with dot clusters. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename symbol_digit_assoc.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/symbol_digit_assoc/symbol_digit_assoc.png .",
+ "raw": {
+  "bytes": 2662474,
+  "sha256": "252e591d02ca1520ebc70d509ce4ab20b0de9dd45ee323520d39420f9458a088"
+ },
+ "src": {
+  "bytes": 1927493,
+  "sha256": "2921abc3528699dd404376a9a27dd1eaa14332dd0944b283572a2a3c35d5fab8"
+ },
+ "gico": {
+  "bytes": 140630,
+  "sha256": "d04bed5009d473be6a77c5bd3c5b925606092fc73bef069e9d38067606d8fd78",
+  "file": "gico_symbol_digit_assoc.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C4C09D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

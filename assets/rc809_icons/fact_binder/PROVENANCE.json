@@ -1,0 +1,28 @@
+{
+ "id": "fact_binder",
+ "name": "事实绑定",
+ "enName": "Fact Binder",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a matching game pairing facts with their answers (Fact Binder). Centred, filling about three quarters of the square, an open ring binder with rainbow index tabs, its two pages holding paired colourful cards joined by glowing green ribbon links; one freshly matched pair lights up with a soft green spark and a tiny star, while a pencil rests in the margin. Background: notebook-linen tan wash with soft coral corners. Palette: notebook tan, leaf green, sky blue, coral, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: an open binder with paired cards linked by green ribbons. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename fact_binder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/fact_binder/fact_binder.png .",
+ "raw": {
+  "bytes": 2904509,
+  "sha256": "4deb635f7f5e564ab1b5b370fcc9e850dfb9e0ba401cdc4f31b2e6036986ea88"
+ },
+ "src": {
+  "bytes": 2012045,
+  "sha256": "5728ad3fea7104d71c269bcb8ed603b58c223e5eba0237d3c9f07979d3d457db"
+ },
+ "gico": {
+  "bytes": 151511,
+  "sha256": "1ecbb0b2d05f499b95534749f7e4ad62ed5cfe04fc273a01f815068ad475e31e",
+  "file": "gico_fact_binder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B99679",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

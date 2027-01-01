@@ -1,0 +1,28 @@
+{
+ "id": "pente",
+ "name": "五子夹吃",
+ "enName": "Pente",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a five-in-a-row and pair-capture board game played with black and white stones. Centred, filling about three quarters of the square, a warm wooden nine-by-nine grid board scattered with smooth pearly white and obsidian black go-style stones, five white stones forming a diagonal line that shines like a glowing golden chain, and two black stones squeezed between two white stones at the edge with little capture sparkles around them. Background: bamboo-green wash with faint leaf shadows. Palette: bamboo green, warm wood, pearly white, obsidian black, gold, coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the wooden board with a glowing five-stone diagonal line. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename pente.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/pente/pente.png .",
+ "raw": {
+  "bytes": 3009911,
+  "sha256": "2e6146b591400bf5a5d9c8ec47db47ea545020a1f4e170f2e852e0cf545eb6c9"
+ },
+ "src": {
+  "bytes": 2087957,
+  "sha256": "073402654b3633f75c7ef2e1da9e54ad9e79070542ef5d6fefdafd912ca03091"
+ },
+ "gico": {
+  "bytes": 160523,
+  "sha256": "6ab1eeb2630b508c51f7c26991945957f284ad74eed60264c6342f39b4722cd0",
+  "file": "gico_pente.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#8B865C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "associative_pairs",
+ "name": "联想配对",
+ "enName": "Associative Pairs",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about pairing associated items (Associative Pairs). Centred, filling about three quarters of the square, two ornate golden lockets linked by a short glowing chain, one locket holding a tiny painted sun emblem and the other a matching crescent moon emblem, a neat bow of rose ribbon tying them together, small sparkles and two tiny matching keys resting beside them. Background: warm rose-gold wash with blush corners. Palette: rose pink, plum purple, warm gold, cream, soft brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two linked golden lockets. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename associative_pairs.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/associative_pairs/associative_pairs.png .",
+ "raw": {
+  "bytes": 3051071,
+  "sha256": "0a1f7c871f7ae2311b059f0e41522df0d71737473b58bd1b158cc2ae76be5262"
+ },
+ "src": {
+  "bytes": 2174013,
+  "sha256": "79f066bd048ab800b9ddd8d4bd7821eae62f27b076bea4fd91d755725107ba51"
+ },
+ "gico": {
+  "bytes": 164590,
+  "sha256": "c27127009fbdf4fa30e98512267bd3bfd9af73d42d4f829dcca9b82f6f6d56c5",
+  "file": "gico_associative_pairs.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CFA28E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

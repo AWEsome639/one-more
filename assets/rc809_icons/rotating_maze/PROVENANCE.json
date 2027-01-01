@@ -1,0 +1,28 @@
+{
+ "id": "rotating_maze",
+ "name": "旋转迷宫",
+ "enName": "Rotating Maze",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a maze puzzle game where the whole maze turns as you play. Centred, filling about three quarters of the square, a circular stone maze carved on a revolving wooden turntable, its paths painted cream and its walls mossy teal, a glossy red ball resting at the entrance with a dotted trail behind it, a checkered pennant flag at the center, and three curved golden arrows spinning around the rim to show clockwise rotation. Background: deep turquoise wash with pale spiral swirls. Palette: turquoise, moss teal, cream, vermilion red, honey gold, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the round spinning maze with red ball and flag is clear. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename rotating_maze.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/rotating_maze/rotating_maze.png .",
+ "raw": {
+  "bytes": 2152611,
+  "sha256": "b12c568f8f8819133bfbc46188e726a25fa3d9c2c2337f01f0da8a500ffa847d"
+ },
+ "src": {
+  "bytes": 2179209,
+  "sha256": "e96bed0af876aa7ae4c05af675c77b95eebd26acf919bb8d166672247b079c5e"
+ },
+ "gico": {
+  "bytes": 162796,
+  "sha256": "7ec3f8dc37cdca1b63641d6bacb9952895ac8aedf9d05bc27fb62eb565c43b8d",
+  "file": "gico_rotating_maze.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#788A7A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

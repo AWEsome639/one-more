@@ -1,0 +1,28 @@
+{
+ "id": "object_displacement",
+ "name": "物体位移",
+ "enName": "Object Displacement",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game where one of five objects sneaks to a new cubby when a cover flashes (Object Displacement). Centred, filling about three quarters of the square, a cosy wooden shelf of six square cubbies holding five small objects, a blue teacup, a brass key, a red umbrella, a gold bell and a green apple, with the teacup sliding along a curved dotted motion trail toward the empty sixth cubby. Background: warm terracotta wash with sandy edges. Palette: terracotta, cream, cobalt blue, brass, leaf green, ruby red; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a cubby shelf with one teacup on the move. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename object_displacement.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/object_displacement/object_displacement.png .",
+ "raw": {
+  "bytes": 2961514,
+  "sha256": "336a06705cc48c4c38c3cd6b9607f6be2cf1bb4b9b76bb42a424f29b933901f8"
+ },
+ "src": {
+  "bytes": 2043498,
+  "sha256": "0f112681344c68916e73bf919bc45741982fdadf1942d83dd2d7dd3e3fc1e4d7"
+ },
+ "gico": {
+  "bytes": 145346,
+  "sha256": "ac4a890bb5052aea9ebdea767b8c71f6db85b334d5089cc1e86e0ce0ff769ca5",
+  "file": "gico_object_displacement.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C37B5A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

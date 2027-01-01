@@ -1,0 +1,28 @@
+{
+ "id": "gobblet",
+ "name": "吞噬井字棋",
+ "enName": "Gobblet",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a stacking tic-tac-toe game about covering smaller pieces with larger ones on a three-by-three board. Centred, filling about three quarters of the square, a honey-colored three-by-three wooden board holding nested round goblet-shaped pieces in graduated sizes, crimson, sapphire blue and amber, with one large crimson goblet descending over a small blue goblet along a curved golden arrow, and three matching crimson goblets forming a glowing diagonal row. Background: warm honey-oak wash with soft ring stains. Palette: honey oak, crimson, sapphire blue, amber, cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: stacked colored goblets on a small board with one big cup lowering. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename gobblet.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/gobblet/gobblet.png .",
+ "raw": {
+  "bytes": 3069105,
+  "sha256": "a53be0b63140a7dc441ecceae45bf61faa90cc58a862bbec36bb96a2ccbd175a"
+ },
+ "src": {
+  "bytes": 2094385,
+  "sha256": "69966c74d9a9ec4cab6fba33dfda17d6af6eed0f812cd6b9e2ba0b76ada608bf"
+ },
+ "gico": {
+  "bytes": 153711,
+  "sha256": "bc279b2150735f5f4ec537e0ee452c9125a9bca400c9712d3678ad05392dcbb4",
+  "file": "gico_gobblet.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B87744",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

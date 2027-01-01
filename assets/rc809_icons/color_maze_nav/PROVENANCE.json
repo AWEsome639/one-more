@@ -1,0 +1,28 @@
+{
+ "id": "color_maze_nav",
+ "name": "色彩迷宫",
+ "enName": "Color Maze Nav",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a colour-following maze game on coloured tiles (Color Maze Nav). Centred, filling about three quarters of the square, a winding ribbon of glossy rainbow tiles snaking across a six-by-six board, with a little white round pawn hopping along a path of matching blue tiles and leaving tiny sparkle dots, while a small checkered flag planted at the far corner marks the exit. Background: soft pastel rainbow wash with cream corners. Palette: candy rainbow colours, white, warm cream, ink navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a curving rainbow tile path with a white pawn and flag. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename color_maze_nav.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/color_maze_nav/color_maze_nav.png .",
+ "raw": {
+  "bytes": 2939042,
+  "sha256": "db036054fbd7c6fcfaec9f9395c15cc17b73219e3d65ef34166fc336e85fa416"
+ },
+ "src": {
+  "bytes": 2012401,
+  "sha256": "3cfe425631d91d13c8a58d270d18a188619693c881e82a39fca8a8c17120bf92"
+ },
+ "gico": {
+  "bytes": 152303,
+  "sha256": "d86766aebcd032681f6db92373af7ae603a57c08097dcffa0689e45b557d058a",
+  "file": "gico_color_maze_nav.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D2BD9D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

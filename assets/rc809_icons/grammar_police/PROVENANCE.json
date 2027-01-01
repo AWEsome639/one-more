@@ -1,0 +1,28 @@
+{
+ "id": "grammar_police",
+ "name": "语法警察",
+ "enName": "Grammar Police",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a proofreading game that finds the one wrongly used word in a sentence (Grammar Police). Centred, filling about three quarters of the square, a round navy-blue police cap with a polished golden star badge resting on a parchment strip of abstract wavy scribbles, a magnifying glass enlarging one crooked scribble circled in red ink, a small whistle and sparkles nearby. Background: powder-blue wash with cream cloud corners. Palette: navy blue, gold, parchment cream, signal red, powder blue, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a police cap and magnifier over a scroll. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename grammar_police.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/grammar_police/grammar_police.png .",
+ "raw": {
+  "bytes": 1730060,
+  "sha256": "9c44d5e6dd24dffabade40ebee90ca775f4a4704b1733b02fc0a7693c72bde9f"
+ },
+ "src": {
+  "bytes": 1938363,
+  "sha256": "b0812f9a00dcd3d23d9538575a3aa224100723ebcf2221c0169db88eedbbfdc3"
+ },
+ "gico": {
+  "bytes": 141803,
+  "sha256": "1b0798a320426215796272c455788cee7e3cd45d1dd923e44de1f47c76f43b8c",
+  "file": "gico_grammar_police.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C5C9C7",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

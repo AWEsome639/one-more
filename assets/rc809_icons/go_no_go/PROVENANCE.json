@@ -1,0 +1,28 @@
+{
+ "id": "go_no_go",
+ "name": "去或停",
+ "enName": "Go / No-Go",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a reaction game about acting on go signals and holding back on stop signals (Go / No-Go). Centred, filling about three quarters of the square, two big round glowing buttons side by side, a bright green button with a bold cream forward-pointing chevron above it and a red button with a simple cream stop square above it, a little cartoon lightning spark bouncing between the two, a soft golden fingertip-shaped glow hovering over the green button ready to tap. Background: charcoal-slate wash with smoky grey corners. Palette: emerald green, crimson red, cream, warm gold, slate grey; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the green go button and red stop button. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename go_no_go.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/go_no_go/go_no_go.png .",
+ "raw": {
+  "bytes": 2752665,
+  "sha256": "f1ee7f7fee88f25372a9315dd164c3cc962819ed6cb7eb981cd25ead28eb7068"
+ },
+ "src": {
+  "bytes": 1928116,
+  "sha256": "d9c00a0564113e076d9e0eb9d603d4848db940bdd28913fa43ab1d4e17d73cc2"
+ },
+ "gico": {
+  "bytes": 132392,
+  "sha256": "e584ec035b8e4ed5acc840366482d4fcd34b4f66b28c42e120a105cb4d84fcb3",
+  "file": "gico_go_no_go.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#55585C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

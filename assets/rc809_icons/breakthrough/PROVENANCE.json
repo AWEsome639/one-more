@@ -1,0 +1,28 @@
+{
+ "id": "breakthrough",
+ "name": "突破",
+ "enName": "Breakthrough",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a chess-like racing game about getting one pawn to the far rank first. Centred, filling about three quarters of the square, a small wooden gridded board with a row of ivory pawn pieces at the bottom and a row of deep navy pawn pieces at the top, one bright gold pawn charging forward through a gap toward the top edge with a bold sweeping golden arrow and speed streaks behind it. Background: bold scarlet wash split with a cream band across the middle. Palette: scarlet, cream, deep navy, gold, ivory, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a bold gold pawn with an arrow reaching the far edge. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename breakthrough.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/breakthrough/breakthrough.png .",
+ "raw": {
+  "bytes": 2975476,
+  "sha256": "e8359b170bb16b4c374c0ac695ed255b1517a27ca03258f8e9bdadf13f46dc7f"
+ },
+ "src": {
+  "bytes": 2144698,
+  "sha256": "7d328cf0267d261288873126379ad8f4bef1071f419b2a68b7223d1ee39187da"
+ },
+ "gico": {
+  "bytes": 155730,
+  "sha256": "083cd15aa5f037e007adfed37e6cd2c88f8c4f678f3f17a4853df3a15aa9715c",
+  "file": "gico_breakthrough.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B54E3E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

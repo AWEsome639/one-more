@@ -1,0 +1,28 @@
+{
+ "id": "silent_letter_search",
+ "name": "不发音字母",
+ "enName": "Silent Letter Search",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word puzzle game about spotting the silent, unpronounced letter (Silent Letter Search). Centred, filling about three quarters of the square, a big brass magnifying glass hovering over a three-by-three honeycomb of blank rounded tiles with plain geometric squiggles only, while one tile glows softly under a cute hush symbol, a small golden bell crossed by a gentle wavy slash, with tiny sparkle dots drifting around it. Background: dusty rose wash with soft mauve corners. Palette: dusty rose, charcoal grey, warm cream, brass gold, plum; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a magnifying glass over a tile with a crossed-out bell. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename silent_letter_search.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/silent_letter_search/silent_letter_search.png .",
+ "raw": {
+  "bytes": 2927702,
+  "sha256": "afa3f5e864461fb52a5c579a050f3f086aeb34bb8cdd3a88d7b973d599132558"
+ },
+ "src": {
+  "bytes": 2059309,
+  "sha256": "5c442d01bbc8d327b4c6dfa78ef939fb1e0524ad1bf2b2e2958fe635e0a33011"
+ },
+ "gico": {
+  "bytes": 157663,
+  "sha256": "54eafe6d83c16bbe511b6fd036bb8b16e77b553dcc4c2ef5f455918858689e3a",
+  "file": "gico_silent_letter_search.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C4948A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

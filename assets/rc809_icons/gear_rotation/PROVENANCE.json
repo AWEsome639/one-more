@@ -1,0 +1,28 @@
+{
+ "id": "gear_rotation",
+ "name": "齿轮转向",
+ "enName": "Gear Rotation",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a puzzle game judging which way gears turn (Gear Rotation). Centred, filling about three quarters of the square, two chunky interlocked gears, one golden brass and one crimson red, meshed tooth-in-tooth, with bold curved arrows around them showing opposite spin directions; a small leather belt loop rests nearby and a bright spark of motion flies where the teeth meet. Background: steel blue-grey wash with cool slate corners. Palette: crimson red, brass gold, steel blue, warm cream, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two meshed gears with opposite curved spin arrows. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename gear_rotation.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/gear_rotation/gear_rotation.png .",
+ "raw": {
+  "bytes": 2862264,
+  "sha256": "c945853ae33211936d9ea518bad38b7eec757b7b68e5d9c6370e90b2a5a664c1"
+ },
+ "src": {
+  "bytes": 2096520,
+  "sha256": "632fe2dac967be478126001e88507c2b1960925b887b4a65996ce651cc59cc8b"
+ },
+ "gico": {
+  "bytes": 155072,
+  "sha256": "108238ea10eea2273a2ca1e61b678d4066cea2f2129fc9436e5a5f540dbc8dba",
+  "file": "gico_gear_rotation.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#8A8786",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

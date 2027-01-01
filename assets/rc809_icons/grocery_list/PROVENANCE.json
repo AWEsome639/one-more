@@ -1,0 +1,28 @@
+{
+ "id": "grocery_list",
+ "name": "购物清单",
+ "enName": "Grocery List",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about remembering a shopping list (Grocery List). Centred, filling about three quarters of the square, a cream paper scroll shopping list with rows of small food doodles instead of writing, a red apple, a golden loaf, a green pear and a milk bottle, each beside a tiny checkbox with one ticked in warm gold, a woven wicker basket overflowing with the same groceries resting in front, a small pencil tucked beside. Background: kraft-paper warm wash with soft brown corners. Palette: apple red, kraft brown, leaf green, cream, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the scroll of food doodles and wicker basket. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename grocery_list.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/grocery_list/grocery_list.png .",
+ "raw": {
+  "bytes": 2845458,
+  "sha256": "737169ba5f4a9b53463c2f3d4cc03da1f1a451a1add6dee213eaed914f0a6557"
+ },
+ "src": {
+  "bytes": 2042433,
+  "sha256": "00043a9234474c8e843817f56a9ab127c971fbff1df440d99d5e41604c6bc41b"
+ },
+ "gico": {
+  "bytes": 154070,
+  "sha256": "f8520c84cb9a8619f3f2555a8e43070ed7c20764a895e65ff700f42b301949f4",
+  "file": "gico_grocery_list.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C4A47F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "silhouette_match",
+ "name": "剪影匹配",
+ "enName": "Silhouette Match",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual puzzle game about matching an exact outline shadow. Centred, filling about three quarters of the square, a small cluster of colorful patterned toy blocks stacked into a lopsided lighthouse shape, its colors and stripes bright but secondary, beside a dark ink-black silhouette cutout on a parchment card cut to the identical outline, with two other mismatched silhouettes faintly ghosted at the edges and a golden pointer arrow between them. Background: warm apricot wash with soft paper grain. Palette: apricot, ink black, ruby, teal, mustard, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the stacked block tower and its dark matching shadow shape. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename silhouette_match.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/silhouette_match/silhouette_match.png .",
+ "raw": {
+  "bytes": 2702388,
+  "sha256": "1e2aab646193ba6ee8dccea0b4b5a07c0e2da4ae23ff1aec1f86ce7efa99a7d6"
+ },
+ "src": {
+  "bytes": 1919177,
+  "sha256": "63c104a681cfce549a9284a7b1f8999d0d671e59deebbf7752e74d9fce8beaa2"
+ },
+ "gico": {
+  "bytes": 142946,
+  "sha256": "218493bf5522a8facf9fe58411d727c91978726ff5159eccb2b8939a6977a5f6",
+  "file": "gico_silhouette_match.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E1C6A8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "hitori",
+ "name": "数壹",
+ "enName": "Hitori",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a shade-the-repeats grid logic puzzle (Hitori). Centred, filling about three quarters of the square, a five-by-five grid of soft cream square tiles with rounded corners, several of them boldly painted over in charcoal-black ink blobs to form a striking diagonal pattern, while one small red circle glows on an untouched tile; a chunky chalk eraser, a few charcoal shavings and two stray dots of ink rest along the bottom edge. Background: warm apricot wash. Palette: charcoal black, cream, apricot, vermilion red, warm grey; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a cream tile grid with bold black painted cells. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename hitori.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/hitori/hitori.png .",
+ "raw": {
+  "bytes": 2485327,
+  "sha256": "782eff85d69f3c33382854523194b1d67a53384a12cea564dc886b5fd8a0e1a8"
+ },
+ "src": {
+  "bytes": 1770219,
+  "sha256": "33cefc12ec8f41e39469e3cb7ad514fe6e8044df867d6b3ebe81555f6afc1b72"
+ },
+ "gico": {
+  "bytes": 127692,
+  "sha256": "c40d6a70ad148714294ce63a96f9f9c00765670b65df36954b4337ebcfcd79ee",
+  "file": "gico_hitori.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B39A84",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

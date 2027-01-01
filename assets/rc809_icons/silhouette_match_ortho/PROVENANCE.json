@@ -1,0 +1,28 @@
+{
+ "id": "silhouette_match_ortho",
+ "name": "正交剪影",
+ "enName": "Silhouette Match Ortho",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial puzzle game about finding the top-down orthographic silhouette of stacked blocks. Centred, filling about three quarters of the square, three layered three-by-three trays of chunky toy cubes stacked one on top of another in cream, cobalt and tangerine, with a golden eye hovering directly above looking straight down, and a flat ink-blue silhouette card beside it showing the top-view projection of the occupied squares while other faint cards sit face down. Background: pale cobalt-blue wash with soft cloud wisps. Palette: cobalt blue, cream, tangerine, ink navy, mint, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the stacked cube layers and a flat silhouette card read clearly. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename silhouette_match_ortho.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/silhouette_match_ortho/silhouette_match_ortho.png .",
+ "raw": {
+  "bytes": 2699349,
+  "sha256": "e778b313ed8fa863fe55ca404a15e72cea7f535d4d9a9922961125a92bfdd69e"
+ },
+ "src": {
+  "bytes": 1922452,
+  "sha256": "ae1df9a99b24f2a10aaff187af973b195b7e264b02d23112d07dc64476439367"
+ },
+ "gico": {
+  "bytes": 144912,
+  "sha256": "66d5a3b8722488f7605c80f85bebff2df07cefd55a486c7d5b017a48daf1fe7d",
+  "file": "gico_silhouette_match_ortho.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B8C2C8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

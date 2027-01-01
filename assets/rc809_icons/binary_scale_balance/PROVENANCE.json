@@ -1,0 +1,28 @@
+{
+ "id": "binary_scale_balance",
+ "name": "二进制天平",
+ "enName": "Binary Scale Balance",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a binary weighing math puzzle game (Binary Scale Balance). Centred, filling about three quarters of the square, a polished brass laboratory balance scale with two hanging pans, the left pan holding one large luminous cyan orb and the right pan holding a neat pair of smaller silver orbs, perfectly level inside concentric glowing rings; tiny floating pearls and soft golden sparks suggest a gentle magical hum. Background: deep ocean-navy wash. Palette: cyan, silver, navy blue, pearl white, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a brass balance holding one big glowing cyan orb against two small ones. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename binary_scale_balance.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/binary_scale_balance/binary_scale_balance.png .",
+ "raw": {
+  "bytes": 2703369,
+  "sha256": "a885a9b090cdef8c4b5e9e7c64ce92796f3d09e80b1d9da055bbebf12f444f95"
+ },
+ "src": {
+  "bytes": 1972857,
+  "sha256": "e21d6a3524571766202acbc06cef54e78111e3d16c64c31191b56b6e56040aa8"
+ },
+ "gico": {
+  "bytes": 138175,
+  "sha256": "8463197c23f383a5526d4895b568272fa35b601d2f2f38441277062ca5376e8b",
+  "file": "gico_binary_scale_balance.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#202E4B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

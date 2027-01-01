@@ -1,0 +1,28 @@
+{
+ "id": "perspective_taking",
+ "name": "观点采择",
+ "enName": "Perspective Taking",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a social perspective-taking puzzle game about seeing a room from another person's point of view. Centred, filling about three quarters of the square, a tiny open-fronted dollhouse room with a striped rug, a red armchair and a potted fern, a small faceless wooden peg figure standing in the middle with a plump golden arrow curving from its shoulders to point at one side of the room, and a translucent cone of warm light stretching from the figure toward a blue teapot on the shelf. Background: soft peach-blush wash with tiny wallpaper diamonds. Palette: peach blush, mint green, warm cream, ruby red, cobalt blue, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the open room box, peg figure and light cone read clearly. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename perspective_taking.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/perspective_taking/perspective_taking.png .",
+ "raw": {
+  "bytes": 2944876,
+  "sha256": "0a22c19903496dbe2101821400107e2cb72855454b8d302993edbdfc30b04b5f"
+ },
+ "src": {
+  "bytes": 2004980,
+  "sha256": "86e36dfa51f6c7048c9895737ee12e655940cc905484a698dba6a0a01e9098cc"
+ },
+ "gico": {
+  "bytes": 153315,
+  "sha256": "2ed64097c811ebadfe34a280842beaa4b7cd33c7945c2a04babd74fd0f9eb69d",
+  "file": "gico_perspective_taking.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E0B9A3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

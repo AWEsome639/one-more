@@ -1,0 +1,28 @@
+{
+ "id": "portmanteau_split",
+ "name": "混合词拆分",
+ "enName": "Portmanteau Split",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a blend-word puzzle that splits a fused word back into its two source words (Portmanteau Split). Centred, filling about three quarters of the square, a whimsical hybrid snack, half golden croissant and half fluffy pancake, joined by a chunky brass zipper down the middle that is unzipping into two separate halves, crumbs and tiny sparkles popping out. Background: breakfast-butter wash with jam-pink swirls. Palette: butter gold, honey, raspberry jam, sky blue, cream, chocolate; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a croissant-pancake hybrid splitting open with a zipper. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename portmanteau_split.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/portmanteau_split/portmanteau_split.png .",
+ "raw": {
+  "bytes": 3113335,
+  "sha256": "ddaeed8b1fb9c5ab7e53093a62fe45cd1f5d44c6e219f518dbfeea2e822418f8"
+ },
+ "src": {
+  "bytes": 2148363,
+  "sha256": "7a07a6e55b42bcb12b1a9d8eb0c17f80930d2bf5fab834a259c58e6f03734902"
+ },
+ "gico": {
+  "bytes": 161830,
+  "sha256": "9c71d2cf357c8518607e7b75784f2cdc62525ea8709455acc5b81d7170459073",
+  "file": "gico_portmanteau_split.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CEA988",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

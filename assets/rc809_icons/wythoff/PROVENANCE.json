@@ -1,0 +1,28 @@
+{
+ "id": "wythoff",
+ "name": "威佐夫博弈",
+ "enName": "",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a two-pile stones game where players take from one pile or an equal amount from both. Centred, filling about three quarters of the square, two neat small towers of smooth pebbles on a velvet cloth, a tall ruby-pink pile on the left and a slightly shorter amber pile on the right, a little golden queen chess piece standing on the corner of a tiny grid tile, and pebbles lifting from both piles at once along a bright diagonal golden arrow. Background: deep burgundy velvet wash with soft pleated folds. Palette: deep burgundy, ruby rose, amber, gold, ivory, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two pebble piles linked by a diagonal golden arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename wythoff.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/wythoff/wythoff.png .",
+ "raw": {
+  "bytes": 2897089,
+  "sha256": "21cd4b9daca64964eb63627acb4d2827c489780c24d00503d584113d6e1677c7"
+ },
+ "src": {
+  "bytes": 2036669,
+  "sha256": "80d47a81b1760d44fb019696b689ee01d84570e4ad764405b590f001b51f680d"
+ },
+ "gico": {
+  "bytes": 149088,
+  "sha256": "bfc97081eb369faafd1942d659e30473774df21a43694c1697047cf5d5eacad2",
+  "file": "gico_wythoff.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#6F2124",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

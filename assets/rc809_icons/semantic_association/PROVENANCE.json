@@ -1,0 +1,28 @@
+{
+ "id": "semantic_association",
+ "name": "语义联想",
+ "enName": "Semantic Association",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a vocabulary game that picks the word most closely associated with a cue word (Semantic Association). Centred, filling about three quarters of the square, a warm glowing brass lantern at the centre linked by a taut braided golden thread to one of four floating charms, a feather, a key, a bird and a leaf, the thread pulled bright toward the little bird charm, tiny sparkles along it. Background: sage-cream wash with honey light. Palette: honey gold, sage, coral, cream, plum, brass; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a lantern linked by a glowing thread to one charm. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename semantic_association.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/semantic_association/semantic_association.png .",
+ "raw": {
+  "bytes": 2751521,
+  "sha256": "aa4870b85f63311c1a7c48fa95591466bb5b23887dc2b2d6c91e12d0c890740f"
+ },
+ "src": {
+  "bytes": 1921464,
+  "sha256": "702e34324f52af0740945141e48972f796013287f1a95aff487b4465b1af1238"
+ },
+ "gico": {
+  "bytes": 140722,
+  "sha256": "9350804681669ff5da8964414b717f7cab37c382d61a325f8bf41792319bb4e5",
+  "file": "gico_semantic_association.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CCBEA2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

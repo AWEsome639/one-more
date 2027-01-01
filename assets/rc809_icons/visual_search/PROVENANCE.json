@@ -1,0 +1,28 @@
+{
+ "id": "visual_search",
+ "name": "视觉搜索",
+ "enName": "Visual Search",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a find-the-target game where one odd shape stands out among a crowd of distractors (Visual Search). Centred, filling about three quarters of the square, a field of plump identical cobalt-blue round buttons with one cheerful orange star popping out among them, a round brass magnifying glass hovering over the star and tiny glint lines around it. Background: butter-yellow wash with soft cream clouds. Palette: cobalt blue, orange, brass, butter yellow, cream, graphite; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: one orange star among blue buttons. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename visual_search.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/visual_search/visual_search.png .",
+ "raw": {
+  "bytes": 2926233,
+  "sha256": "89aad00e6bff7c9192dedd3399afba3dc969f78611ad0a34decb3bc056b59472"
+ },
+ "src": {
+  "bytes": 2052293,
+  "sha256": "ea7e0470fcc3c99c9306c31fc3fbe601d69ac316da15041da604ca9d3ad63e51"
+ },
+ "gico": {
+  "bytes": 153655,
+  "sha256": "0e8cd438595375e220fff1e454cf9c4addf6aac8ecd0b4a2d78cb6f0e9f04cb8",
+  "file": "gico_visual_search.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B0AB9A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "algebraic_balance",
+ "name": "代数天平",
+ "enName": "Algebraic Balance",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an algebra balance-equation puzzle game (Algebraic Balance). Centred, filling about three quarters of the square, an ornate brass two-pan balance scale perfectly level, holding a glowing violet crystal orb and a small gold cube on the left pan and two matching glowing magenta cubes on the right pan, tiny twinkling sparkles rising from the crystals; a curved golden ribbon of light winds around the central post. Background: deep indigo-violet wash. Palette: brass gold, violet, magenta glow, cream, teal accent; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a golden balance scale holding glowing violet crystals. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename algebraic_balance.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/algebraic_balance/algebraic_balance.png .",
+ "raw": {
+  "bytes": 2865273,
+  "sha256": "50dfcf867523d5402eec47b50f5d2dd4ea334bcf17544d3c65f1a17133217964"
+ },
+ "src": {
+  "bytes": 2050635,
+  "sha256": "5bf6971320102aee87369ebea6c51c3c4d472a6716acefabea6afa0c1ace8395"
+ },
+ "gico": {
+  "bytes": 149520,
+  "sha256": "f13163d9f615ef0897eaacf5e1ec14233b4376e0fa38bf97c1d7e63d96fd3311",
+  "file": "gico_algebraic_balance.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#524661",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

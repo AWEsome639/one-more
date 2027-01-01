@@ -1,0 +1,28 @@
+{
+ "id": "sum_snake",
+ "name": "数蛇",
+ "enName": "Sum Snake",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a snake-path arithmetic sum puzzle game (Sum Snake). Centred, filling about three quarters of the square, a cheerful long lime-green snake whose body is a chain of plump round pastel beads with tiny dot pips, winding in a bouncy loop across a sunny grid toward a golden star cookie; a glowing plus-shaped spark shines at its tail, with polka-dot confetti and soft morning light around. Background: butter-yellow wash. Palette: lime green, butter yellow, coral, sky blue, cocoa brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a bead-segmented green snake coiling toward a golden star. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sum_snake.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sum_snake/sum_snake.png .",
+ "raw": {
+  "bytes": 2863083,
+  "sha256": "6f75610d6ab8ca7b0afb6c69657e05d2f421f2dc028d1a84cc5384555a80f177"
+ },
+ "src": {
+  "bytes": 1979294,
+  "sha256": "6432fb07757afa58223e6bb131c9d7305847f0f66eee002e7085d1932cf299e6"
+ },
+ "gico": {
+  "bytes": 146457,
+  "sha256": "f24357bdd8eb04d7d0c53c94f700ec2bba8e1990265a4c017457bc57482ab6f9",
+  "file": "gico_sum_snake.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E0C887",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

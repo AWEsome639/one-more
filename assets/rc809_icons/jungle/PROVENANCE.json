@@ -1,0 +1,28 @@
+{
+ "id": "jungle",
+ "name": "斗兽棋",
+ "enName": "Jungle",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a jungle animal capture-the-den board game (Jungle). Centred, filling about three quarters of the square, a lush green game board split by a winding sapphire river, a tiny brave grey mouse standing nose to nose with a round friendly grey elephant on the bank, a little rocky den with a golden leaf crown on the far side, and a small orange tiger token mid-leap over the river along a dotted arc. Background: dense botanical-green wash with warm sunlight-yellow corners. Palette: jungle green, sapphire blue, elephant grey, mouse warm grey, tiger orange, sunlight gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a tiny mouse facing an elephant across a river on a green board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename jungle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/jungle/jungle.png .",
+ "raw": {
+  "bytes": 3177205,
+  "sha256": "8047be5f13b9873c8bd45db0c02be5f858d25635460608bca9020f7fac539c5a"
+ },
+ "src": {
+  "bytes": 2094269,
+  "sha256": "c2ff4f0cc8af0244cf0b22597a29ec4bf813e396b7195d35c2e0c543bfa7b6f9"
+ },
+ "gico": {
+  "bytes": 165450,
+  "sha256": "53374b68e7534fbcd21ea215faa903f2e89fddde47a3659cbded1d6addfd0dd7",
+  "file": "gico_jungle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#86935D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "sieve_visualizer",
+ "name": "筛法可视化",
+ "enName": "Sieve Visualizer",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a prime-number sieve visualizer (Sieve of Eratosthenes). Centred, filling about three quarters of the square, a round hand-held oak sieve tilted over a pale grid mat, catching a handful of luminous golden and mint-green prime pebbles glowing like little gems, while smaller dusty-grey pebbles slip through the mesh and fade into soft dotted ripples, a tiny green sprout curling around the rim. Background: pale mint-cream wash with soft sky-blue corners. Palette: mint green, golden yellow, dusty grey, sky blue, oak brown, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a round sieve holding bright golden-green pebbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sieve_visualizer.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sieve_visualizer/sieve_visualizer.png .",
+ "raw": {
+  "bytes": 2842368,
+  "sha256": "7546949c25ad901885239cff9ffa5da23cf6eba4d634d204e36ca5dd96576a8a"
+ },
+ "src": {
+  "bytes": 1960470,
+  "sha256": "310f1c29ea41059c080c00bffc22d675e27a913425102132aaa6f2534cd707d3"
+ },
+ "gico": {
+  "bytes": 154842,
+  "sha256": "63eb224d5ea340902c6d8a651f336aeda172292fefef5b33a730eeee84786d49",
+  "file": "gico_sieve_visualizer.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DAD4C1",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

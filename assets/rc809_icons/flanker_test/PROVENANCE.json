@@ -1,0 +1,28 @@
+{
+ "id": "flanker_test",
+ "name": "侧抑制",
+ "enName": "Flanker Test",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an attention game about focusing on the middle arrow while ignoring its neighbours (Flanker Test). Centred, filling about three quarters of the square, a horizontal row of five chunky chevron arrows, four outer ones in muted teal pointing left, and the middle one in glowing orange pointing right with a bright golden halo and sparkles, a small bullseye target hovering beneath the middle arrow, tiny motion dashes around the row. Background: lake-blue wash with soft reed-green corners. Palette: teal blue, bright orange, cream, navy, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: five chevron arrows with the middle one glowing. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename flanker_test.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/flanker_test/flanker_test.png .",
+ "raw": {
+  "bytes": 1782641,
+  "sha256": "dfe71234362dc01a30d14f2e0b0ea7afab11652a37dc3410b888ee9a958f9507"
+ },
+ "src": {
+  "bytes": 1993829,
+  "sha256": "f38be58249e4bf10865d9368471f990d25c0917215b0e6192c638f75f35bee1c"
+ },
+ "gico": {
+  "bytes": 141059,
+  "sha256": "22449024fc95f48ee1a599ffb73443dd36f6035ddf3547156bf5d2cd993f55a8",
+  "file": "gico_flanker_test.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#8DB0B4",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

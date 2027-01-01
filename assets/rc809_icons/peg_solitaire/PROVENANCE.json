@@ -1,0 +1,28 @@
+{
+ "id": "peg_solitaire",
+ "name": "孔明棋",
+ "enName": "Peg Solitaire",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a jump-to-one-peg solitaire puzzle (Peg Solitaire). Centred, filling about three quarters of the square, a classic plus-shaped caramel-wood board of round hollows, glossy amber and ruby pegs standing in a few holes, one peg caught mid-jump over another along a glowing curved line, the final survivor in the center hollow glowing like a small golden star. Background: warm caramel-cream wash with deep-green corners. Palette: caramel wood, amber, ruby red, cream, deep forest green, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a plus-shaped board with a few pegs and one glowing center peg. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename peg_solitaire.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/peg_solitaire/peg_solitaire.png .",
+ "raw": {
+  "bytes": 1847504,
+  "sha256": "4532d949cc4969b19fa28a3ab41baa87d225c37e9482929973b2e4dec3a001dd"
+ },
+ "src": {
+  "bytes": 1963589,
+  "sha256": "f901f25c08785ff0780384eefb5a05bab13a319576a15c21d7b067187873a830"
+ },
+ "gico": {
+  "bytes": 153244,
+  "sha256": "a7a4610a75894592c41687b06e25b9977557ea7b7aec4197e9d8d43649a234c2",
+  "file": "gico_peg_solitaire.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C2A479",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

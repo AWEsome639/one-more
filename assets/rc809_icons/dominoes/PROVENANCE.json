@@ -1,0 +1,28 @@
+{
+ "id": "dominoes",
+ "name": "多米诺",
+ "enName": "Dominoes",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic tile-matching game (Dominoes). Centred, filling about three quarters of the square, three chunky ivory domino tiles with rounded corners in a playful curve, faces marked only with bold dot pips in crimson and teal, one tile clicking into place against another with a tiny sparkle and a dotted arc. Background: warm paprika-orange wash with sandy corners. Palette: ivory, paprika orange, teal, charcoal, butter yellow; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three chunky domino tiles with bold dot pips. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename dominoes.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/dominoes/dominoes.png .",
+ "raw": {
+  "bytes": 2994536,
+  "sha256": "95a542f4f15fb16b4136c04da45bd80de7a4117c7fdc6beb51fe002d053ecb83"
+ },
+ "src": {
+  "bytes": 1999039,
+  "sha256": "e3ea60645f019c8b914e7ca6e3dac0a4ff23eb1406dba1798c0792dcd272d43f"
+ },
+ "gico": {
+  "bytes": 155048,
+  "sha256": "b7c25a7974b14660c421c655ee468f7acf63a27cfc566dd78f222878646edaf8",
+  "file": "gico_dominoes.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D97948",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

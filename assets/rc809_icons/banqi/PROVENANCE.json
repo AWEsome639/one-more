@@ -1,0 +1,28 @@
+{
+ "id": "banqi",
+ "name": "暗棋",
+ "enName": "Banqi",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a flip-and-capture dark Chinese chess game (Banqi). Centred, filling about three quarters of the square, a square-cut wooden four-by-eight grid board scattered with chunky round coin-like discs, most face down with a carved cloud swirl, three flipped up showing plain ruby or charcoal borders with simple dot emblems, one disc caught mid-flip with a warm golden flash. Background: dim teal-grey wash with warm lamp-yellow corners. Palette: warm wood, ruby red, charcoal black, teal grey, lamp gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a grid of round coin discs with one flipping over. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename banqi.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/banqi/banqi.png .",
+ "raw": {
+  "bytes": 2891979,
+  "sha256": "be6c475644ac15b132c5bc353dd08680cfd3acab92c5f6f439dd983d004c9775"
+ },
+ "src": {
+  "bytes": 1878259,
+  "sha256": "1d7c5716a42f5c128d24f51fbe165eeebe2d0c3df9b5c779cabd83baa324428a"
+ },
+ "gico": {
+  "bytes": 145640,
+  "sha256": "b4101b660f9ee9aa1a0755ed6f3686232d5f8ff4641b056182807a69321b62a3",
+  "file": "gico_banqi.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#776F5C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "change_blindness",
+ "name": "变化盲视",
+ "enName": "Change Blindness",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about spotting a small change between two scenes (Change Blindness). Centred, filling about three quarters of the square, two nearly identical oval picture cards side by side, each showing a simple cozy cottage and tree scene, except the right card has a bright red bird perched on the roof that is missing from the left, a magician's plum top hat with a golden star wand floating above them, sparkles marking the difference. Background: buttercream stage wash with soft violet corners. Palette: plum purple, teal, cherry red, warm gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two matching picture cards with one red bird. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename change_blindness.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/change_blindness/change_blindness.png .",
+ "raw": {
+  "bytes": 1930646,
+  "sha256": "9e24545721becf30ce57a5c6e6cf800a1c5b960f9bfb858dac5ebef08a16a109"
+ },
+ "src": {
+  "bytes": 2162284,
+  "sha256": "a962e883d00fcd83b6a9ee8a657415f121ff7d1503c858ffc951aefff5bdada2"
+ },
+ "gico": {
+  "bytes": 159060,
+  "sha256": "938a007a99de602779edf33be92d421da27d54b756192078ea99a265a63d3d73",
+  "file": "gico_change_blindness.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CFB399",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

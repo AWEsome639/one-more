@@ -1,0 +1,28 @@
+{
+ "id": "lemonade",
+ "name": "柠檬水小店",
+ "enName": "Lemonade Stand",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a summer economics game about running a lemonade stand for seven hot days. Centred, filling about three quarters of the square, a cheerful little lemonade stand with a striped yellow-and-white scalloped awning, a big glass pitcher of golden lemonade with ice cubes and lemon slices, a blank wooden menu board hanging beside it, a basket of lemons and a sugar jar on the counter, and a smiling sun with a small fluffy cloud above. Background: summer-sky blue wash with soft white clouds. Palette: summer sky blue, lemon yellow, cream, leaf green, coral, warm wood; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the striped lemonade stand with pitcher and lemons. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename lemonade.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/lemonade/lemonade.png .",
+ "raw": {
+  "bytes": 2899099,
+  "sha256": "f6804aefd22ed8b11773135402a48ea2446e023a118e2d5408c5eb6e76cdfa04"
+ },
+ "src": {
+  "bytes": 2041168,
+  "sha256": "287563438558d89bca0799662345edf1b6e84825f02c28de2fc0c0c32e7274ca"
+ },
+ "gico": {
+  "bytes": 151190,
+  "sha256": "af48b984e032bfd5c5924628140be438b51fdbfd290620eb23eb0058a7fb88ad",
+  "file": "gico_lemonade.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AAA291",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

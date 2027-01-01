@@ -1,0 +1,28 @@
+{
+ "id": "conjunction_search",
+ "name": "联合特征",
+ "enName": "Conjunction Search",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual search game about finding a conjunction of features (Conjunction Search). Centred, filling about three quarters of the square, a round magnifying glass hovering over a tidy field of mixed simple shapes, mostly blue circles and red stars, while one unique glowing golden star with a green rim shines among them, tiny sparkles and a few shapes scattered around the lens rim. Background: sunflower-yellow wash with warm cream corners. Palette: crimson red, cobalt blue, sunflower yellow, emerald green, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the magnifier over one glowing star among shapes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename conjunction_search.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/conjunction_search/conjunction_search.png .",
+ "raw": {
+  "bytes": 2962932,
+  "sha256": "a90e47a2b8d8b65e2fddf12b41d2e61366fe0a9a0b236f03c963c68f19555603"
+ },
+ "src": {
+  "bytes": 2037211,
+  "sha256": "0b66f4f4fba776f774988ce6e8f082d9032918e78073416e58ff98e4bdf49cba"
+ },
+ "gico": {
+  "bytes": 152135,
+  "sha256": "c94049753c043fcddfcde9fb4328c2c0aa9aa0c6d05981044145741aa3024da0",
+  "file": "gico_conjunction_search.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DDBC70",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

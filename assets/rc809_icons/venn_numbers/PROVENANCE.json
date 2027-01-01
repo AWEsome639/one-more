@@ -1,0 +1,28 @@
+{
+ "id": "venn_numbers",
+ "name": "数字文氏图",
+ "enName": "Venn Numbers",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number game about filling Venn diagram regions (Venn Numbers). Centred, filling about three quarters of the square, two big overlapping bubblegum-pink and cobalt hoops, their regions holding small clusters of glowing beads arranged in tidy groups, with the shared middle region shining lemon yellow and holding a mixed cluster of star-shaped beads, tiny counting sparkles drifting around the rims. Background: soft bubblegum-pink wash with creamy corners. Palette: bubblegum pink, cobalt blue, lemon yellow, cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two overlapping hoops filled with bead clusters. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename venn_numbers.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/venn_numbers/venn_numbers.png .",
+ "raw": {
+  "bytes": 1690931,
+  "sha256": "3733e8441e40dd6d417a9acd0e6241d5eeffd9ae02b5b7440feebeb1649c3d70"
+ },
+ "src": {
+  "bytes": 1934607,
+  "sha256": "01d1178f95cd3974bae8fba94a3b965dc7fd1d0c5a11f09555181719945a73c1"
+ },
+ "gico": {
+  "bytes": 133747,
+  "sha256": "51f4124e70eb001820a3d65bfdb8f32be5b5d434271f24acd3aed173bb416e31",
+  "file": "gico_venn_numbers.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#F6C5C6",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

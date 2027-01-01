@@ -1,0 +1,28 @@
+{
+ "id": "connect_four",
+ "name": "四子棋",
+ "enName": "Connect Four",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a vertical four-in-a-row disc game (Connect Four). Centred, filling about three quarters of the square, a chunky cobalt-blue grid frame with round holes, four glossy tomato-red discs lined up in a bright diagonal, and one sunny yellow disc hovering above the open top slot with a dotted drop line and tiny sparkles. Background: deep royal-navy wash with soft slate-blue corners. Palette: tomato red, sunbeam yellow, cobalt blue, cream, deep navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four red discs lined up in a blue grid frame. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename connect_four.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/connect_four/connect_four.png .",
+ "raw": {
+  "bytes": 2743562,
+  "sha256": "032822fbdb1b3816158e93f57e31d429945376d067422778774bc40e1642f4b2"
+ },
+ "src": {
+  "bytes": 1845037,
+  "sha256": "ae636a67a89a03c122016518bc4995128580b19b04b28904613d5782371dae58"
+ },
+ "gico": {
+  "bytes": 137309,
+  "sha256": "1c8c49a040263422ec97c0fa9a792205ed98dc121a31e7c4eeeeff8b0dffa915",
+  "file": "gico_connect_four.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#283E66",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

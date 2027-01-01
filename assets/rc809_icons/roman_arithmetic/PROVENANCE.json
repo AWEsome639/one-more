@@ -1,0 +1,28 @@
+{
+ "id": "roman_arithmetic",
+ "name": "罗马数字算术",
+ "enName": "Roman Arithmetic",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a timed arithmetic game with ancient Roman counting pieces (Roman Arithmetic). Centred, filling about three quarters of the square, a small bronze counting board holding several clay pebble tokens arranged in simple groups, a painted pottery cup and a laurel wreath framing it, a tipped wooden hourglass spilling golden sand, and a fluttering plum pennant on a short pole, all resting on a warm plaster tablet with blank recessed grooves and no inscriptions. Background: terracotta warm wash with dusty beige corners. Palette: bronze gold, terracotta, laurel green, ivory, deep plum; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the bronze counting board with pebbles and laurel. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename roman_arithmetic.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/roman_arithmetic/roman_arithmetic.png .",
+ "raw": {
+  "bytes": 1940684,
+  "sha256": "d78df27c980872b0a643e5676c555a59172f1fc9253cc48a69e5db153b253f26"
+ },
+ "src": {
+  "bytes": 2166300,
+  "sha256": "827756a6eebe7976875f34de8b158a3d46b0ae21498e47964c104c583ca65d90"
+ },
+ "gico": {
+  "bytes": 158880,
+  "sha256": "bf5fcad9512ab7f41d239300e1c246ae6a63d91df5c55c295d26e7db5c7c52f4",
+  "file": "gico_roman_arithmetic.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AB7153",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

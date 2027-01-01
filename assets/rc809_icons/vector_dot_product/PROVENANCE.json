@@ -1,0 +1,28 @@
+{
+ "id": "vector_dot_product",
+ "name": "向量点积",
+ "enName": "Vector Dot Product",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a vector math game about dot products (Vector Dot Product). Centred, filling about three quarters of the square, two glossy arrows in magenta and cyan springing from the same golden origin dot at an angle, a bright glowing pearl sitting at the point where their dashed projection lines meet, forming a neat shaded triangle between them, a small compass rose and tiny sparkling dots in the corners. Background: magenta dusk wash with deep purple corners. Palette: magenta, cyan, warm gold, navy, pearl white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two angled arrows with a glowing dot between them. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename vector_dot_product.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/vector_dot_product/vector_dot_product.png .",
+ "raw": {
+  "bytes": 1861197,
+  "sha256": "90e43d172829dbf7dd47cbdf9fc620b7116b7480a7f67573da33155cb9589546"
+ },
+ "src": {
+  "bytes": 2091492,
+  "sha256": "a1fe2ef8c66daf874d769a9289337cf99dcf72aec235dd77997f081fd964d79c"
+ },
+ "gico": {
+  "bytes": 147412,
+  "sha256": "860b52b1adf7c88bf6427e70c2f3390f8dad831824089d965df4e8baf050739a",
+  "file": "gico_vector_dot_product.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9E7193",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

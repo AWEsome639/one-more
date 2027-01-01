@@ -1,0 +1,28 @@
+{
+ "id": "water_sort",
+ "name": "倒水排序",
+ "enName": "Water Sort",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a pour-to-sort colored-water puzzle game (Water Sort). Centred, filling about three quarters of the square, three tall glass test tubes in a little wooden rack, each holding layered bands of bright coral, turquoise, lemon and violet water, one tube tilting and pouring a perfect turquoise stream into another tube with floating bubbles and droplets; glossy highlights and a tiny star-shaped sparkle make the glass shine. Background: pale ice-aqua wash. Palette: turquoise, coral, lemon yellow, violet, glass white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a tilted test tube pouring colorful water into a rack of tubes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename water_sort.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/water_sort/water_sort.png .",
+ "raw": {
+  "bytes": 1691563,
+  "sha256": "4be6dff8396cbe43c5941713c4254f607cf3cae3f1945ea70b89ec7e3a9ad354"
+ },
+ "src": {
+  "bytes": 1916927,
+  "sha256": "d78a735fd0fe0294c7a7b4801938038ab20c189ff8e9448c04ed60c3b67368ff"
+ },
+ "gico": {
+  "bytes": 139330,
+  "sha256": "548b904113b68defec3d01d0eff2fb6e591dbb7d779c77428b6e86dd0a2f0578",
+  "file": "gico_water_sort.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C2D2D0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

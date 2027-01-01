@@ -1,0 +1,28 @@
+{
+ "id": "missing_operator",
+ "name": "缺运算符",
+ "enName": "Missing Operator",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a math puzzle about finding the missing operator (Missing Operator). Centred, filling about three quarters of the square, two glowing round beads, one amber and one emerald, floating on either side of an empty glowing diamond-shaped slot, a bright star-spark shaped like a simple cross hovering inside the slot to suggest the missing operation, tiny arithmetic-style dots and a curved thinking swirl around it. Background: warm parchment wash with soft amber edges. Palette: emerald green, amber orange, ink navy, cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two beads flanking a glowing diamond slot. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename missing_operator.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/missing_operator/missing_operator.png .",
+ "raw": {
+  "bytes": 2929574,
+  "sha256": "1dd2ab1ea79c907d67ef74c73a2ea60edb6c0e86aed3a78fd644626cafaffe01"
+ },
+ "src": {
+  "bytes": 2011521,
+  "sha256": "1ba2d05784fd0d1ac0cd88cf58adaf5e82300633b6c017d905391410cde53fdb"
+ },
+ "gico": {
+  "bytes": 156181,
+  "sha256": "5af59e789dcc081b2b7cfe3058686e87bc694bd7ab2c4a4f67dc7af0d67f5a3f",
+  "file": "gico_missing_operator.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E9D1AA",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

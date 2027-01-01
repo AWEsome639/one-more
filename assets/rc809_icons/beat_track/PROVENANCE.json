@@ -1,0 +1,28 @@
+{
+ "id": "beat_track",
+ "name": "节奏轨道",
+ "enName": "Beat Track",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a rhythm game about catching glowing beat notes right on time. Centred, filling about three quarters of the square, a luminous curving ribbon track sweeping down the square carrying round glowing beat pads in pink, aqua and gold, all sliding toward a pulsing circular catcher pad at the bottom with a ringing golden halo, a tiny brass metronome ticking at the top, and a few sparkling music notes drifting upward. Background: neon-violet dusk wash with soft pink clouds. Palette: neon violet, hot pink, aqua, gold, white, deep purple; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the curving glowing track and target catcher pad. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename beat_track.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/beat_track/beat_track.png .",
+ "raw": {
+  "bytes": 3117643,
+  "sha256": "28326e7c889d67e1e954286c2aab19aa114128a4f241e638e7ad93d284f44329"
+ },
+ "src": {
+  "bytes": 2170315,
+  "sha256": "96d73d363462f2aaf230afac851e4cc9641d3554901e699c3f62c3a284c02a3c"
+ },
+ "gico": {
+  "bytes": 160293,
+  "sha256": "75d9624e2a0908d4eba3b4665035cf194732eb86bf2e836f05abc98424198a69",
+  "file": "gico_beat_track.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A16FA2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

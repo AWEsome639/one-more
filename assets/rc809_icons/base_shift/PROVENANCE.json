@@ -1,0 +1,28 @@
+{
+ "id": "base_shift",
+ "name": "进制移位",
+ "enName": "Base Shift",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number-base shifting math game (Base Shift). Centred, filling about three quarters of the square, a sleek wooden abacus rail with a row of small teal cubes on the left sliding along the wire and merging into three larger glowing coral blocks on the right, a big golden curved arrow sweeping above them; tiny sparkles and sliding beads click into place, with soft concentric rings in the background. Background: plum-mauve wash. Palette: plum, teal, coral, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: an abacus rail with cubes shifting and growing into bigger blocks. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename base_shift.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/base_shift/base_shift.png .",
+ "raw": {
+  "bytes": 1712075,
+  "sha256": "840d5c1da627b66b165d76384621df498d79c414b6c671b1fccdacfee3179e73"
+ },
+ "src": {
+  "bytes": 1917722,
+  "sha256": "2743bad0d3d5dad11fc2e8560b2dba9dc6697a9a0eab61298f3750daad9689db"
+ },
+ "gico": {
+  "bytes": 132057,
+  "sha256": "78b76f416d88bfb3187f48c5876e881fa3df2f672c8d99261a5a5c4d86753013",
+  "file": "gico_base_shift.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#955F63",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

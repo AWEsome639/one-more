@@ -1,0 +1,28 @@
+{
+ "id": "mahjong_solitaire",
+ "name": "麻将连连看",
+ "enName": "Mahjong Solitaire",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tile-matching path-connection puzzle (Mahjong Solitaire). Centred, filling about three quarters of the square, a neat four-by-four arrangement of chunky ivory mahjong tiles with rounded backs, faces painted only with simple green bamboo leaves, blue dot rings and small plum blossoms, two matching blossom tiles glowing gold and linked by a dotted turquoise path with two right-angle turns, a few empty gaps where tiles have vanished. Background: soft jade-teal wash with blush-pink corners. Palette: ivory, bamboo green, cobalt blue, plum-blossom pink, honey gold, jade teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a grid of ivory tiles with two glowing and linked. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename mahjong_solitaire.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/mahjong_solitaire/mahjong_solitaire.png .",
+ "raw": {
+  "bytes": 1708391,
+  "sha256": "4145d48d1320cd3930b1a8f0015909d555961cca24a172fada76e86223995d6e"
+ },
+ "src": {
+  "bytes": 1857427,
+  "sha256": "dfdee83612a3e885bc9f78b0bc646771e6d37656df34b8c645a4cd8172da9a01"
+ },
+ "gico": {
+  "bytes": 141891,
+  "sha256": "5c1d3849a444221e0fa302db2a274311cbf5f86bc550e1444a9ccfcfa68c9b3e",
+  "file": "gico_mahjong_solitaire.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AEB8AD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

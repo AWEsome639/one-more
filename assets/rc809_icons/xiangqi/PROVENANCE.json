@@ -1,0 +1,28 @@
+{
+ "id": "xiangqi",
+ "name": "中国象棋",
+ "enName": "Xiangqi",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a Chinese checkmate board game (Xiangqi). Centred, filling about three quarters of the square, a warm bamboo-gold grid board with a stylized river gap, chunky round lacquered discs in cinnabar red and obsidian black, each blank except for a simple raised ivory ring, one crimson disc arcing over a single interposed disc along a glowing dotted path, a small crimson command pennant at the top. Background: warm tea-gold wash with cinnabar-red corners. Palette: cinnabar red, obsidian black, bamboo gold, ivory, jade green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: round red and black discs on a Chinese grid with an arcing disc. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename xiangqi.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/xiangqi/xiangqi.png .",
+ "raw": {
+  "bytes": 3044221,
+  "sha256": "72480ba92a6f6d3c8b2d011aa28931e987cb80a1caaa5b1d021323fbf5e75f2f"
+ },
+ "src": {
+  "bytes": 2043502,
+  "sha256": "f6878d683fc39097a065072c21f67c589ffdf391fe7756307fc84f53d32c1bc9"
+ },
+ "gico": {
+  "bytes": 160279,
+  "sha256": "a26ec1ba12296f87f9fff7e16b2735a26814545e7aaa7f9ca51a51ab5c89a851",
+  "file": "gico_xiangqi.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C59461",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "word_scramble",
+ "name": "单词重排",
+ "enName": "Word Scramble",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-scramble puzzle game with shuffled letters to rearrange (Word Scramble). Centred, filling about three quarters of the square, a playful whirlwind of blank colourful tiles spinning in a loose spiral as if tossed in the air, with a bold curved arrow sweeping them toward a neat tidy row of five cream tiles forming below; the tiles show only stripes, dots and little stars, never readable characters. Background: bright lemon-cream wash with soft butter edges. Palette: lemon yellow, raspberry pink, turquoise, warm cream, ink brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a swirl of coloured tiles settling into a tidy row. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename word_scramble.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/word_scramble/word_scramble.png .",
+ "raw": {
+  "bytes": 1839305,
+  "sha256": "d777a5cb1c881021629af2d940eb5eccc4ccf6ae8f941f42c66512c825a6ee5b"
+ },
+ "src": {
+  "bytes": 2097431,
+  "sha256": "dc15b96f3d397b52628bdc24357de4e7c6d36ae2277139da7669eb5d1a69ab07"
+ },
+ "gico": {
+  "bytes": 152508,
+  "sha256": "cae47cbcad9c54bf78df6acd853118a27145bce7c81ad9c0483983f002741821",
+  "file": "gico_word_scramble.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E9D490",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

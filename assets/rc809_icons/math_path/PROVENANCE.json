@@ -1,0 +1,28 @@
+{
+ "id": "math_path",
+ "name": "数字路径",
+ "enName": "Math Path",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a connecting-arithmetic-path game (Math Path). Centred, filling about three quarters of the square, a winding chain of glossy stepping-stone beads linked by a brushed golden thread, beads alternating teal, coral and mustard with tiny dot pips, curving from a little golden star at the bottom toward a glowing archway; a small tilted hourglass with amber sand sits beside the trail and loose sparkles drift along it. Background: dusky teal wash. Palette: teal, coral, mustard yellow, gold, sand; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a curving path of glowing beads with a small hourglass. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename math_path.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/math_path/math_path.png .",
+ "raw": {
+  "bytes": 1897542,
+  "sha256": "02c4eb125211a2ff608ea3065385ca0f1d160e373f94aac38ac30b0ce481e255"
+ },
+ "src": {
+  "bytes": 2132108,
+  "sha256": "baddaa42feb1420634171b49e46fd0d4add6da2a0abf3e205ebc87fd72fcd019"
+ },
+ "gico": {
+  "bytes": 151836,
+  "sha256": "6b6958e6ea7157fb1eabfc3abf5c3cf1a90060a4c4c0fb553b7513f08a7a2276",
+  "file": "gico_math_path.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#726751",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

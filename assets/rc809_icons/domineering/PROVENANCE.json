@@ -1,0 +1,28 @@
+{
+ "id": "domineering",
+ "name": "纵衡棋",
+ "enName": "Domineering",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a two-player strategy game of vertical against horizontal dominoes. Centred, filling about three quarters of the square, a square wooden grid board tightly inlaid with glossy domino tiles, coral-red vertical dominoes and cobalt-blue horizontal dominoes interlocking into a checkerboard weave, with one ivory domino hovering tilted above the one remaining pair of empty squares. Background: warm paper-cream wash with a faint hand-drawn grid. Palette: paper cream, coral red, cobalt blue, ivory, warm walnut, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the square board woven from vertical and horizontal dominoes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename domineering.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/domineering/domineering.png .",
+ "raw": {
+  "bytes": 2961816,
+  "sha256": "acec1af309b3a32b3530a62af077b5836077d600bcb8a253669ca5c697813c7c"
+ },
+ "src": {
+  "bytes": 2031315,
+  "sha256": "d7b5aea0508a511e3c1d5e29679cb104260fad945118e16ee6d35b6a0409c84f"
+ },
+ "gico": {
+  "bytes": 150061,
+  "sha256": "16c7be1325055db76fba885f7946577d6947b5d07f580e2f1ad5cd5d43d30597",
+  "file": "gico_domineering.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AA7F6F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

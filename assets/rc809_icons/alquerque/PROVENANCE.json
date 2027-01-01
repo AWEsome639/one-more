@@ -1,0 +1,28 @@
+{
+ "id": "alquerque",
+ "name": "阿尔克克",
+ "enName": "Alquerque",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an ancient eight-direction capture board game (Alquerque). Centred, filling about three quarters of the square, a square sun-baked terracotta board with a five-by-five lattice of round points joined by horizontal, vertical and diagonal lines, glossy cream and charcoal pebbles resting on the points, one cream pebble hopping diagonally over a charcoal pebble along a golden arc with a tiny chalk dust puff. Background: sun-baked clay wash with olive-green corners. Palette: terracotta, cream, charcoal, olive green, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a pale pebble leaping across a lined board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename alquerque.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/alquerque/alquerque.png .",
+ "raw": {
+  "bytes": 2987199,
+  "sha256": "8e59fdcef8e8c4ad660f8e37e02e233ea0317707b09b4e6850f19745f836dde2"
+ },
+ "src": {
+  "bytes": 1945028,
+  "sha256": "afefcfdf5138a54b7e17b1c70bec5620cde9ab50d7eed6ead953a4dfc60647f3"
+ },
+ "gico": {
+  "bytes": 151181,
+  "sha256": "f8b237a45abbb18e057c4bbbe7cfe61078a4e61a9fbdcfcf7396366187d7082d",
+  "file": "gico_alquerque.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D39A73",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

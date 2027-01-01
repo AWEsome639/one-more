@@ -1,0 +1,28 @@
+{
+ "id": "divided_attention",
+ "name": "分配注意",
+ "enName": "Divided Attention",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about doing two tasks at once (Divided Attention). Centred, filling about three quarters of the square, two spinning golden plates balanced on slender wobbly poles side by side, the left pole wrapped in a little strand of glowing counting beads and the right one decorated with a flashing coral star, curved motion lines around both plates, a tiny striped ball balancing between them, sparkles and wobble arcs. Background: circus warm-beige wash with red-cream corners. Palette: circus red, sunny yellow, teal, cream, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two spinning plates on wobbling poles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename divided_attention.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/divided_attention/divided_attention.png .",
+ "raw": {
+  "bytes": 2859238,
+  "sha256": "f08478982bfbd3e68532dee3ee952a445cf6864ecff58986850f0e5c02ff4e38"
+ },
+ "src": {
+  "bytes": 1989383,
+  "sha256": "0e3e56dd2934c560c4a014898b3b32be8a571d6ffd340a8db2dde81e7d484334"
+ },
+ "gico": {
+  "bytes": 148147,
+  "sha256": "a67790a699c8bf7a07c91420d376f207ef2ed737b55d15c8fa1f3c1c1988dd3f",
+  "file": "gico_divided_attention.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E1BA90",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

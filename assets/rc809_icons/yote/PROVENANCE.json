@@ -1,0 +1,28 @@
+{
+ "id": "yote",
+ "name": "约特棋",
+ "enName": "Yoté",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a drop, hop and capture board game from West Africa played with spare pieces in hand. Centred, filling about three quarters of the square, a warm ochre five-row by six-column grid board holding flat round discs in amethyst purple and amber, one purple disc hopping in a glowing golden arc over an adjacent amber disc, a second amber disc plucked away by a sparkling little hand-shaped wisp, and two extra purple discs waiting at the board edge. Background: savanna-ochre wash with soft acacia silhouettes. Palette: savanna ochre, amethyst purple, amber, gold, terracotta, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the grid board with purple and amber discs and a hopping arc. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename yote.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/yote/yote.png .",
+ "raw": {
+  "bytes": 3108863,
+  "sha256": "3a6e24923ed97b0627971f16660164bb1aee1e606f5957d59651f97029c7468f"
+ },
+ "src": {
+  "bytes": 2195657,
+  "sha256": "bfeaa1b34dd09250efe493d6f6c7b62b45d91e1699a17fa8172acb5f9f264649"
+ },
+ "gico": {
+  "bytes": 164923,
+  "sha256": "938c2f256139be3d403ede70bffa4f2aa662dd2f09e62365657626c2677bfee2",
+  "file": "gico_yote.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BB895D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

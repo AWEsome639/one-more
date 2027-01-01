@@ -1,0 +1,28 @@
+{
+ "id": "path_finder",
+ "name": "找路径",
+ "enName": "Path Finder",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a path-finding maze navigation game (Path Finder). Centred, filling about three quarters of the square, a chunky brass compass with a glowing red needle resting on a small folded parchment map, beside it a bright dotted golden trail winding through a tiny rounded hedge maze toward a little fluttering crimson flag at the exit; tiny bluebirds and a swirl of wind add motion, all framed in soft warm light. Background: warm khaki wash. Palette: compass brass, grass green, sky blue, crimson flag, leather brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a brass compass beside a dotted trail to a red flag. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename path_finder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/path_finder/path_finder.png .",
+ "raw": {
+  "bytes": 1927885,
+  "sha256": "2ec3c93640969d6095dc96e3bf9cde2fe11157b3dd72b7809dbbbae3bcceae4e"
+ },
+ "src": {
+  "bytes": 2166317,
+  "sha256": "536d3d99d94cf6e1fb6c942f883861239dfaa5caecae87f5a63409910bf043d0"
+ },
+ "gico": {
+  "bytes": 160202,
+  "sha256": "e051e200b67388ba19ef62e08a511b43b500fd0ef494ebd04806f95b35195d58",
+  "file": "gico_path_finder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B39973",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

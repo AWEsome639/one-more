@@ -1,0 +1,28 @@
+{
+ "id": "the_green",
+ "name": "果岭",
+ "enName": "The Green",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a golf-like grid putting puzzle (The Green). Centred, filling about three quarters of the square, a plump dimpled white golf ball arcing along a bright dotted curve over a fresh emerald seven-by-seven fairway grid toward a tiny crimson flag in a round hole, three golden stepping-dot markers trailing behind the ball, a small tan sand trap patch and two tiny daisies to the side. Background: fresh meadow-green wash with sunny yellow corners. Palette: emerald green, white, flag red, sand tan, sunny yellow, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a white golf ball arcing toward a red flag on a green grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename the_green.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/the_green/the_green.png .",
+ "raw": {
+  "bytes": 3076296,
+  "sha256": "5e13d9a810f8f49c8e4737e9896a4ba93f7c044538d5deb52eb7196ee65191a5"
+ },
+ "src": {
+  "bytes": 1972098,
+  "sha256": "23c342c9fbbe58c81e76822f310cca788896b0903b7b94d1c59e88e86d5f602c"
+ },
+ "gico": {
+  "bytes": 154072,
+  "sha256": "e010c6d3d2a75c7e6b46d41512c393165b496e813a4446242b38a95dc3601f50",
+  "file": "gico_the_green.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B3C76B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

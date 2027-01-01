@@ -1,0 +1,28 @@
+{
+ "id": "binary_puzzle",
+ "name": "二进制",
+ "enName": "Binary Puzzle",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a balanced black-and-white dot grid logic puzzle (Binary Puzzle). Centred, filling about three quarters of the square, a neat six-by-six grid of round glossy pebbles alternating between obsidian black and porcelain ivory like a calm bead mosaic, with two adjacent ivory beads glowing coral to mark a forbidden triple; a few loose pearls and a tiny wooden scoop rest beside the simple carved grid lines, and a soft halo warms one corner. Background: dove-grey wash. Palette: obsidian black, porcelain ivory, steel blue, soft coral, warm grey; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a neat grid of alternating black and white round beads. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename binary_puzzle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/binary_puzzle/binary_puzzle.png .",
+ "raw": {
+  "bytes": 2866531,
+  "sha256": "d17c87a48809abca1075d4311cea555d7e08f77733efbe5475f1c19656c3d4f7"
+ },
+ "src": {
+  "bytes": 1984197,
+  "sha256": "176f5d6cf488e820670831db2631290e1a9ee9ad27e540741cedd00e09087b41"
+ },
+ "gico": {
+  "bytes": 153803,
+  "sha256": "858d455716919dcab37b900f068bca07cb894e1ae410ad77e893fd0f800bcd83",
+  "file": "gico_binary_puzzle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AC9C94",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "spatial_cabinet_memory",
+ "name": "柜子记忆",
+ "enName": "Spatial Cabinet Memory",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a location-memory game that hides treasures in six cabinet cubbies and asks where one went (Spatial Cabinet Memory). Centred, filling about three quarters of the square, a cosy little wooden cabinet with six square cubbies in two rows holding tiny treasures, a seashell, a pocket watch, a paper crane, a strawberry, a brass key and a thimble, one cubby veiled in soft lavender hush with a glowing golden sparkle hovering over it. Background: walnut-brown wash with a mint-green glow. Palette: walnut brown, mint green, strawberry red, cream, brass, lavender; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a six-cubby cabinet of tiny treasures. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename spatial_cabinet_memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/spatial_cabinet_memory/spatial_cabinet_memory.png .",
+ "raw": {
+  "bytes": 3073803,
+  "sha256": "1a097985f06bc5281e02e09fd541b72bd4e1c55d65e16dc3e43ca75d4abc4bf9"
+ },
+ "src": {
+  "bytes": 2051533,
+  "sha256": "7800f3682effc0f08cf05f1a5aa926626a98012a396aac47c033603f61d1b962"
+ },
+ "gico": {
+  "bytes": 152754,
+  "sha256": "1da2fd83879c7aed8402245dfe152bd87e55844a29ceba44096ef80f0e8c1d35",
+  "file": "gico_spatial_cabinet_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A08D6E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "word_mastermind",
+ "name": "猜词大师",
+ "enName": "Word Mastermind",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a code-breaking word guessing game (Word Mastermind). Centred, filling about three quarters of the square, a row of five glossy coloured code pegs in purple, teal, gold, coral and cream standing on a small wooden rack, with a classic detective magnifying glass and a tweed deerstalker hat tilted beside the rack, and a scatter of tiny black and white feedback pegs rolling in front. Background: tweed moss-green wash with tan corners. Palette: moss green, tan brown, cherry red, cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: five coloured code pegs beside a magnifying glass. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename word_mastermind.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/word_mastermind/word_mastermind.png .",
+ "raw": {
+  "bytes": 1901599,
+  "sha256": "eac8533f6c52e469b48924fe8fcccabd6674242cdc98349bcd6b9c58a48e3a63"
+ },
+ "src": {
+  "bytes": 2097289,
+  "sha256": "fc0f48df32a283306efd1d1b47c99497bd3dfe7cd69af58d50563bb36f5e0e49"
+ },
+ "gico": {
+  "bytes": 151766,
+  "sha256": "4d32310845c481b7bff009df42f0398744c3808ff044288b04423b1ecec51658",
+  "file": "gico_word_mastermind.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#888259",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

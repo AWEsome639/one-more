@@ -1,0 +1,28 @@
+{
+ "id": "ataxx",
+ "name": "吸格棋",
+ "enName": "Ataxx",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a territory-flipping board game about cloning or jumping to absorb neighboring enemy pieces. Centred, filling about three quarters of the square, a rounded seven-by-seven checkered board holding glossy dome-shaped blobs in charcoal black and pearl white, one black blob splitting off a clone onto an adjacent empty square while a second black blob leaps in a bright golden arc to another square, where landing sends a little wave that flips two neighboring blobs into glowing coral-red swirls mid-transformation. Background: bright turquoise wash with soft radial ripples. Palette: bright turquoise, charcoal black, pearl white, coral red, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: glossy black and white blobs on a board with a jumping arc and flip swirl. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename ataxx.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/ataxx/ataxx.png .",
+ "raw": {
+  "bytes": 2686774,
+  "sha256": "4f994902a3d7dd0ecd0b8758f2f5f36efb596ef7e696e59c9498d6e72625c1d7"
+ },
+ "src": {
+  "bytes": 1921135,
+  "sha256": "71e248eafab954b226d68a12e93d261e5c4beffd7e1871ee83f326c2de2b30b1"
+ },
+ "gico": {
+  "bytes": 140411,
+  "sha256": "fe718f130c2bf4d2484fee6020f81463e8ba0fee250a9d3896319de68c8e0639",
+  "file": "gico_ataxx.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#92C3C4",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "word_search",
+ "name": "找单词",
+ "enName": "Word Search",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-search puzzle game of hidden words in a letter grid (Word Search). Centred, filling about three quarters of the square, a square grid of small rounded cream tiles with plain dots and squiggles, and a big round magnifying glass hovering over it, circling a diagonal line of five tiles glowing bright gold; a small golden pencil lies across one corner and sparkle stars mark the found line. Background: honey-mustard wash with toasted-cream corners. Palette: mustard yellow, teal, warm brown, cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a magnifying glass highlighting a diagonal row of tiles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename word_search.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/word_search/word_search.png .",
+ "raw": {
+  "bytes": 1917753,
+  "sha256": "a073d0d3ff5d09a0e7acadbe2cca9867ec933893c768283d86187b4c17a444d9"
+ },
+ "src": {
+  "bytes": 2155133,
+  "sha256": "71f06954ae9aa47a498f71a55b624904c20abf51d60f31c049a6338a4e7e0d37"
+ },
+ "gico": {
+  "bytes": 159153,
+  "sha256": "fc4e4a1940a8ee7b4ab384741fa6b36f1aec27e7d42cac8ab7e6d0749bbd4301",
+  "file": "gico_word_search.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D6AE75",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

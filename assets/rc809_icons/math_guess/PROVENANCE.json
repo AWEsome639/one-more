@@ -1,0 +1,28 @@
+{
+ "id": "math_guess",
+ "name": "猜数字",
+ "enName": "Math Guess",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number-guessing game narrowing down a hidden value by halves (Math Guess). Centred, filling about three quarters of the square, a row of ten glowing pebble beads on a curved bridge, with a big golden bracket closing in from both sides around the middle bead, which shines bright amber like a hidden gem inside a crystal ball; a little pair of star sparkles and a curved search arrow suggest narrowing down the guess. Background: plum-rose wash with soft magenta corners. Palette: plum purple, amber, coral, warm gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing middle bead squeezed by golden bracket arrows. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename math_guess.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/math_guess/math_guess.png .",
+ "raw": {
+  "bytes": 3079719,
+  "sha256": "f54dd597eb2d8130999cfabffd832d7eb9b8769145773b5e2b1cc0c4cd4025ca"
+ },
+ "src": {
+  "bytes": 2127314,
+  "sha256": "f4517b39179db0127ad0a760d7aefc954b93f4879a0ca64cfbe775b004e69893"
+ },
+ "gico": {
+  "bytes": 159537,
+  "sha256": "d1a67ae0f509c9dc6e85d0530e4bdc113314064725c3046d00550f323fa7c706",
+  "file": "gico_math_guess.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BD938A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

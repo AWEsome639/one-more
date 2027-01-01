@@ -1,0 +1,28 @@
+{
+ "id": "symmetry_span",
+ "name": "对称广度",
+ "enName": "Symmetry Span",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about rebuilding a symmetric pattern from glowing cells. Centred, filling about three quarters of the square, a square mosaic board divided by a bright golden vertical mirror line, the left half showing four glowing violet cells arranged in a neat symmetric design and the right half mostly soft dim squares with a few glowing cells already restored in matching mirrored spots, a small hourglass and a sparkling memory wisp hovering above. Background: plum-violet wash with soft constellation dots. Palette: plum violet, lavender, glowing gold, aqua, rose, deep indigo; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the split mosaic with mirrored glowing cells. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename symmetry_span.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/symmetry_span/symmetry_span.png .",
+ "raw": {
+  "bytes": 3019153,
+  "sha256": "80aa30a2ae446841259e16d6874a2b4f756167455cba2d1b4d349a3da64ead4d"
+ },
+ "src": {
+  "bytes": 2076912,
+  "sha256": "93eddf2bf47fffd5f5c986fd1da5baf4e49b5248825f3635471ee573873dfb0f"
+ },
+ "gico": {
+  "bytes": 151205,
+  "sha256": "531217766c1995e36f4744247b6ef81d6d12c8731d4018ef996728da50d60d43",
+  "file": "gico_symmetry_span.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7F596D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

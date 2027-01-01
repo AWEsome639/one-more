@@ -1,0 +1,28 @@
+{
+ "id": "go9",
+ "name": "9 路围棋",
+ "enName": "Go (9x9)",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a stone-surrounding board game on a nine-by-nine grid (Go). Centred, filling about three quarters of the square, a corner of a golden kaya-wood go board with crisp dark grid lines, a small cluster of glossy obsidian-black and warm-ivory lens-shaped stones locked together, three tiny glowing white liberty pearls around the group, and one black stone floating up as if just captured. Background: misty jade-green wash with pale aqua corners. Palette: obsidian black, warm ivory, kaya wood gold, jade green, soft sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: black and white stones on a wooden grid corner. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename go9.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/go9/go9.png .",
+ "raw": {
+  "bytes": 2815411,
+  "sha256": "ca977f09af36c5f2f14ac537c754bf80fa084d1facfaad7430d6500c5cccb418"
+ },
+ "src": {
+  "bytes": 1776392,
+  "sha256": "2b69e30a3359e4e5b80ff9773b719e4684067c74d67baeef94938825043ea2af"
+ },
+ "gico": {
+  "bytes": 146580,
+  "sha256": "f4df5ccf93119b2abcd4884786fa0a8948f5cd50becb5408d48fd88780bd351b",
+  "file": "gico_go9.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#ADA06E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

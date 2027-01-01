@@ -1,0 +1,28 @@
+{
+ "id": "interlock_puzzle",
+ "name": "互锁拼图",
+ "enName": "Interlock Puzzle",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a wooden interlocking puzzle game taking apart wedged pieces (Interlock Puzzle). Centred, filling about three quarters of the square, a classic six-piece wooden burr puzzle knot, its interlocking notched bars painted in walnut, vermilion and teal, with one single piece sliding out glowing bright gold along a small arrow; tiny sparkle stars pop from the freed notch and a couple of loose curved pieces rest beside it. Background: walnut-brown wash with warm amber corners. Palette: walnut brown, vermilion red, teal, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a woven wooden puzzle knot with one glowing piece sliding out. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename interlock_puzzle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/interlock_puzzle/interlock_puzzle.png .",
+ "raw": {
+  "bytes": 2898702,
+  "sha256": "848b569248dba20753fab0953accab9c057102a3aa9d13d9e09fa6ea5efeb6ab"
+ },
+ "src": {
+  "bytes": 1947864,
+  "sha256": "94d0292f46200da6409ea506e1f2571ccfe44f41e7c14da7b5aeb2ad66fb6842"
+ },
+ "gico": {
+  "bytes": 142015,
+  "sha256": "ccb4a756a1d9dcb704d4384d9fbfb421dafd1456a5dd6646f0be942daf3b26d5",
+  "file": "gico_interlock_puzzle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#764831",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

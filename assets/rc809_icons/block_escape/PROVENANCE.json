@@ -1,0 +1,28 @@
+{
+ "id": "block_escape",
+ "name": "华容道逃脱",
+ "enName": "Block Escape",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a block-sliding escape puzzle game (Block Escape). Centred, filling about three quarters of the square, a sturdy cobalt-blue square block with rounded corners and a tiny carved chevron on its face, squeezing out through a glowing golden doorway on the right side of a wooden tray while smaller amber and coral blocks slide aside to open a narrow corridor; a swirl of dust and three bright motion lines chase behind it. Background: dark timber-brown wash. Palette: cobalt blue, amber, coral red, oak brown, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a big blue block escaping through a glowing gap. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename block_escape.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/block_escape/block_escape.png .",
+ "raw": {
+  "bytes": 2874458,
+  "sha256": "c44121cab3d5723d8f6a23e2b64c50f6b36fc86b6b37d21f882e79a923ad5a22"
+ },
+ "src": {
+  "bytes": 1962698,
+  "sha256": "baadd5b3737871e7041a95cf8892bcd725d736f021d472b03ee0542c04b7e9d4"
+ },
+ "gico": {
+  "bytes": 143084,
+  "sha256": "faeed60893814cb7f312d3df0e4d411a1cfde2af09c0cd87c28db5f9089fecb6",
+  "file": "gico_block_escape.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7A432B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "cube_net_fold",
+ "name": "立方体展开",
+ "enName": "Cube Net Fold",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial folding puzzle where a flat net becomes a cube (Cube Net Fold). Centred, filling about three quarters of the square, a flat cross-shaped net of six glossy square faces in orange, teal, butter and cream lying on a soft sky grid, with two of its flaps curling upward to fold into a half-finished cube, guided by little curved golden fold arrows and sparkling corner dots. Background: powder-blue wash with pale sky corners. Palette: powder blue, orange, teal, butter yellow, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a cross-shaped paper net folding up into a cube. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename cube_net_fold.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/cube_net_fold/cube_net_fold.png .",
+ "raw": {
+  "bytes": 1648003,
+  "sha256": "e47974d7b0904264b28ffb7044ddb030b848c4190ae6859bd8a846d17a6aad8c"
+ },
+ "src": {
+  "bytes": 1870544,
+  "sha256": "3dc97acd933e8af058527c704a64357d0e4c3151e3f744a133db43a015930b47"
+ },
+ "gico": {
+  "bytes": 129905,
+  "sha256": "7d786114540b5582a945e9a2f0ad10f0283f7865b5629fc38f4c5d660662a622",
+  "file": "gico_cube_net_fold.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BCD3E2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

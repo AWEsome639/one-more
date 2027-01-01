@@ -1,0 +1,28 @@
+{
+ "id": "n_back",
+ "name": "N-back",
+ "enName": "N-Back",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a working-memory game that asks whether the current card matches the one two steps back (N-Back). Centred, filling about three quarters of the square, a tidy fan of five blank cream cards stamped with different abstract squiggle glyphs, the first and third cards glowing gold and linked by a looping curved arrow ribbon to show a match two steps apart. Background: cool mint-green wash with pale aqua edges. Palette: mint green, cream, indigo, marigold gold, coral, aqua; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two matching glowing cards linked by an arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename n_back.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/n_back/n_back.png .",
+ "raw": {
+  "bytes": 1703235,
+  "sha256": "20a67edcb75d8086e84d18b6c6af49e926d55a533f0884e2031a933d3755bc75"
+ },
+ "src": {
+  "bytes": 1921116,
+  "sha256": "3e8d6698efee099a063416b948316681b345a7f427238836bd3c4ac1f251aa28"
+ },
+ "gico": {
+  "bytes": 138564,
+  "sha256": "b7f82a68b04b390a16162f8233863f4fa7a4ac24768e3cdf6e086c00435215ab",
+  "file": "gico_n_back.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B2CDC2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

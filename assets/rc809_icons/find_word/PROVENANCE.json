@@ -1,0 +1,28 @@
+{
+ "id": "find_word",
+ "name": "找词",
+ "enName": "Find Word",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-hunt game that traces hidden words through a letter grid before time runs out (Find Word). Centred, filling about three quarters of the square, a six-by-six grid of blank round-cornered biscuit tiles, a luminous orange-red highlighter trail snaking through a diagonal path of tiles, a small magnifying glass hovering at one corner and golden star sparkles on the discovered tiles. Background: warm cinnamon wash with biscuit crumbs. Palette: cinnamon, biscuit cream, orange red, jade green, gold, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing trail through a square tile grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename find_word.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/find_word/find_word.png .",
+ "raw": {
+  "bytes": 3029814,
+  "sha256": "dc997a7a28ed71cf89617ddd9e571d0423a4a17b90a664eabc79c43eba5f6b88"
+ },
+ "src": {
+  "bytes": 2071921,
+  "sha256": "799e245d06da4dd624a34e1f6b8a2ca7d7651733ec9968668c186d02b765d807"
+ },
+ "gico": {
+  "bytes": 152932,
+  "sha256": "162aeac5d1a88cac100235142132a9213b401c664dd6d595c1d9255d01d03121",
+  "file": "gico_find_word.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AF724F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

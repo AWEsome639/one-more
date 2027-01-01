@@ -1,0 +1,28 @@
+{
+ "id": "junqi",
+ "name": "军棋",
+ "enName": "Junqi",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a Chinese capture-the-flag army board game (Junqi). Centred, filling about three quarters of the square, a bright crimson triangular command flag with golden fringe planted on a small brass pole in the middle of a stylized wooden board crossed by curving railway tracks, flanked by two chunky blank round army tokens in crimson and navy, a tiny canvas tent at one corner. Background: dusty desert-khaki wash with smoky slate corners. Palette: signal red, navy blue, khaki, brass gold, cream, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a red command flag planted on a railway board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename junqi.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/junqi/junqi.png .",
+ "raw": {
+  "bytes": 2838751,
+  "sha256": "d04125b856494a516866efb90413023e148e503be2de474d457392ce18b67267"
+ },
+ "src": {
+  "bytes": 1859203,
+  "sha256": "eb92640ed59025660a31fc3fc5ef0e32ad745af2fcf240f2a81acf4c0add4f2f"
+ },
+ "gico": {
+  "bytes": 150923,
+  "sha256": "e0758b59728a295d27be9ee2f4ca1171e7943d4f78ed656148234cad80190482",
+  "file": "gico_junqi.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9B8070",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

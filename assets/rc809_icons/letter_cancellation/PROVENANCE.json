@@ -1,0 +1,28 @@
+{
+ "id": "letter_cancellation",
+ "name": "字母划消",
+ "enName": "Letter Cancellation",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual search game that crosses out every matching target mark scattered across a grid (Letter Cancellation). Centred, filling about three quarters of the square, a tilted cream worksheet grid of blank round tiles marked with tiny abstract doodles, a chunky red wax crayon slashing bold diagonal cross-out marks over several matching tiles, a bold circular magnifier highlighting one target tile and a little hourglass at the corner. Background: pale pistachio wash with paper grain. Palette: pistachio, cream, red crayon, cobalt blue, butter yellow, brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a tile grid with bold red cross-out slashes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename letter_cancellation.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/letter_cancellation/letter_cancellation.png .",
+ "raw": {
+  "bytes": 2771777,
+  "sha256": "fe725890b38958c8ec4f9fc56e0f7589218541104a3e0bb39b46d0f3744281b2"
+ },
+ "src": {
+  "bytes": 2061081,
+  "sha256": "2f7d73cb40b8a15a2b61d5476afbdd6793d5c450315f175c99966b8977b6e5f6"
+ },
+ "gico": {
+  "bytes": 156355,
+  "sha256": "4c2ac77a305b185f7df1668f0be9bb3cdbf9cd1a18b5cd07b9692c636ff859ee",
+  "file": "gico_letter_cancellation.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C9C4A9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

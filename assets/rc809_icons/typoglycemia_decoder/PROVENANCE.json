@@ -1,0 +1,28 @@
+{
+ "id": "typoglycemia_decoder",
+ "name": "乱序解码",
+ "enName": "Typoglycemia Decoder",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a reading puzzle game about words with shuffled middles (Typoglycemia Decoder). Centred, filling about three quarters of the square, a large pair of round brass spectacles hovering over a row of five blank cream tiles, where the first and last tiles are pinned neatly inside little golden frames and the three middle tiles tumble playfully in mid-air with tiny swirl marks, all showing only plain dots and stripes, never readable characters. Background: warm apricot wash with sepia corners. Palette: apricot, sepia brown, teal, warm gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: round spectacles over a row of tumbling tiles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename typoglycemia_decoder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/typoglycemia_decoder/typoglycemia_decoder.png .",
+ "raw": {
+  "bytes": 1913516,
+  "sha256": "c5b33bc8010ca12002498bc4155e6a40ed2bb98fd215b77f637d1c5d32a633d8"
+ },
+ "src": {
+  "bytes": 2140979,
+  "sha256": "371767efa8b7054c7792b0df02630a23eae89c8f03738b05924b5362b3567521"
+ },
+ "gico": {
+  "bytes": 159411,
+  "sha256": "60bc36c9b4874fdba52bf26a21ff4db6d6bd661be39ad29ffa23571cba3629c2",
+  "file": "gico_typoglycemia_decoder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C9AE8C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

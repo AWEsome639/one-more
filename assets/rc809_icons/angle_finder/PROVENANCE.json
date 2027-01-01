@@ -1,0 +1,28 @@
+{
+ "id": "angle_finder",
+ "name": "找角度",
+ "enName": "Angle Finder",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a geometry puzzle game about finding a missing angle in a polygon (Angle Finder). Centred, filling about three quarters of the square, a big translucent brass half-circle protractor arching over a bright coral pentagon, with one corner angle highlighted by a glowing golden arc and a small curved measuring arrow, while a tiny compass and pencil rest at the base and soft geometric sparkles frame the figure. Background: powder-blue wash with drafting-cream corners. Palette: powder blue, tangerine, graphite grey, warm gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a pentagon under a brass protractor with a glowing corner. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename angle_finder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/angle_finder/angle_finder.png .",
+ "raw": {
+  "bytes": 2648511,
+  "sha256": "26b6990fe035bbbcb7a4cd29428414ec8bb0ea2b876d24182c46477d0f019c89"
+ },
+ "src": {
+  "bytes": 1897905,
+  "sha256": "847971293546ddc001cc988a5624660bff34af450f75723a75467f6d643e0a46"
+ },
+ "gico": {
+  "bytes": 136517,
+  "sha256": "297248c0949b817dca52f95c11b8b14b284adefdd58d7f7b1f83012a96049f3c",
+  "file": "gico_angle_finder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C1D1DA",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

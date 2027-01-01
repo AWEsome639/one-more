@@ -1,0 +1,28 @@
+{
+ "id": "tapa",
+ "name": "塔帕",
+ "enName": "Tapa",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a connected-black-run grid logic puzzle (Tapa). Centred, filling about three quarters of the square, a warm yellow rounded grid where groups of connected ink-black cells form bold pixel-like blobs, long runs and little staircases, each hovered over by a simple round clue bead with tiny dot pips; a chunky black ink bottle and a bamboo brush lie at the bottom corner, with a curl of golden smoke drifting upward. Background: saffron-gold wash. Palette: saffron yellow, ink black, cream, burnt orange, teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: bold black connected pixel runs on a golden grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename tapa.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/tapa/tapa.png .",
+ "raw": {
+  "bytes": 1800151,
+  "sha256": "090cd28f48a89be7423ce836ac3f381cb9fe27d1f528ad8ad6d8521cc1e9a1e9"
+ },
+ "src": {
+  "bytes": 2030428,
+  "sha256": "83b9ce65619a6ca76e89710c5525a1a1ff2b3878ba6db204c668f1b8865d1c0a"
+ },
+ "gico": {
+  "bytes": 144310,
+  "sha256": "e8f81c18f5f73f4dbdde0b87efeda2cb1c30b8bbfb60f85a8a71fdec4156b61d",
+  "file": "gico_tapa.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CCAB66",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "math_maze",
+ "name": "数学迷宫",
+ "enName": "Math Maze",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an arithmetic maze navigation game (Math Maze). Centred, filling about three quarters of the square, a round terracotta garden maze with thick rounded hedges, a winding sun-yellow path leading from a glowing little star at the center out through an open gate, and chunky cross-shaped and bar-shaped stepping stones scattered along the path like simple arithmetic marks; a tiny green flag and soft dust puffs mark the route. Background: sage-lime wash. Palette: terracotta, sun yellow, sage green, cream, cobalt blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a circular hedge maze with a glowing yellow path to the gate. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename math_maze.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/math_maze/math_maze.png .",
+ "raw": {
+  "bytes": 3040538,
+  "sha256": "fd6836621a39122c9b2eecfca72c538e80a3ed8a4585d9721c6686d57ebea18a"
+ },
+ "src": {
+  "bytes": 2132650,
+  "sha256": "163a4d0e5007811c469fc4fd686537a0311eab99571c6e4dff11f50a75cbf32d"
+ },
+ "gico": {
+  "bytes": 159526,
+  "sha256": "56e6619dbe7d2d7a84823373450bd49ad79cb6c4102a8901c17e4388c68121f1",
+  "file": "gico_math_maze.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BBAB75",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

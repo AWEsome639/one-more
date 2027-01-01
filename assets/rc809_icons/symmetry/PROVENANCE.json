@@ -1,0 +1,28 @@
+{
+ "id": "symmetry",
+ "name": "对称",
+ "enName": "Symmetry",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial puzzle game about finding the line of symmetry in a pattern. Centred, filling about three quarters of the square, a decorated square ceramic tile painted with a perfectly mirrored pattern of teal leaves and gold dots across a vertical axis, a glowing golden dashed line running straight down the middle like a fold, and a small silver hand mirror resting beside the tile reflecting half of the pattern. Background: blossom-pink wash with tiny drifting petals. Palette: blossom pink, teal, honey gold, silver, cream, leaf green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the mirrored tile with a bright central axis line. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename symmetry.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/symmetry/symmetry.png .",
+ "raw": {
+  "bytes": 2794503,
+  "sha256": "25015f01ffae7d4682f7dc8b49b0390bfdad1b2c9a9946a93861e5aa89541e28"
+ },
+ "src": {
+  "bytes": 1999408,
+  "sha256": "795eadf8f0004864a3ad120bcac78a099168a7cafe6535327aafe30fd7807d15"
+ },
+ "gico": {
+  "bytes": 154153,
+  "sha256": "7d9cb75f133781c2923637baf530a6453b0cdda122bfb4b046a77fded31aed55",
+  "file": "gico_symmetry.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D5B5B7",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

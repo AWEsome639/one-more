@@ -1,0 +1,28 @@
+{
+ "id": "attentional_blink",
+ "name": "注意瞬脱",
+ "enName": "Attentional Blink",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory and attention game about catching a second target in a stream (Attentional Blink). Centred, filling about three quarters of the square, a rushing stream of small rounded cards flowing diagonally in a curve, mostly plain slate and lavender, with one bright golden star and a second glowing coral star just behind it trailed by a brief flash ripple, a soft sparkle burst marking the second target, tiny motion dashes along the stream. Background: deep plum stage wash with dark violet corners. Palette: warm gold, lavender, coral, midnight plum, pale cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two glowing stars in the flowing card stream. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename attentional_blink.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/attentional_blink/attentional_blink.png .",
+ "raw": {
+  "bytes": 1755253,
+  "sha256": "4b16202039f1242001d405aebbc3ea15dd19b281486682a9e8454af14424f254"
+ },
+ "src": {
+  "bytes": 1964737,
+  "sha256": "5303e363a68f2ffa29ea914815dff2f304c3b2fbe85dc768b838aee12f48e5c8"
+ },
+ "gico": {
+  "bytes": 140277,
+  "sha256": "61d793934ad38b0fc3287ddbaea0d5d00316484f5ffdf852a81bef56c8fdbc4b",
+  "file": "gico_attentional_blink.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#62445E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

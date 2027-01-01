@@ -1,0 +1,28 @@
+{
+ "id": "polyomino_tiling",
+ "name": "多联骨牌",
+ "enName": "Polyomino Tiling",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a shape-fitting puzzle game about tiling a grid with polyomino pieces. Centred, filling about three quarters of the square, a rounded square wooden puzzle board with a few grey stone wall blocks fixed in place, most of the empty cells already covered by plump colorful polyomino tiles in the shapes of an L, a T, a straight bar and a square, and one hovering orange zigzag piece angled down toward the single remaining matched gap. Background: soft sage green wash with faint honeycomb texture. Palette: sage green, tangerine, lemon, turquoise, rose, warm oak; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the tiled board with one hovering tile pops cleanly. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename polyomino_tiling.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/polyomino_tiling/polyomino_tiling.png .",
+ "raw": {
+  "bytes": 1841378,
+  "sha256": "0f7210ef4cb45a20c4729aa9eace4b36aec8e95187e76a824a954629269a970e"
+ },
+ "src": {
+  "bytes": 2055799,
+  "sha256": "2b37546496824a989ca8673e445496eb1bc97126b1266006dc3f74feb6978f6e"
+ },
+ "gico": {
+  "bytes": 151676,
+  "sha256": "499ea03788d3745a9a954a4ad0738277477a60b7aef6a382bbf697538098fc11",
+  "file": "gico_polyomino_tiling.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B5AC83",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

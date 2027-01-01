@@ -1,0 +1,28 @@
+{
+ "id": "junqi4",
+ "name": "四国军棋",
+ "enName": "Four-Player Junqi",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a four-player two-team railway flag board game (Four-Player Junqi). Centred, filling about three quarters of the square, a square wooden railway board with four little corner camps, four small fluttering flags on brass poles, two ruby-red ones at bottom and top and two smoky-blue ones at left and right, linked by a glowing dotted rail loop, with a few blank crimson and blue round tokens and a tiny brass signal lantern. Background: slate-blue wash with warm brick-red corners. Palette: ruby red, smoky blue, warm wood, brass gold, cream, brick red; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four little flags on a square railway board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename junqi4.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/junqi4/junqi4.png .",
+ "raw": {
+  "bytes": 1969239,
+  "sha256": "2dbdaa3f8df9dee11e1daf817b957d5ba2e494821a5d49905bd54eb4892dd82a"
+ },
+ "src": {
+  "bytes": 2079944,
+  "sha256": "fceafb0a55b02d0884c364325c1e2912c1f4dff3d768171db625002b44a15529"
+ },
+ "gico": {
+  "bytes": 157041,
+  "sha256": "e8454a318f4ae6e1974401b35fa6965da16d891dec54c26894870747ea82bffc",
+  "file": "gico_junqi4.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7E6D70",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "curb_kiss",
+ "name": "压线停车",
+ "enName": "Curb Kiss",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a charge-and-glide curb parking arcade game (Curb Kiss). Centred, filling about three quarters of the square, a chubby rounded teal-and-cream toy car gliding along a curving golden road toward a bold red-and-cream striped curb line at a little cliff edge, two glowing rings marking scoring bands behind the car, speed streaks, a tiny puff of dust and a golden star over the perfect stopping spot. Background: sunset apricot wash with dusty-rose corners. Palette: teal, cream, curb red, apricot, honey gold, slate grey; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a small rounded car gliding toward a striped red curb. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename curb_kiss.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/curb_kiss/curb_kiss.png .",
+ "raw": {
+  "bytes": 2770776,
+  "sha256": "b6e2832013758dda9c01c35d6fe2c9b61211a9550e4c696ef8657fc753b6e375"
+ },
+ "src": {
+  "bytes": 1812918,
+  "sha256": "cac2ef773603eebd1300dcbda6dc7dfa2bc0ac008ec79e8bd4e5001237f434f1"
+ },
+ "gico": {
+  "bytes": 140513,
+  "sha256": "c2258adf86ac46e71e42b05af0bed12724a4bc13a89f950838eec334d314b854",
+  "file": "gico_curb_kiss.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D8A682",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

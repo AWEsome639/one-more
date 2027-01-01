@@ -1,0 +1,28 @@
+{
+ "id": "switch_task",
+ "name": "任务切换",
+ "enName": "Switch Task",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a rule-switching game where the same value is judged either by size or by parity on cue (Switch Task). Centred, filling about three quarters of the square, a round enamel spinner split into two halves, one half showing a tiny balance scale and the other showing single and paired dots, with a bold curved switching arrow wrapping around its rim and a bright cream token hovering at the centre. Background: teal-blue wash with a cream halo. Palette: teal blue, cream, coral, tangerine, navy, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a two-sided dial with a circular switch arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename switch_task.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/switch_task/switch_task.png .",
+ "raw": {
+  "bytes": 2920408,
+  "sha256": "c90a1e1d532651b098e7623923c2ba2be2f8808340b37799fca092d19c2a6000"
+ },
+ "src": {
+  "bytes": 2070104,
+  "sha256": "8c530dfb2d0f0c740d3173991b2c4f5b424680900df98979772c8491a0633a8d"
+ },
+ "gico": {
+  "bytes": 153279,
+  "sha256": "9ab102c5d7a280d004557337c6d47d410e278bf37a62490d918663899daae858",
+  "file": "gico_switch_task.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BBC0BC",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

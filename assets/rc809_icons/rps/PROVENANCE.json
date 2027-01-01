@@ -1,0 +1,28 @@
+{
+ "id": "rps",
+ "name": "石头剪刀布",
+ "enName": "Rock Paper Scissors",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a hand-gesture duel game about rock, paper and scissors. Centred, filling about three quarters of the square, three plump round game tokens arranged in a neat triangle on a small wooden stand: a faceted grey stone fist, a pair of gleaming golden scissors, and a flat open peach-colored palm, each connected to the next by a curved ribbon arrow forming a circle, with the stone token lit by a small golden victory sparkle. Background: royal-blue wash with bold yellow sunburst rays from the corners. Palette: royal blue, sunshine yellow, stone grey, peach, gold, coral red; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three hand-game tokens circled by a looping arrow. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename rps.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/rps/rps.png .",
+ "raw": {
+  "bytes": 3050907,
+  "sha256": "da94314dc6c3bb9041318cf50a9e5162e5e65690d677f5280751223ffc0456a1"
+ },
+ "src": {
+  "bytes": 2124550,
+  "sha256": "943dac49562c67fd8ef4871cd79cc08b707286a0aba65f0f9d73be2e036369c8"
+ },
+ "gico": {
+  "bytes": 156601,
+  "sha256": "23f7c1bcafd4da7a44bde23a3d07c01ca1ceb6c9faa6a3689ad25256e3c28925",
+  "file": "gico_rps.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7A919D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "flappy",
+ "name": "穿云",
+ "enName": "Flappy",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tap-to-fly pipe-dodging arcade game (Flappy). Centred, filling about three quarters of the square, a chubby round sky-blue bird with a tiny red scarf and big bright eyes flapping frantically between two plump terracotta bamboo tubes, wings blurred with motion, a dotted golden flight path rising through the narrow gap. Background: soft sunrise peach wash with pale gold corners. Palette: sky blue, terracotta, cream, leaf green, marigold, soft peach; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a round blue bird squeezing between two tubes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename flappy.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/flappy/flappy.png .",
+ "raw": {
+  "bytes": 2976039,
+  "sha256": "27db4650a1468971f0a3644bdc6d488e90a9739a10b472bfa03e5752b939fa61"
+ },
+ "src": {
+  "bytes": 1944491,
+  "sha256": "b937413e677a12eb516740d5470ef7528b88c18c5abb239f9abff76c9782a639"
+ },
+ "gico": {
+  "bytes": 149819,
+  "sha256": "4c5ce2de3107c1e68736d3f454c3148b79f119ce097635b0343e00cdae05fa69",
+  "file": "gico_flappy.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DCAC89",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

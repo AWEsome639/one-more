@@ -1,0 +1,28 @@
+{
+ "id": "triple_sequence",
+ "name": "三重序列",
+ "enName": "Triple Sequence",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a rhythm memory game about predicting the next beat in three separate rows. Centred, filling about three quarters of the square, three horizontal rows of small round glowing dots stacked like a music sequencer, the top row coral, the middle row golden and the bottom row aqua, with one bright pulse in each row jumping to its next position along a dotted arc, and each row showing a different repeating spacing of lit and dim dots. Background: deep grape-purple wash with soft stage-light beams. Palette: grape purple, coral, golden yellow, aqua, magenta, white glow; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three glowing rows of dots with bright pulses. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename triple_sequence.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/triple_sequence/triple_sequence.png .",
+ "raw": {
+  "bytes": 2921189,
+  "sha256": "02a7c81827e7b12742527e08089c0acd58097df0f06a01184ec8152313c1187a"
+ },
+ "src": {
+  "bytes": 2003104,
+  "sha256": "7f294dca56b51d0ff8876934998ce29c0b8c7f1c34b92b1f9817ca467376d48c"
+ },
+ "gico": {
+  "bytes": 147601,
+  "sha256": "ed8434e209026b1f4e4d31cae46807ff28b1c3888599e6e55444e79e0295f922",
+  "file": "gico_triple_sequence.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7C5273",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

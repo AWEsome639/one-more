@@ -1,0 +1,28 @@
+{
+ "id": "shogi",
+ "name": "将棋",
+ "enName": "Shogi",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a Japanese drop-and-promote chess game (Shogi). Centred, filling about three quarters of the square, several classic wedge-shaped pale boxwood shogi pieces with blank faces decorated only by simple red diamond and black ring crests, arranged on a warm nine-by-nine wooden grid board, one crimson-glowing piece lifting forward with a dotted drop arrow, a small wooden piece stand beside the board. Background: pale bamboo-cream wash with soft pine-green corners. Palette: boxwood cream, crimson, pine green, ink black, warm gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: wedge-shaped pale pieces on a wooden grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename shogi.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/shogi/shogi.png .",
+ "raw": {
+  "bytes": 3024453,
+  "sha256": "a3e82dbb44afab192a5c5dfc6332b2b53fbdf1a760ca2a23727f27dc74f56fab"
+ },
+ "src": {
+  "bytes": 2018065,
+  "sha256": "ca4cc93abaf1aa94281062bff36f87122948720389c587cdc2c3ca18bf722e60"
+ },
+ "gico": {
+  "bytes": 163740,
+  "sha256": "ccaf69ad60b805878ba009c47749d96c0467293a145a5623b439127e0da0d305",
+  "file": "gico_shogi.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9A856A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

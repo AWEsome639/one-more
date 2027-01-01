@@ -1,0 +1,28 @@
+{
+ "id": "perspective_shift_view",
+ "name": "视角切换",
+ "enName": "Perspective Shift View",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial perspective puzzle game about seeing an object from a different side. Centred, filling about three quarters of the square, a round wooden game tray seen from directly above, holding a little stepped tower of painted cubes in coral, teal and butter yellow, while a golden eye symbol with a dotted arrow hovers at the right edge of the tray and casts a crisp side-view silhouette of the same stepped tower onto a small parchment card. Background: soft blueprint sky-blue wash with faint grid lines. Palette: coral, teal, butter yellow, warm oak, golden ochre, blueprint blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the stepped block tower and the golden eye-arrow form a clear outline. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename perspective_shift_view.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/perspective_shift_view/perspective_shift_view.png .",
+ "raw": {
+  "bytes": 3037622,
+  "sha256": "743e062add1bcb90ae046ee3454d0ac0280de242763a6290b146ad4569e0863b"
+ },
+ "src": {
+  "bytes": 2159487,
+  "sha256": "cd434436bafd129fabcca328b69d0ba57b522951841186726cd9ec6a759cf9f4"
+ },
+ "gico": {
+  "bytes": 160803,
+  "sha256": "33789a17e644982523c1411e8c1b45334e59855ec2e26968eb73888470741054",
+  "file": "gico_perspective_shift_view.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A09994",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

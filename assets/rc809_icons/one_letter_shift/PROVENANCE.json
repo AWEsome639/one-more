@@ -1,0 +1,28 @@
+{
+ "id": "one_letter_shift",
+ "name": "移一字母",
+ "enName": "One Letter Shift",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-ladder puzzle that spots the single tile that must change between two rows (One Letter Shift). Centred, filling about three quarters of the square, two parallel ribbons of blank cream tiles side by side, nearly mirror images, a single tile at one position glowing bright orange and lifting out to swap places with a matching tile on the other ribbon along a curved golden arrow. Background: split mint-and-peach wash with a soft diagonal seam. Palette: mint, peach, cream, bright orange, navy, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two tile rows with one orange tile swapping. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename one_letter_shift.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/one_letter_shift/one_letter_shift.png .",
+ "raw": {
+  "bytes": 1720284,
+  "sha256": "d830aba7625ac0a610fc4e4f35f9b988c9b29bcff19ce6e360892faedb86dbd6"
+ },
+ "src": {
+  "bytes": 1957346,
+  "sha256": "46741caa13a99ca1446a29ce5407bb369410dc00564de5d1b9f6f375572595e3"
+ },
+ "gico": {
+  "bytes": 138884,
+  "sha256": "920d7fc83f3c74a8401a456c8594215762a81732408ddb836b8d39854f6007b7",
+  "file": "gico_one_letter_shift.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CAC1AB",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

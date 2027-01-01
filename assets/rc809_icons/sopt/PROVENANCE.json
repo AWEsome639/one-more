@@ -1,0 +1,28 @@
+{
+ "id": "sopt",
+ "name": "自定顺序",
+ "enName": "Sopt",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a self-ordered pointing game that taps scattered tiles in sequence on a nine-square board (Sopt). Centred, filling about three quarters of the square, a three-by-three patchwork quilt of colourful cloth squares, a glowing golden thread stitching a winding path from a star button in one corner through every square to a little crown button, tiny needle sparkles along the way. Background: warm linen-beige wash with stitched cream edges. Palette: linen beige, coral, mustard, teal, plum, gold thread; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a nine-square patchwork with a glowing stitched path. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sopt.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sopt/sopt.png .",
+ "raw": {
+  "bytes": 3146298,
+  "sha256": "3bff8b7b030befd6341c4f43d6e279f7f84d20bb39fe673813cec3c4b766cb07"
+ },
+ "src": {
+  "bytes": 2314740,
+  "sha256": "4953b7c5f19932bcbb671551d407871eb6ba09a14acdc01737bb9418ea587f62"
+ },
+ "gico": {
+  "bytes": 167034,
+  "sha256": "7aab2d7c867f07bff88dbf5dbd1ef81f63305245a4f41c0c2c7adcec0c1f92be",
+  "file": "gico_sopt.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CDAE8F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "solitaire",
+ "name": "接龙",
+ "enName": "Solitaire",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic card patience game (Solitaire). Centred, filling about three quarters of the square, a fan of three cream playing cards with ornate blue lattice backs, plus one face-up card showing a single large red heart pip inside a simple gold border, resting on dark emerald felt; a few tiny heart-shaped confetti pieces float upward and a ribbon of white steam curls from a teacup at the edge. Background: deep emerald felt wash. Palette: royal blue, crimson red, cream, warm gold, emerald green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a fan of playing cards with a bold red heart. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename solitaire.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/solitaire/solitaire.png .",
+ "raw": {
+  "bytes": 2062706,
+  "sha256": "414070f6d9e146b265c5fe3dde6eb7830e5785fc19e03c6bdb48022146cec8bb"
+ },
+ "src": {
+  "bytes": 2233517,
+  "sha256": "98ec04ddb37bb95490d0006afaf3ad4cabe29d54816dee918048898344866801"
+ },
+ "gico": {
+  "bytes": 163966,
+  "sha256": "aa66c59bd044c72d469f86598035347d77650560ffd2caeef003a2dd39a72769",
+  "file": "gico_solitaire.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#587264",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

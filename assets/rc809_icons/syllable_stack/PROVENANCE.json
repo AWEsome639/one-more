@@ -1,0 +1,28 @@
+{
+ "id": "syllable_stack",
+ "name": "音节堆叠",
+ "enName": "Syllable Stack",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-building game that stacks syllables into words (Syllable Stack). Centred, filling about three quarters of the square, a cheerful tower of five plump rounded blocks stacked like a little cairn, each block in a soft pastel colour and marked only with a simple ring or dot, the tower slightly leaning with a tiny wobble star on top, while a small pile of loose extra blocks waits at the base. Background: mint-cream wash with pale aqua corners. Palette: mint green, peach, periwinkle blue, cream, teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a five-block tower stacked in playful colours. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename syllable_stack.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/syllable_stack/syllable_stack.png .",
+ "raw": {
+  "bytes": 2333453,
+  "sha256": "2683fcc605baaa0e93681123f7660532fbffa1a7f50bc0c7cee963c19a83508a"
+ },
+ "src": {
+  "bytes": 1678691,
+  "sha256": "0466f7fcf4898fbb419c9728c69e17c07a75811fb9285a94a0aa66b308ef2fc5"
+ },
+ "gico": {
+  "bytes": 121579,
+  "sha256": "8be82e6f689459cd95bfcd6c5392f6dd09320b340f609517d3f58d484d1776fb",
+  "file": "gico_syllable_stack.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CEE1D8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

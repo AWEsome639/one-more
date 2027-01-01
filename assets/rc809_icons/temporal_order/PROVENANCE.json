@@ -1,0 +1,28 @@
+{
+ "id": "temporal_order",
+ "name": "时间顺序",
+ "enName": "Temporal Order",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a sequencing puzzle game about putting events in the right time order. Centred, filling about three quarters of the square, four round hand-painted picture medallions linked along a curved wooden rail, showing in scrambled order a tiny seed, a green sprout, a golden sunflower bud and a full open sunflower, with a brass hourglass at one end and two curved golden swap arrows looping over the rail. Background: soft aqua wash with gentle sun-ray streaks. Palette: soft aqua, sunflower yellow, leaf green, seed brown, brass gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four round plant medallions on a curved rail. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename temporal_order.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/temporal_order/temporal_order.png .",
+ "raw": {
+  "bytes": 2648619,
+  "sha256": "5672656455392a2e5d8cf3997649699e5d6258d2cf54db61ef6dc17f89dedbeb"
+ },
+ "src": {
+  "bytes": 1869026,
+  "sha256": "86dfdc0e8f345bfd08d994b79ca096c2355b8b8dd1981959b7250258a044b18b"
+ },
+ "gico": {
+  "bytes": 140236,
+  "sha256": "0be9ea8fc63e13ad6dff2c1b0bff73802be4e80b0a506baa9932ba37d1c85b4d",
+  "file": "gico_temporal_order.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D2D5C1",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

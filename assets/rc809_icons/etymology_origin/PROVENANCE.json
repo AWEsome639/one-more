@@ -1,0 +1,28 @@
+{
+ "id": "etymology_origin",
+ "name": "词源探源",
+ "enName": "Etymology Origin",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-origin quiz that guesses which language a word was borrowed from (Etymology Origin). Centred, filling about three quarters of the square, a gracefully painted terracotta amphora with an aged crackled glaze, its mouth sprouting a curling green vine that branches into little golden leaves and floating rune pebbles, an unfolded vintage map spread beneath it. Background: warm travertine-cream wash with lapis-blue flecks. Palette: terracotta, travertine cream, olive green, gold, lapis blue, brick red; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: an ancient vase sprouting a branching vine. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename etymology_origin.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/etymology_origin/etymology_origin.png .",
+ "raw": {
+  "bytes": 1969629,
+  "sha256": "4cac47b49af1baf4ef652c600d9e04b1c137dd796e28093e971a23c3d6cd3d43"
+ },
+ "src": {
+  "bytes": 2196484,
+  "sha256": "6e0b699e262bb4d6ecbce6ea77bd7ae30ac6311c42d4c84e55081ee6e80092e6"
+ },
+ "gico": {
+  "bytes": 165567,
+  "sha256": "7d7bacaddc7adacae1b5829afa3b03ee325419a7420dc65c121068b371941935",
+  "file": "gico_etymology_origin.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C7B49A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

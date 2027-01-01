@@ -1,0 +1,28 @@
+{
+ "id": "skyscrapers",
+ "name": "数楼",
+ "enName": "Skyscrapers",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a skyscraper-visibility grid logic puzzle (Skyscrapers). Centred, filling about three quarters of the square, a row of five plump toy-like skyscrapers of staggered heights standing in a rounded tray, painted coral, mustard, teal and cream, with tiny glowing windows and a little crescent moon above the tallest tower; simple dot pips on a few roofs hint at clues, and tiny stars twinkle around the skyline. Background: dusk lavender wash. Palette: coral, mustard yellow, teal, cream, dusk violet; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: five colorful towers of different heights in a row. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename skyscrapers.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/skyscrapers/skyscrapers.png .",
+ "raw": {
+  "bytes": 2771633,
+  "sha256": "31aa80435a24680078c26eacff4ed262b1635a274ea95212347738b9d5596f1c"
+ },
+ "src": {
+  "bytes": 1943292,
+  "sha256": "6d0f69af212fdf1e1745867ceb7bc67a33c66b2c12eb0575c0f0a91cea6f5c23"
+ },
+ "gico": {
+  "bytes": 140938,
+  "sha256": "bceb2b0c4ccc3758d1de49ab56eeab49ffb6c930785ac2791117dbff455de23e",
+  "file": "gico_skyscrapers.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#8A8395",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

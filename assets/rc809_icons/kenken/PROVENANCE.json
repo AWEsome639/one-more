@@ -1,0 +1,28 @@
+{
+ "id": "kenken",
+ "name": "聪明格",
+ "enName": "KenKen",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an arithmetic-cage grid puzzle (KenKen). Centred, filling about three quarters of the square, a four-by-four tray of sherbet-colored rounded tiles in coral, aqua, lemon and lilac, grouped into irregular blocky cages by thick dark-ink borders, each cage stamped with a single simple abstract shape such as a dot, cross, star or triangle, purely geometric; one glowing golden tile pops slightly out of its cage with tiny sparkles. Background: soft sherbet wash. Palette: coral, aqua, lemon, lilac, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a colorful grid divided into thick-outlined cages with shapes. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename kenken.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/kenken/kenken.png .",
+ "raw": {
+  "bytes": 1749676,
+  "sha256": "812694563db9c9dd3d99b0a77e76e1331cd0bc3acbc85a490f83af179f0e69e4"
+ },
+ "src": {
+  "bytes": 1962873,
+  "sha256": "46715a3c49bae11dd0fda554cd5d4565399ec9e2c15829413dec6b59ecba99f6"
+ },
+ "gico": {
+  "bytes": 138198,
+  "sha256": "c6e49106a18a1b7589218d8541c2c240c14d3f66c9dc2f2a4d2804937d870d90",
+  "file": "gico_kenken.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CFB3A0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

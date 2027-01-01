@@ -1,0 +1,28 @@
+{
+ "id": "simon_command",
+ "name": "西蒙指令",
+ "enName": "Simon Command",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a quick-reaction listening game about obeying only the leader's direct commands. Centred, filling about three quarters of the square, a bold brass megaphone with a striped conductor's cuff sitting on a small podium, a raised open palm in a red glove beside it, a bouncing pointing hand in a green glove on the other side, and three chunky command tokens shaped like a star, a circle and a triangle floating in a neat arc above. Background: warm festival marigold wash with soft confetti dots. Palette: marigold, crimson, leaf green, brass, ivory, deep navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the brass megaphone flanked by two contrasting gloves. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename simon_command.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/simon_command/simon_command.png .",
+ "raw": {
+  "bytes": 1825503,
+  "sha256": "1c3ecfc2973ab44a0ebe0f19178380c8bc5b68efc6dcefbf1213ddf26746eac4"
+ },
+ "src": {
+  "bytes": 2072568,
+  "sha256": "281ae088db743fc61a4c54f03706f4fe9e0276aa79d01bb41c244dd1a837357a"
+ },
+ "gico": {
+  "bytes": 147693,
+  "sha256": "02e0bf3de1a48d097fc556a65793f2fe27a9f62fed370cb594aaf500427b3fe8",
+  "file": "gico_simon_command.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E5AF5E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

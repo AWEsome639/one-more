@@ -1,0 +1,28 @@
+{
+ "id": "alphabet_sudoku",
+ "name": "字母数独",
+ "enName": "Alphabet Sudoku",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a symbol-filled grid sudoku puzzle game (Alphabet Sudoku). Centred, filling about three quarters of the square, a three-by-three tray of chunky rounded pastel tiles in lavender, mint, butter, peach and sky, each tile painted with a different tiny abstract motif such as a dot, ring, star, triangle, wave, crescent, zigzag, diamond or clover, all pure geometric shapes rather than readable characters; one lilac tile hovers above its slot trailing a soft golden glow. Background: soft lilac wash. Palette: lavender, mint, butter yellow, coral, ivory white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: nine pastel tiles each carrying a different small shape. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename alphabet_sudoku.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/alphabet_sudoku/alphabet_sudoku.png .",
+ "raw": {
+  "bytes": 2671474,
+  "sha256": "df21a64a0e941abf8a2154ae0e65c9d1cbe2036fbc77eede894a0a11ede51614"
+ },
+ "src": {
+  "bytes": 1915917,
+  "sha256": "243b1d5750d00824ae89502c511b69182a911d68a720ef0b127ba923a009bed6"
+ },
+ "gico": {
+  "bytes": 140736,
+  "sha256": "7912feaa3c9439f1ab7f91cc787c57792228f484c9d8f05f4d8d49d6bd6e779e",
+  "file": "gico_alphabet_sudoku.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CAB7C8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "definition_dash",
+ "name": "释义冲刺",
+ "enName": "Definition Dash",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a fast-paced quiz that picks the right definition before the clock runs out (Definition Dash). Centred, filling about three quarters of the square, a chunky brass stopwatch with its hand spinning and short speed lines, racing beside a plump open book with blank pages and tiny picture cameos, a quill pen and a glowing golden arrow darting forward. Background: peach-orange wash with ruby-red speed streaks. Palette: peach orange, cobalt blue, brass, cream, ruby red, mint; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a spinning stopwatch racing beside an open book. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename definition_dash.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/definition_dash/definition_dash.png .",
+ "raw": {
+  "bytes": 1843482,
+  "sha256": "b90f747602456e0816753fdfb1d7a4a5e46f49f65fa5d028fd634676bc4f6aed"
+ },
+ "src": {
+  "bytes": 2091722,
+  "sha256": "457dce548c3154fa7d1d4b1930e26911d8c3fce2f70b2239486bf7f15b21666d"
+ },
+ "gico": {
+  "bytes": 153851,
+  "sha256": "1241795b1cd3249d9d7d6818995a44e60ad2a505a58c4793fd1ee424a5d872b0",
+  "file": "gico_definition_dash.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DDA07E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

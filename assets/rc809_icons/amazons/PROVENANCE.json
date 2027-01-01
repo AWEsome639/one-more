@@ -1,0 +1,28 @@
+{
+ "id": "amazons",
+ "name": "亚马逊棋",
+ "enName": "Amazons",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a chess-like strategy game where queens move and shoot arrows to block squares. Centred, filling about three quarters of the square, a warm wooden grid board with two rounded golden queen pieces wearing tiny stylized crowns, one queen on the left and one on the right, and a flaming crimson arrow stuck upright in a center square surrounded by a glowing wall of small ember sparks blocking the path, with a drawn wooden bow in the corner. Background: jungle emerald wash with soft vine leaf silhouettes. Palette: jungle emerald, golden amber, crimson flame, walnut, ivory, teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two queen pieces, one flying flaming arrow and a blocked square. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename amazons.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/amazons/amazons.png .",
+ "raw": {
+  "bytes": 3130445,
+  "sha256": "4f6353323126e7bead29d62da3583a9bf3b0263ed2a75da09347967c713b6b34"
+ },
+ "src": {
+  "bytes": 2167263,
+  "sha256": "a66a96167bf603471189c37506256da6c65f21ece392658c1505728f50ea1d75"
+ },
+ "gico": {
+  "bytes": 166274,
+  "sha256": "649a56673a559b4e56fa14dbab17f6ad49e7ea4cb84b288067cb22d77d114e1b",
+  "file": "gico_amazons.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#616C4A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

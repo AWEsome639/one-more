@@ -1,0 +1,28 @@
+{
+ "id": "pig",
+ "name": "猪骰子",
+ "enName": "Pig",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a push-your-luck dice game about banking points from a single die before rolling the lowest face. Centred, filling about three quarters of the square, a round pink ceramic piggy bank with a cute snout and a small slot on its back, a single oversized ivory die leaning against its side with the single-pip face glowing hot red and a tiny wisp of smoke curling up, while the other visible faces show warm golden pips and small golden sparkles rise around the bank. Background: farmhouse warm-cream wash with soft straw flecks. Palette: farmhouse cream, pig pink, ivory, hot coral red, gold, barn brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the pink piggy bank leaning against one big glowing die. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename pig.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/pig/pig.png .",
+ "raw": {
+  "bytes": 2745421,
+  "sha256": "ac4f1f92cc256b45f9ca1a5e565878baed6cde60c9e9a73bf01fef6a8934b876"
+ },
+ "src": {
+  "bytes": 1917123,
+  "sha256": "39c94334c8496b1e9b79884549bf6f84fc55f2cf2a2a7e813d208f74948067b1"
+ },
+ "gico": {
+  "bytes": 139529,
+  "sha256": "46b5ea142f6fc274d1fc8246379b5cfa60d94e1d23270596d7e51b99af0446a6",
+  "file": "gico_pig.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CFA989",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

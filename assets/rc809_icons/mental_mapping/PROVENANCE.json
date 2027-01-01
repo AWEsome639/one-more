@@ -1,0 +1,28 @@
+{
+ "id": "mental_mapping",
+ "name": "心理地图",
+ "enName": "Mental Mapping",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial memory game building a mental map of landmarks (Mental Mapping). Centred, filling about three quarters of the square, a soft three-by-three grid of map squares dotted with tiny cute landmark pins, a little green tree, a tiny cream house and a golden star, connected by a glowing dotted route that winds from one pin to another, with the last square fading into a faint ghost outline. Background: antique-map cream wash with warm tea-stain corners. Palette: sage green, sepia, dusty rose, gold, antique cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a soft map grid with tiny pins and a dotted route. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename mental_mapping.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/mental_mapping/mental_mapping.png .",
+ "raw": {
+  "bytes": 2747058,
+  "sha256": "e16112e389b83c9ac393a0bd373dda64f12d39191998d39387634694d96330c3"
+ },
+ "src": {
+  "bytes": 1971194,
+  "sha256": "45dd9af388b330b4883a0f4b997030d14c2b89139622b97a5079e43a6c331486"
+ },
+ "gico": {
+  "bytes": 150619,
+  "sha256": "e4f1355153d1e2686b0ddc5c1f339182f03763764a547818d9652279feb910b1",
+  "file": "gico_mental_mapping.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D3C6AD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

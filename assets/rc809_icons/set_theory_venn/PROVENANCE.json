@@ -1,0 +1,28 @@
+{
+ "id": "set_theory_venn",
+ "name": "文氏图",
+ "enName": "Set Theory Venn",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a set theory puzzle with Venn diagrams (Set Theory Venn). Centred, filling about three quarters of the square, two large overlapping translucent hoops in bright cyan and magenta forming a Venn diagram, inside them float simple glowing shapes, a yellow triangle, a cyan circle and an orange square, with the shared middle region glowing softly gold and holding a mixed shape, small sparkles and a tiny slider bead on each hoop. Background: indigo denim wash with soft navy corners. Palette: cyan, magenta, sunny yellow, navy blue, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the two overlapping bright hoops with shapes inside. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename set_theory_venn.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/set_theory_venn/set_theory_venn.png .",
+ "raw": {
+  "bytes": 2978810,
+  "sha256": "6ebf2740c07d6106bd44b6fa51a602489885f1f9ec5e1832b57e33e83fbf27a2"
+ },
+ "src": {
+  "bytes": 2108900,
+  "sha256": "b7753e0b9ba3dd6130aa2c8cc701d4d952cbe71ddee38c4990a9d9b96fec9d56"
+ },
+ "gico": {
+  "bytes": 145388,
+  "sha256": "797364315696ec49c8f24bffc56c3d099d8f4fc9444f45cdba42804cff1cfd3a",
+  "file": "gico_set_theory_venn.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#465179",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

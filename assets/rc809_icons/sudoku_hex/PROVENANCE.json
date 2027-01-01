@@ -1,0 +1,28 @@
+{
+ "id": "sudoku_hex",
+ "name": "六宫数独",
+ "enName": "Sudoku Hex",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a hexagonal six-cell sudoku puzzle game (Sudoku Hex). Centred, filling about three quarters of the square, a honeycomb cluster of six chunky ivory hexagonal tiles with soft watercolor washes in apricot, mint, sky blue, butter and blush, each tile carrying a simple pattern of tiny round dots like dot-dice pips, one tile lifted slightly with a warm golden glow and a dotted ribbon loop circling the whole cluster. Background: honey-amber wash. Palette: apricot, mint green, sky blue, honey gold, ivory; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: six dotted honeycomb cells glowing at the center. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sudoku_hex.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sudoku_hex/sudoku_hex.png .",
+ "raw": {
+  "bytes": 1797235,
+  "sha256": "422bffa06aa5431a0f5209a8e101735645cbeb641aeaf30b5e03460f1cab71c2"
+ },
+ "src": {
+  "bytes": 1905957,
+  "sha256": "ba638aec9189de47f354b193000a0d1d6e64ad9c5d9c6ab204746b3862b27c79"
+ },
+ "gico": {
+  "bytes": 147485,
+  "sha256": "16febbdaf7bc41b19f623db0b792d786ccf37a64b1a07fb5390562e503e0213b",
+  "file": "gico_sudoku_hex.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DFAF6F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

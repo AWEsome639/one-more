@@ -1,0 +1,28 @@
+{
+ "id": "hitori_all",
+ "name": "数壹进阶",
+ "enName": "Hitori All",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a large-board shade-the-repeats logic puzzle (Hitori All). Centred, filling about three quarters of the square, a sprawling seven-by-seven mosaic of ivory and celadon tiles with rounded corners, a sweeping diagonal chain of deep indigo-black painted cells cutting across the board like an ink brushstroke, and one tiny gold star tile shining at its bend; a slender calligraphy brush with a damp tip lies across the lower corner. Background: cool celadon wash. Palette: ink indigo, celadon green, ivory, antique gold, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a large ivory grid cut by sweeping dark tiles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename hitori_all.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/hitori_all/hitori_all.png .",
+ "raw": {
+  "bytes": 2746558,
+  "sha256": "22fe0117dafce9f2a08232b178c865ae525ae003c039ccf0b1eb12142087fbc3"
+ },
+ "src": {
+  "bytes": 1957424,
+  "sha256": "336a44f2ef11fb25a9bcf3f22205340591ba11ec13bd608d6115ec8a0a068c9a"
+ },
+ "gico": {
+  "bytes": 151658,
+  "sha256": "47efa45b111d000d1f63238ee3fd991d7932c80fb207a6d4f0f84f2632bea4fe",
+  "file": "gico_hitori_all.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A0A79E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

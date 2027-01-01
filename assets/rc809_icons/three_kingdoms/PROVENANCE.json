@@ -1,0 +1,28 @@
+{
+ "id": "three_kingdoms",
+ "name": "三国军棋",
+ "enName": "Three Kingdoms Junqi",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a three-way flag-hunting board game (Three Kingdoms Junqi). Centred, filling about three quarters of the square, three small fluttering flags on brass poles in crimson, royal blue and antique gold standing in a triangle on a round mossy island board, each guarded by a cluster of blank round wooden tokens, a glowing golden three-pointed knot linking them at the center, tiny ink-wash mountains behind. Background: misty pine-green wash with antique-gold corners. Palette: crimson, royal blue, antique gold, pine green, cream, ink grey; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three flags in a triangle guarded by round tokens. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename three_kingdoms.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/three_kingdoms/three_kingdoms.png .",
+ "raw": {
+  "bytes": 3065809,
+  "sha256": "fbf19d115d41ad3debce5b08e2e5c680563e7e1ab5345a5a627064cc96df6892"
+ },
+ "src": {
+  "bytes": 2095336,
+  "sha256": "4c87ffee9a0c53be6ce45233b8fe20de9e79012ee70d2a142a9e6895cf643bc5"
+ },
+ "gico": {
+  "bytes": 163064,
+  "sha256": "6eb37a9259853988be9272338756680dcb4663169a75e4044c210d67a6a2b863",
+  "file": "gico_three_kingdoms.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#90927D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

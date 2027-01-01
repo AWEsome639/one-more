@@ -1,0 +1,28 @@
+{
+ "id": "chomp",
+ "name": "毒方块",
+ "enName": "Chomp",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a chocolate bar strategy game about taking bites while avoiding the poisoned square. Centred, filling about three quarters of the square, an unwrapped golden milk-chocolate bar scored into a neat grid, its bottom-right corner eaten away in a stair-step pattern of bite marks, and the top-left square wrapped in glossy dark-plum foil glowing with tiny lime-green bubbles and a little wisp of sour green smoke curling upward. Background: cocoa-brown wash with a cream napkin fold. Palette: milk chocolate, cocoa brown, cream, dark plum, lime green, gold foil; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the chocolate bar grid with one dark glowing corner square. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename chomp.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/chomp/chomp.png .",
+ "raw": {
+  "bytes": 3011274,
+  "sha256": "448c401fcec9124e3a723131c37e3b1a879c1db91cd2e827abaf0cd3a475544a"
+ },
+ "src": {
+  "bytes": 2094082,
+  "sha256": "1450b1256b0994b5a093c1940a4c021a9275107302334f16eb91e4c9a4be4f44"
+ },
+ "gico": {
+  "bytes": 155908,
+  "sha256": "4db4804b9bb256f952b4aa09f0bde92effe88cae934f415dad3c6379234f147a",
+  "file": "gico_chomp.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#AC8A71",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "y_game",
+ "name": "Y 棋",
+ "enName": "Y",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a three-sided connection board game (Y). Centred, filling about three quarters of the square, a large pale birch triangle board with a mesh of round holes, its three edges painted coral, mint and gold, a connected forked chain of glossy amber stones forming a three-pronged shape that touches all three sides, the last placed stone glowing warm gold. Background: cool mint wash with pale aqua corners. Palette: coral, mint green, amber, birch cream, cobalt blue, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a three-pronged chain of stones on a triangle board. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename y_game.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/y_game/y_game.png .",
+ "raw": {
+  "bytes": 2743764,
+  "sha256": "4f3db2b4287ecc7f53a96db69c391425be18d79754c565436427ee15b83ecd9a"
+ },
+ "src": {
+  "bytes": 1844389,
+  "sha256": "d27972bbbfaa3783709fe1ed81e36ab784dd6a7fe41ce02c1074ce178ed7f013"
+ },
+ "gico": {
+  "bytes": 144360,
+  "sha256": "d7514082994475ae501656cf9a27f748a36c75a3660fdefc4bbfa1df49fe567e",
+  "file": "gico_y_game.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B4C6B7",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

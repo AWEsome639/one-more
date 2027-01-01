@@ -1,0 +1,28 @@
+{
+ "id": "double_n_back",
+ "name": "双 N-back",
+ "enName": "Double N Back",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about remembering what was seen two steps back across two streams (Double N Back). Centred, filling about three quarters of the square, two parallel wavy chains of small glowing beads, one warm orange and one cool cyan, running side by side across the icon, each chain with a golden arrow looping back two bead positions and linking to a bright matching bead ahead, showing two stepping loops, sparkles and little memory ripples. Background: deep sapphire wash with starlit navy corners. Palette: sapphire blue, warm orange, gold, cyan, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two parallel bead chains with backward looping arrows. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename double_n_back.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/double_n_back/double_n_back.png .",
+ "raw": {
+  "bytes": 1931895,
+  "sha256": "c032a131695d4d422e07f03a9a5d724898578c15a23dae565d44c7889034df6d"
+ },
+ "src": {
+  "bytes": 2179662,
+  "sha256": "b73b2c44f443879a0c554ebbd52d50a3586deed1feeb11085d802e256824cff9"
+ },
+ "gico": {
+  "bytes": 152539,
+  "sha256": "ec8169659ea61aac45444eb87f9b12b84645f2dc1dad11c664efd2b11df491a6",
+  "file": "gico_double_n_back.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#4F6B92",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

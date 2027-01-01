@@ -1,0 +1,28 @@
+{
+ "id": "spoonerism_solver",
+ "name": "首音互换",
+ "enName": "Spoonerism Solver",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a wordplay puzzle game about swapping the opening sounds of two words (Spoonerism Solver). Centred, filling about three quarters of the square, two shiny silver spoons crossed in an X, their bowls holding a ruby-red marble and a cobalt-blue marble that leap mid-swap along a looping golden arrow, with a small puff of sparkling motion stars where the two marbles cross over. Background: soft sage-green wash with cream corners. Palette: silver grey, cherry red, cobalt blue, sage green, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two crossed spoons swapping two bright marbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename spoonerism_solver.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/spoonerism_solver/spoonerism_solver.png .",
+ "raw": {
+  "bytes": 2849760,
+  "sha256": "56cb3a95e6170a84e0225620ed9451d67cb5cfd6138ab37ad1c6b4de1ad998b6"
+ },
+ "src": {
+  "bytes": 2029211,
+  "sha256": "7fc779f7b73138d5c86a23bcecfa201dadbf43e91298330170d987900a1cc25a"
+ },
+ "gico": {
+  "bytes": 153796,
+  "sha256": "25022d1a05b0c050a38949a1ac9e4a48b66738e4d7a9f0b7ab7cb8b52a1ab021",
+  "file": "gico_spoonerism_solver.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C5C4AE",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "spatial_conflict",
+ "name": "空间冲突",
+ "enName": "Spatial Conflict",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a brain training game about following where an arrow really points. Centred, filling about three quarters of the square, two plump painted wooden signpost arrows crossing each other like swords, a crimson arrow on the left pointing boldly right while a teal arrow on the right points boldly left, a little golden location pin hovering above the wrong side, and a tiny spark of golden lightning at the crossing point. Background: split warm peach and cool sky wash meeting in the middle. Palette: crimson, teal, honey gold, peach, sky blue, charcoal ink; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two crossed arrows pointing opposite ways. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename spatial_conflict.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/spatial_conflict/spatial_conflict.png .",
+ "raw": {
+  "bytes": 2763513,
+  "sha256": "d9769f9bb68b368db8b6971a651950e0b8d87a28ea678121e1a93ff82127ddd8"
+ },
+ "src": {
+  "bytes": 1915025,
+  "sha256": "c8acf8f73026c01d1d975ae80bc8d2eec3e1505ac6b92a2511a87a7180fe7235"
+ },
+ "gico": {
+  "bytes": 142162,
+  "sha256": "771ab5570c8ba45425e51ef04d52eb76b990cb6aa99efa2aabffb9cf63ebec43",
+  "file": "gico_spatial_conflict.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CBBCAC",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

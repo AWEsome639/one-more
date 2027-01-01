@@ -1,0 +1,28 @@
+{
+ "id": "snake",
+ "name": "贪吃蛇",
+ "enName": "Snake",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic arcade snake game (Snake). Centred, filling about three quarters of the square, a plump emerald-green snake with soft rounded coils, big friendly eyes and a happy little tongue, curving in a graceful loop across a pale dotted grid, chasing a shiny ruby-red apple with a single leaf; tiny sparkle glints and a row of fading leaf-shaped scale marks trail behind its tail. Background: cream meadow wash. Palette: emerald green, lime, ruby red, cream, cocoa brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a curled green snake chasing a red apple. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename snake.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/snake/snake.png .",
+ "raw": {
+  "bytes": 2903808,
+  "sha256": "1c7823e07d4b824c111f72723ba82117e5f56b16d1ef57afb9b6d6f0f4779f5e"
+ },
+ "src": {
+  "bytes": 1963607,
+  "sha256": "57977255bf037052fc3d6a09f9dfd17d52f6265c0b75264e448d71f7e69c8ac0"
+ },
+ "gico": {
+  "bytes": 157150,
+  "sha256": "19a310db9c4b5e61bca16ed96e948e86f34c88c6aab24107e72cf9d1b3966d94",
+  "file": "gico_snake.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D2C99E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "shadow_pivot",
+ "name": "影子旋转",
+ "enName": "Shadow Pivot",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a shadow puzzle game about rotating a shadow as the light source turns. Centred, filling about three quarters of the square, a small ceramic swan figurine on a round wooden stand lit by a pivoting brass desk lamp from the side, throwing a long dark swan-shaped shadow across a golden screen behind it, with a curved rotation arrow wrapping around the lamp head and two faint alternate shadows ghosted beside the main one. Background: dusty amber wash fading to twilight brown at the corners. Palette: dusty amber, twilight brown, cream porcelain, charcoal shadow, brass gold, muted rose; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the swan figurine and its bold shadow read at a glance. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename shadow_pivot.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/shadow_pivot/shadow_pivot.png .",
+ "raw": {
+  "bytes": 2879948,
+  "sha256": "0a58466bc1ce82280ce311d629418e2e25a387733b55f5c3bba95348f1a56005"
+ },
+ "src": {
+  "bytes": 1948996,
+  "sha256": "e434340ab06a6d55e2e966ed717db8b34105dfff8a0378d46f6e5da84cce7e90"
+ },
+ "gico": {
+  "bytes": 144814,
+  "sha256": "19088e9f0c9112de21480f1214a971daa92bf243725754484bc23a728a319ba6",
+  "file": "gico_shadow_pivot.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#734C34",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

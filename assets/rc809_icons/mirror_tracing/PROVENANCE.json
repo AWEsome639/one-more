@@ -1,0 +1,28 @@
+{
+ "id": "mirror_tracing",
+ "name": "镜像描线",
+ "enName": "Mirror Tracing",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a mirror drawing game tracing a shape seen in reflection (Mirror Tracing). Centred, filling about three quarters of the square, a sparkling vertical mirror line with a golden pen nib on the right tracing half of a bright five-pointed star in glowing turquoise ink, while the left side shows the finished mirrored half of the star; little sparkle dots and ink droplets trace the line as it is drawn. Background: rose-marble cream wash with soft blush corners. Palette: rose pink, gold, turquoise, warm cream, ink violet; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a golden pen tracing half a star mirrored across a line. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename mirror_tracing.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/mirror_tracing/mirror_tracing.png .",
+ "raw": {
+  "bytes": 2084693,
+  "sha256": "f18e7b83c8ceabbe940d4056d4798711927e81487fe1f3f0218ca5adf7560758"
+ },
+ "src": {
+  "bytes": 2117844,
+  "sha256": "51768f9defb60e5b9712b9915259f9b933c8bc2a7e3ee6cabc69f50077490dcf"
+ },
+ "gico": {
+  "bytes": 148455,
+  "sha256": "2fa8d329be4f1ac97ab9e3472c54066cb8b7d4fd04e28b03214914323fe0fc50",
+  "file": "gico_mirror_tracing.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#EACCB6",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

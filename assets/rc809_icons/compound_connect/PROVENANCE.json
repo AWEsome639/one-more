@@ -1,0 +1,28 @@
+{
+ "id": "compound_connect",
+ "name": "复合连线",
+ "enName": "Compound Connect",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a path-building number puzzle (Compound Connect). Centred, filling about three quarters of the square, a winding glowing route of tiny rounded ivory tiles snaking from a bright red start pin at the top left toward a golden star goal, threading through two interlocked golden rings that both light up where the path passes, a small leaf-green arrow ticking upward beside the trail. Background: pale apricot parchment wash with soft terracotta corners. Palette: terracotta orange, ivory, leaf green, honey gold, deep plum; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a bright winding tile path threading two golden rings. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename compound_connect.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/compound_connect/compound_connect.png .",
+ "raw": {
+  "bytes": 2818582,
+  "sha256": "f15dc10aec964b1bb9f0f01665e2b91ddea6a3ab9130ca51552e386156f0243b"
+ },
+ "src": {
+  "bytes": 1842346,
+  "sha256": "b23e10245fdccd8576ce254ba5dc14e3e2f1e0b7d10a73815cc09cc20d0f3ca0"
+ },
+ "gico": {
+  "bytes": 145223,
+  "sha256": "a239f5c15ce1140dc1f6893f94c3c4ed9ccbdc286ec9c7c690355d7621d0a871",
+  "file": "gico_compound_connect.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E0AF89",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

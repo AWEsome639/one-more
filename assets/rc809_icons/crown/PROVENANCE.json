@@ -1,0 +1,28 @@
+{
+ "id": "crown",
+ "name": "皇冠",
+ "enName": "Crown",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a crown-placement grid logic puzzle (Crown). Centred, filling about three quarters of the square, a plump antique golden crown with five rounded points, each tipped with a tiny pearl and set with a ruby and a sapphire, resting on the corner of a soft violet-and-cream checkerboard; three faint golden crown silhouettes glow in other rows, with starry sparkles and a ribbon of tiny jewels curling around the base. Background: royal violet wash. Palette: antique gold, ruby red, sapphire blue, velvet violet, ivory; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a shining golden crown on a checkerboard corner. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename crown.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/crown/crown.png .",
+ "raw": {
+  "bytes": 1842192,
+  "sha256": "ef591b06a7a95b7c75ee7e6903e22d7a81bf31823d8cf6605acbb405d6e1770b"
+ },
+ "src": {
+  "bytes": 2073794,
+  "sha256": "3a9ce2fe2f012e8932d788d1ab0f22ba2bffd02d65595268d573b2f5f294161b"
+ },
+ "gico": {
+  "bytes": 150713,
+  "sha256": "9d57d39b47204bcfe097c8d85f0b0aea495095fc7a9bdce1baa527edb2d9f1f8",
+  "file": "gico_crown.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#916D80",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

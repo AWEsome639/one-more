@@ -1,0 +1,28 @@
+{
+ "id": "doodle_jump",
+ "name": "登高",
+ "enName": "Doodle Jump",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a bouncy vertical-jumping platform game (Doodle Jump). Centred, filling about three quarters of the square, a plump golden-tan kangaroo-like hopper with rosy cheeks leaping high between two mossy wooden ledges, long ears flying and tail curled, trailing a dotted bounce curve and tiny cloud puffs, one small green platform tilted below. Background: buttery cream wash with soft sky-blue corners. Palette: golden tan, moss green, sky blue, coral, cream, cocoa brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a leaping kangaroo between two floating platforms. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename doodle_jump.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/doodle_jump/doodle_jump.png .",
+ "raw": {
+  "bytes": 2645350,
+  "sha256": "39fea25cd553e6ee29ce4576c7369df8a16c930e43ddbcb7ef01314765fe7210"
+ },
+ "src": {
+  "bytes": 1785972,
+  "sha256": "d978182978cdb44bf7dc5660c6524809c9c4ec6e5943c4611a2d7bd9da9d8e5e"
+ },
+ "gico": {
+  "bytes": 142401,
+  "sha256": "4ccd7abb3eeb949c933cdcd59d647e44689263c655d0a308666e08b701fe06dd",
+  "file": "gico_doodle_jump.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C8BFA7",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "feature_matrix_recall",
+ "name": "特征矩阵",
+ "enName": "Feature Matrix Recall",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about recalling features in a grid of shapes (Feature Matrix Recall). Centred, filling about three quarters of the square, a soft sand-colored tray with a neat three-by-three grid of square cells, each cell holding a simple painted shape, circle, triangle, square or star, with three cells glowing coral, teal and gold while the rest fade pale, a brass magnifying glass hovering over one glowing cell, tiny sparkles. Background: soft sandy-cream wash with warm beige corners. Palette: sand yellow, coral red, teal, cocoa brown, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the three-by-three shape grid with three glowing cells. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename feature_matrix_recall.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/feature_matrix_recall/feature_matrix_recall.png .",
+ "raw": {
+  "bytes": 1777263,
+  "sha256": "7bfb1c1b824bb76a2289d027ed93e3e34125213039aa03250fcb53c35a4de051"
+ },
+ "src": {
+  "bytes": 1994942,
+  "sha256": "9d18c1347752f1175a32ddb0fb834eda00ad1202eb9d32d2bcfb56d8e5f60ba5"
+ },
+ "gico": {
+  "bytes": 142781,
+  "sha256": "787bd9a38e0c38a3b53d4cdb078924c56d57ad26a0da150e99884090b316350a",
+  "file": "gico_feature_matrix_recall.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C09171",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

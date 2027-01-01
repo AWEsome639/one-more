@@ -1,0 +1,28 @@
+{
+ "id": "tic_tac_toe",
+ "name": "井字棋",
+ "enName": "Tic-Tac-Toe",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic three-in-a-row chalk game (Tic-Tac-Toe). Centred, filling about three quarters of the square, a hand-drawn three-by-three chalk grid on a warm walnut board, with three plump cross-shaped coral pebbles placed diagonally in a winning line, two round pearl-white pebbles resting nearby, and a tiny yellow star burst above the winning trio, plus a stub of white chalk and a few happy chalk-dust sparkles. Background: soft sky-blue wash. Palette: coral red, pearl white, sky blue, sunny yellow, walnut brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a three-by-three grid with three cross pebbles in a diagonal row. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename tic_tac_toe.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/tic_tac_toe/tic_tac_toe.png .",
+ "raw": {
+  "bytes": 2890967,
+  "sha256": "b0da2401e46404ea7b3204baa4fb6ced21fa5005300a1d19152c2fa4a564e67c"
+ },
+ "src": {
+  "bytes": 2009676,
+  "sha256": "58dab390284d6edaf955d097c73d5d34b0b9b3813dbe00e6b93d5953c68c6295"
+ },
+ "gico": {
+  "bytes": 148783,
+  "sha256": "d54a0fae9ae9bd0e536d88a932d0e017eddeed927f9d6287fd5285f776832c3a",
+  "file": "gico_tic_tac_toe.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#989395",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

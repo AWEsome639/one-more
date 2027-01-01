@@ -1,0 +1,28 @@
+{
+ "id": "conundrum_anagram",
+ "name": "谜语字谜",
+ "enName": "Conundrum Anagram",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a riddle game that hints at its answer by scrambling the tiles (Conundrum Anagram). Centred, filling about three quarters of the square, a tightly rolled parchment riddle scroll tied with violet ribbon, a swirling cloud of jumbled blank wooden tiles tumbling out and settling into a glowing order, a bright golden lightbulb of insight and a feathered quill beside it. Background: plum-twilight wash with magenta wisps. Palette: plum, gold, parchment, magenta, turquoise, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: jumbled tiles swirling by a scroll and lightbulb. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename conundrum_anagram.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/conundrum_anagram/conundrum_anagram.png .",
+ "raw": {
+  "bytes": 2113031,
+  "sha256": "9203896656bf5bdc812b90682436ccac123584750ea728f7b764228d83e9f58a"
+ },
+ "src": {
+  "bytes": 2142956,
+  "sha256": "a2f41d9d727c379f87a2d00b5877316fd2fa2b262fefaa92f10dea78e0291a00"
+ },
+ "gico": {
+  "bytes": 156956,
+  "sha256": "4e68653f97f0fe22b48328466d6272a48053398a543c9f8e0eca991e88094b56",
+  "file": "gico_conundrum_anagram.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#75464B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

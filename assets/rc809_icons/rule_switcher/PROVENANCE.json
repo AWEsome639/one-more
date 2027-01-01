@@ -1,0 +1,28 @@
+{
+ "id": "rule_switcher",
+ "name": "规则切换器",
+ "enName": "Rule Switcher",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a mental-flexibility game whose rule flips every few questions between odd-or-even and bigger-or-smaller (Rule Switcher). Centred, filling about three quarters of the square, a chunky brass railway-style lever switch on a wooden base, its handle pulled between two round enamel dials, one dial showing a tiny balance scale and the other showing single and paired dots, with small flip arrows arcing overhead. Background: forest-green wash with a brass glow. Palette: forest green, brass gold, cream enamel, brick red, walnut, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a brass lever flipping between two dials. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename rule_switcher.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/rule_switcher/rule_switcher.png .",
+ "raw": {
+  "bytes": 1892197,
+  "sha256": "32fdc9bea68abb0e4458af6f1c226bbf08c93723370aa325af770c0ac2eef83e"
+ },
+ "src": {
+  "bytes": 2108065,
+  "sha256": "40508abb469e8729a4dc2a224afbf81617e130169d1f9608479fb51ea0a58cc3"
+ },
+ "gico": {
+  "bytes": 151251,
+  "sha256": "14b931ab5b75d31c8e672b522d96ccf20468f1c187c2d01af99d5404ad2a63af",
+  "file": "gico_rule_switcher.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#746946",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "oware",
+ "name": "奥瓦雷",
+ "enName": "Oware",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an African seed-sowing pit game (Oware). Centred, filling about three quarters of the square, a carved dark-wood oware board with two rows of six round cup-like pits, golden-brown seeds heaped in each pit, a glowing dotted arc of seeds hopping anticlockwise from one pit to the next, two pits lit warm gold where seeds are being captured. Background: earthy ochre wash with cocoa-brown corners. Palette: warm ochre, cocoa brown, golden seed, cream, leaf green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a carved board with two rows of seed-filled pits. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename oware.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/oware/oware.png .",
+ "raw": {
+  "bytes": 2986041,
+  "sha256": "c7f6f80cc870ca32f253d92d35572c4ce9d16a4b66f038f60063dcddc1941d00"
+ },
+ "src": {
+  "bytes": 1993901,
+  "sha256": "302b792483300b4af04c7eb9c54a0979ef34d031a816da59266d23a5bfa9ba0d"
+ },
+ "gico": {
+  "bytes": 153602,
+  "sha256": "3877c2dc8558dc38665e17b671d85995df2c91f28367ee7d248031677e1e89f2",
+  "file": "gico_oware.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#915F38",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

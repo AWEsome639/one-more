@@ -1,0 +1,28 @@
+{
+ "id": "einstein_riddle",
+ "name": "爱因斯坦谜题",
+ "enName": "Einstein Riddle",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a logic grid puzzle about matching houses and pets (Einstein Riddle). Centred, filling about three quarters of the square, a friendly cartoon zebra with soft black-and-white stripes standing beside three little brightly painted wooden houses in a neat row, each with a different coloured roof, plus a rolled clue scroll tied with a ribbon and a tiny golden star resting in front. Background: savanna-amber wash with warm terracotta corners. Palette: amber gold, black and white, teal, terracotta, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a striped zebra beside three colourful toy houses. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename einstein_riddle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/einstein_riddle/einstein_riddle.png .",
+ "raw": {
+  "bytes": 2901717,
+  "sha256": "57603ff7878d07abab87057b235b6cf57d66a1eaf6090e708147d10f12cd8478"
+ },
+ "src": {
+  "bytes": 2019989,
+  "sha256": "3fb2451e472ff225e45268761729c1cc3f6cbd2b3a2d601a715bf941b43650a3"
+ },
+ "gico": {
+  "bytes": 153779,
+  "sha256": "390d13956fd7316b691622f7af027a265a9313a8ee22c11d14de5c26f052871f",
+  "file": "gico_einstein_riddle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DCAE77",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

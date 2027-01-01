@@ -1,0 +1,28 @@
+{
+ "id": "snake_3d",
+ "name": "立体贪吃蛇",
+ "enName": "Snake 3D",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a three-dimensional snake arcade game (Snake 3D). Centred, filling about three quarters of the square, a luminous segmented snake woven from glowing rounded cubes, shading from turquoise to violet, spiraling through a transparent glass lattice cube along three axes, its bright head reaching for a floating tangerine orb; faint light trails, tiny star sprinkles and a few translucent wireframe planes sell the depth. Background: deep space navy wash. Palette: turquoise, violet, tangerine, deep navy, silver; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing ribbon snake coiled through a glass cube. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename snake_3d.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/snake_3d/snake_3d.png .",
+ "raw": {
+  "bytes": 1924855,
+  "sha256": "ae73238aaf7c58c6407fb8ba2e3d949367af910cc1e7a320004257364cb571e7"
+ },
+ "src": {
+  "bytes": 2073860,
+  "sha256": "b3702b363c79d95f55c1d0350cbc8b0c2df702eb9778ea687b345ebc91a5b22d"
+ },
+ "gico": {
+  "bytes": 156275,
+  "sha256": "a9b2e85174595628f929c345704fd4b8c9950c0471c6e7b12b7d65016443d822",
+  "file": "gico_snake_3d.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#354169",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "knight",
+ "name": "骑士巡游",
+ "enName": "Knights Tour",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a chess knight tour puzzle game about visiting every square once. Centred, filling about three quarters of the square, a five-by-five walnut chessboard with a carved wooden horse-head knight piece standing on the corner square, a glowing golden thread winding from square to square in L-shaped hops across the whole board, each visited square marked by a little star of light, and a faint dashed next hop leading to the last empty square. Background: royal-purple wash with soft heraldic scroll swirls. Palette: royal purple, walnut brown, honey gold, ivory, crimson, teal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the knight piece on a chessboard crossed by a golden path. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename knight.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/knight/knight.png .",
+ "raw": {
+  "bytes": 2968609,
+  "sha256": "a09f56de78936d1d1abcde1f9daed653b1c03f24378cf956bf0d0067e6b40fee"
+ },
+ "src": {
+  "bytes": 2141029,
+  "sha256": "7f39cfd4307f7d350c94f7a29ac5b4f1161378b9f2729a7e9d97518ec9b5032f"
+ },
+ "gico": {
+  "bytes": 158197,
+  "sha256": "7c19203e7389e2e6d11fdd183d5073fba8689b933e3e3db67d5b0f6cab053ded",
+  "file": "gico_knight.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#5B333D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

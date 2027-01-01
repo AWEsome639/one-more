@@ -1,0 +1,28 @@
+{
+ "id": "one_more_run",
+ "name": "再来一局",
+ "enName": "One More Run",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an endless multi-challenge marathon run game (One More Run). Centred, filling about three quarters of the square, a twisting coral ribbon-like running track spiraling upward through glowing checkpoint beads marked with tiny pictograms of a bullseye, three dots and a plus spark, a plump crimson shield and a round golden stopwatch floating alongside, a tiny teal bean-shaped runner with a fluttering scarf dashing up the track. Background: dusk lavender-orange wash with deep navy corners. Palette: coral orange, teal, honey gold, crimson, lavender, navy blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a curving race track with glowing checkpoints and a shield. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename one_more_run.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/one_more_run/one_more_run.png .",
+ "raw": {
+  "bytes": 1987459,
+  "sha256": "21ceab9ee2b84ff860dc376607667009f24af6cfe93a3ff7a98d4304ba8b4193"
+ },
+ "src": {
+  "bytes": 1894452,
+  "sha256": "0a9ddf9448c48c640d65261534cee763269092f2306bcb5424e1cdfc83cfad77"
+ },
+ "gico": {
+  "bytes": 144895,
+  "sha256": "448cdb60806f2d902b1a6380a051d422aab9d8991f0e8f0ce2a054a04c8e7aa4",
+  "file": "gico_one_more_run.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B38281",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

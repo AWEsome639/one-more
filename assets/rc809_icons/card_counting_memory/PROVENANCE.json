@@ -1,0 +1,28 @@
+{
+ "id": "card_counting_memory",
+ "name": "数牌记忆",
+ "enName": "Card Counting Memory",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about counting and remembering cards (Card Counting Memory). Centred, filling about three quarters of the square, a fanned spread of blank-faced playing cards showing only simple red heart, navy spade and gold diamond pips, with a neat stack of patterned card backs behind them and a small string of golden tally beads beside the fan, one card lifting up with a soft glow as if being recalled. Background: deep teal felt wash with warm green corners. Palette: card red, navy blue, cream, warm gold, teal green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the fanned cards with pips and tally beads. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename card_counting_memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/card_counting_memory/card_counting_memory.png .",
+ "raw": {
+  "bytes": 2829082,
+  "sha256": "579b8e4fcb82cba86d3ec97f6cf6a611eeea6821ea56c30b665bded68d520d23"
+ },
+ "src": {
+  "bytes": 2055953,
+  "sha256": "ad30c104a45b45b00e458e908995a2aeb64e17f8f229c6a85649321bdc4dc18f"
+ },
+ "gico": {
+  "bytes": 152909,
+  "sha256": "7b592d966b4129385396d93b02cfdd032a7000e47906012da080610d46c3dc5b",
+  "file": "gico_card_counting_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#506F6A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

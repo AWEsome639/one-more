@@ -1,0 +1,28 @@
+{
+ "id": "minesweeper",
+ "name": "扫雷",
+ "enName": "Minesweeper",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a mine-deduction grid puzzle (Minesweeper). Centred, filling about three quarters of the square, a corner of a pale blue-grey grid of raised square tiles with several opened cream tiles, three round navy cartoon mines with tiny brass caps nestled in the opened patch, two cherry-red pennant flags planted on nearby tiles, a small golden danger-glow spark beside one flag. Background: steel-blue wash with sunny yellow corners. Palette: steel blue, cream, cherry red, navy, honey gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: red pennant flags on a grid beside round cartoon mines. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename minesweeper.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/minesweeper/minesweeper.png .",
+ "raw": {
+  "bytes": 2890351,
+  "sha256": "aec445c9b60df7edc707ec166cb31b5d268a03582bb554ee108202244345c517"
+ },
+ "src": {
+  "bytes": 1929601,
+  "sha256": "0ae5bc48e5c4b00c380b65e63c9c86340f8d4b2e1403f65e720bc7048b8c49e8"
+ },
+ "gico": {
+  "bytes": 152970,
+  "sha256": "d9d2c30953cc58dae780f9451bdc4a754e36af508aaa9019b7a42fdeff6468e8",
+  "file": "gico_minesweeper.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#98A2A9",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

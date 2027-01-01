@@ -1,0 +1,28 @@
+{
+ "id": "pythagorean_triple_builder",
+ "name": "勾股数",
+ "enName": "Pythagorean Triple Builder",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a geometry puzzle about building Pythagorean triples (Pythagorean Triple Builder). Centred, filling about three quarters of the square, a sturdy wooden right triangle with three colorful square tiled mosaics attached to its three sides, small glowing blocks and glowing bead counters floating around the squares as if being fitted into place, a brass set-square and a little measuring tape curled at the base, golden sparkles at the right-angle corner. Background: blueprint-blue wash with faint grid corners. Palette: blueprint blue, wood tan, brick red, cream white, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the right triangle with squares on its sides. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename pythagorean_triple_builder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/pythagorean_triple_builder/pythagorean_triple_builder.png .",
+ "raw": {
+  "bytes": 3065293,
+  "sha256": "73158c13e7f99bdb8a141d580f19624a712c83715fa526954cca2e5023e2b26f"
+ },
+ "src": {
+  "bytes": 2192624,
+  "sha256": "b703e24a1a202145b1b1603678b48493ae2ad5a5d3508c7714b412cbf6aa518b"
+ },
+ "gico": {
+  "bytes": 162733,
+  "sha256": "04c54f30b9a48eb370d18fa7eded68af3c0c079b54a67185220fe7febf4364a2",
+  "file": "gico_pythagorean_triple_builder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#556983",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

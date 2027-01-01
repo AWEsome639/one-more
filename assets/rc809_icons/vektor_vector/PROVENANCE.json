@@ -1,0 +1,28 @@
+{
+ "id": "vektor_vector",
+ "name": "向量运算",
+ "enName": "Vektor Vector",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a vector arithmetic game about adding and subtracting arrows (Vektor Vector). Centred, filling about three quarters of the square, three bold glossy arrows in turquoise, vermilion and sand joined head-to-tail to form a neat triangle, a glowing golden plus-shaped spark at the joint and a soft dotted arc showing the combined arrow, small floating vector beads and a tiny abacus frame tucked in the corner. Background: lagoon-turquoise wash with pale sand corners. Palette: turquoise, vermilion red, sand yellow, white, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the three connected arrows forming a triangle. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename vektor_vector.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/vektor_vector/vektor_vector.png .",
+ "raw": {
+  "bytes": 2841012,
+  "sha256": "ca630a9621ce0e08f65041a5020c825678c5bb2b5dd85e41fe5ea3ecb533e15e"
+ },
+ "src": {
+  "bytes": 1952262,
+  "sha256": "95df6102674a70040bac0dd865ce6750124b9091f3d3f8ea1c42743b1c236c24"
+ },
+ "gico": {
+  "bytes": 142121,
+  "sha256": "a0fd4a657aca2540037f42bce270f9ef35e8380cc949c60a20bc8658a567194b",
+  "file": "gico_vektor_vector.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A7C2B5",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

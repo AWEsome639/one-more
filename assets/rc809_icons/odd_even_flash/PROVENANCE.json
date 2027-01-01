@@ -1,0 +1,28 @@
+{
+ "id": "odd_even_flash",
+ "name": "奇偶闪现",
+ "enName": "Odd Even Flash",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a quick-flash maths game where you decide whether a flashed value is odd or even (Odd Even Flash). Centred, filling about three quarters of the square, a bright golden lightning flash splitting into two hovering blank tokens, one stamped with a single glowing dot and the other with a neat pair of dots, one token sunrise-orange and the other moon-indigo, a comet tail of sparkles. Background: deep violet wash with electric-indigo corners. Palette: sunrise orange, moon indigo, gold, lilac, cream, hot pink; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a lightning flash with single-dot and pair-dot tokens. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename odd_even_flash.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/odd_even_flash/odd_even_flash.png .",
+ "raw": {
+  "bytes": 3006378,
+  "sha256": "a72e75d120e3548510af55a126c923dc7da6d354c040e5b3ff4ace887928b03f"
+ },
+ "src": {
+  "bytes": 2071876,
+  "sha256": "7f19eb4ca293337f47c60a4a694febc513779020606541b890eb3c6e15827278"
+ },
+ "gico": {
+  "bytes": 147289,
+  "sha256": "ed942338c4028288258b8ba254974e537d0d8baa7d6c7f53801e34f590280e44",
+  "file": "gico_odd_even_flash.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#5C325E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

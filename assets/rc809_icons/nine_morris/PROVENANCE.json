@@ -1,0 +1,28 @@
+{
+ "id": "nine_morris",
+ "name": "九子棋",
+ "enName": "Nine Men’s Morris",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a three-in-a-line capture board game (Nine Men's Morris). Centred, filling about three quarters of the square, a charming board of three nested rounded square rings linked by small lines with brass-ringed points, a row of three plump coral marbles glowing on a completed line, one charcoal marble lifting away with a tiny dust swirl, other coral and charcoal marbles resting on the points. Background: oatmeal-cream wash with rust-red corners. Palette: coral red, charcoal, biscuit tan, rust red, honey gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three nested squares with a glowing line of three marbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename nine_morris.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/nine_morris/nine_morris.png .",
+ "raw": {
+  "bytes": 3049879,
+  "sha256": "107dfd10dd73b215ac29a9fe7d4805b22be371548ea5badaae7fa7eb48fafb97"
+ },
+ "src": {
+  "bytes": 1985505,
+  "sha256": "70da33b47a467a7cb37c826a51adb973d13035520b4ca393c4de453b31458933"
+ },
+ "gico": {
+  "bytes": 161975,
+  "sha256": "c92a83acfda57f83c46ce7b426923ffa8207af1f5e4ce46d9e0d3a3f2b137043",
+  "file": "gico_nine_morris.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B5957C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

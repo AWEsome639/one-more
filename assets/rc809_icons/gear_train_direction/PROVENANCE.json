@@ -1,0 +1,28 @@
+{
+ "id": "gear_train_direction",
+ "name": "齿轮组",
+ "enName": "Gear Train Direction",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a puzzle game tracing the direction of a whole gear train (Gear Train Direction). Centred, filling about three quarters of the square, four gears of different sizes lined up in a winding train, linked alternately by touching teeth and a green leather belt, in jade, copper, indigo and cream; the final gear glows bright with a curved golden direction arrow, while little motion sparkles hop along the chain. Background: mint-teal workshop wash with pale cream corners. Palette: jade green, copper, indigo, warm cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four linked gears in a row with a glowing final gear. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename gear_train_direction.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/gear_train_direction/gear_train_direction.png .",
+ "raw": {
+  "bytes": 2984377,
+  "sha256": "7226d31d51a3828db4c22f57697feb6ee1014ed8399c954a2cf2b3f1cb033228"
+ },
+ "src": {
+  "bytes": 2112663,
+  "sha256": "0f4ff1ac097fe80aba4243f6a7d4401449ecac5f29267e36756056bbdc03962a"
+ },
+ "gico": {
+  "bytes": 163255,
+  "sha256": "662c67609c284d832b7278bd191c14d5cc8900e3ae08dae54f8c87916d03ad13",
+  "file": "gico_gear_train_direction.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A9B09A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

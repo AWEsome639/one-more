@@ -1,0 +1,28 @@
+{
+ "id": "kakuro",
+ "name": "数谜",
+ "enName": "Kakuro",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a cross-sum number-grid puzzle (Kakuro). Centred, filling about three quarters of the square, a crossword-like lattice of pale cream blank cells and dark slate clue cells with slanted split corners, neatly interlocked like a little stone bridge, with one diagonal run of cells glowing honey gold; a tiny brass abacus charm and a sharpened pencil with a curled shaving rest beside the grid. Background: pale parchment wash. Palette: slate blue, cream, honey amber, brick red, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a crossword grid of cream cells and dark slanted clues. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename kakuro.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/kakuro/kakuro.png .",
+ "raw": {
+  "bytes": 2942843,
+  "sha256": "aaffb24ceb1a96b165a902366a2b4226281446d886c86c12da9dceb627856b58"
+ },
+ "src": {
+  "bytes": 2119810,
+  "sha256": "c93bfbd1bb92f9473b4498b94479415b3be9b08188609db0ac16c42a42787269"
+ },
+ "gico": {
+  "bytes": 161932,
+  "sha256": "07d8fd37b693c5e6e547a5d95425dde4587bf7b9d33b5eeb98a0e5c2f2de422b",
+  "file": "gico_kakuro.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BCA894",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "event_timeline_memory",
+ "name": "时间线记忆",
+ "enName": "Event Timeline Memory",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about remembering the order of events on a timeline (Event Timeline Memory). Centred, filling about three quarters of the square, a gently curved cream ribbon timeline pinned with four little picture cards in order: a golden sun, a green leaf, a white snowflake and a pink blossom, each pinned with a brass tack, a small hourglass resting beside the ribbon and a tiny golden arrow showing the direction of time, sparkles. Background: parchment scroll wash with warm rust corners. Palette: rust orange, teal, warm gold, cream, leaf green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the curved ribbon timeline with four picture pins. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename event_timeline_memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/event_timeline_memory/event_timeline_memory.png .",
+ "raw": {
+  "bytes": 1848050,
+  "sha256": "cce7e8aabf60f441ad1a017c8fac434e1e7fc49be8b3d30c77b8c08d495de400"
+ },
+ "src": {
+  "bytes": 2079411,
+  "sha256": "35cbacb5c00cf78881ca820c54078efde600affd091e7114ee80d2b3e6f4f4e0"
+ },
+ "gico": {
+  "bytes": 153025,
+  "sha256": "5b0efade83620f62a955e338a85e572d1911fa62bbe5e3a9c3dadaecf344bb42",
+  "file": "gico_event_timeline_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DCBC96",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

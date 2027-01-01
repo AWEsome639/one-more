@@ -1,0 +1,28 @@
+{
+ "id": "directions_recall",
+ "name": "方向回忆",
+ "enName": "Directions Recall",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game recalling a sequence of arrow directions (Directions Recall). Centred, filling about three quarters of the square, a fanned ribbon of chunky rounded arrow tiles in coral, teal, gold and plum, pointing up, right, down and left, streaming diagonally like a trail of directional chevrons; the last arrow fades into soft dotted outlines like a half-remembered step, with tiny sparkles marking the sequence. Background: plum-lilac dusk wash with soft pink corners. Palette: lilac purple, sunset orange, teal, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a fanned trail of colourful up-down-left-right arrows. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename directions_recall.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/directions_recall/directions_recall.png .",
+ "raw": {
+  "bytes": 2812002,
+  "sha256": "2db99897714ede9d1c33499103db45752434634101732d118c16f10854486bef"
+ },
+ "src": {
+  "bytes": 1915188,
+  "sha256": "e26eb8229416bdc1122ea864ffa5d34d6060562eb0d064780b7278cced883a6c"
+ },
+ "gico": {
+  "bytes": 135388,
+  "sha256": "facb926e6c80f0020c8bacf2e3473b11d4556741ba4b7b0c9bc2dfe496c6d240",
+  "file": "gico_directions_recall.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C49B9B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

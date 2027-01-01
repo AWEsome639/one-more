@@ -1,0 +1,28 @@
+{
+ "id": "hidato",
+ "name": "连数蛇",
+ "enName": "Hidato",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a path-filling logic puzzle about connecting every cell in one continuous chain from start to finish. Centred, filling about three quarters of the square, a five-by-five rounded wooden board whose cells are threaded by a single winding glowing golden ribbon path that snakes through all twenty-five cells from a tiny golden star at one corner to a small jeweled crown at the opposite corner, with a cheerful striped snake-like cord tracing along the path and a glowing bead on each cell. Background: fresh melon-green wash with soft leaf curl accents. Palette: melon green, golden yellow, coral red, cream, teal, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the square board with a winding golden path from star to crown. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename hidato.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/hidato/hidato.png .",
+ "raw": {
+  "bytes": 3161553,
+  "sha256": "43494c580159e62d3e6926f63af86dd80b14f878bff25d44ca388b3023b1ae82"
+ },
+ "src": {
+  "bytes": 2145400,
+  "sha256": "20450f292c6236dcf11a6dfec0e9ffd51bda8e1583599853513679349b753199"
+ },
+ "gico": {
+  "bytes": 157520,
+  "sha256": "7e84b5247968da02b582de46150b054f4be98d2132c720e947fe8642b8cea2fd",
+  "file": "gico_hidato.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A18956",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

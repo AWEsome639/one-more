@@ -1,0 +1,28 @@
+{
+ "id": "fibonacci_merge",
+ "name": "斐波那契合并",
+ "enName": "Fibonacci Merge",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a number puzzle about merging Fibonacci numbers (Fibonacci Merge). Centred, filling about three quarters of the square, two small pearly spiral shells curving toward each other and merging into one large golden nautilus spiral, a graceful golden-ratio swirl of tiny glowing dots trailing between them, little sea bubbles and soft wave glints around the base. Background: seafoam aqua wash with pale pearl corners. Palette: shell peach, sea green, pearl white, warm gold, soft coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the big golden spiral shell silhouette. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename fibonacci_merge.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/fibonacci_merge/fibonacci_merge.png .",
+ "raw": {
+  "bytes": 2863704,
+  "sha256": "3c91bea0cac92b0d46724d87148064915f1a5801c632961ada884c383b84b944"
+ },
+ "src": {
+  "bytes": 1932888,
+  "sha256": "4c458c318995ffc955df3c6ca377ae66c405cd63009271a26bef894cd12b838c"
+ },
+ "gico": {
+  "bytes": 150725,
+  "sha256": "f97690d0410c9b23b112105bc53540558da955640a903369735e70afed0ee456",
+  "file": "gico_fibonacci_merge.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B2CAC1",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

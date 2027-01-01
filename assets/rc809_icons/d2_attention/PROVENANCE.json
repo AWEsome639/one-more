@@ -1,0 +1,28 @@
+{
+ "id": "d2_attention",
+ "name": "d2 注意",
+ "enName": "d2 Attention",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a focused attention game about crossing out one target among many similar symbols (d2 Attention). Centred, filling about three quarters of the square, a dark green chalkboard slate with rows of tiny simple abstract shapes drawn in white chalk, each a little leaf or seed-like mark, one special double-dotted shape glowing coral and struck through with a bold red brushstroke, a tiny chalk stub and a round magnifier resting at the bottom edge. Background: chalkboard-green wash with dusty wood corners. Palette: chalk white, coral red, sunny yellow, chalkboard green, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the chalkboard rows with one red-crossed shape. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename d2_attention.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/d2_attention/d2_attention.png .",
+ "raw": {
+  "bytes": 2801692,
+  "sha256": "ce4db074e0bc16c653ff2fcb2ae0dcb3391ce529489de33c39ec04fd96a4deab"
+ },
+ "src": {
+  "bytes": 2056406,
+  "sha256": "657a84fbc553cdbb4ca1d11599ffc2700007d2d50013c107cf9b55525e545243"
+ },
+ "gico": {
+  "bytes": 156510,
+  "sha256": "30fd8e12a57af704f414f0321e5d785bdbd3cffc8ceb7ceec6b149076e37613a",
+  "file": "gico_d2_attention.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#989478",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

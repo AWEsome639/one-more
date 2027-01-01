@@ -1,0 +1,28 @@
+{
+ "id": "reflex_tap",
+ "name": "反应点击",
+ "enName": "Reflex Tap",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a reaction-time game where you tap the instant a dot lights up (Reflex Tap). Centred, filling about three quarters of the square, a plump glowing tangerine button-dot bursting with concentric tap ripples, a bold sunshine-yellow lightning bolt cracking across it and tiny starburst sparks flying outward. Background: electric-teal wash with deep navy corners. Palette: tangerine, sunshine yellow, electric teal, navy, white, hot coral; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing target dot struck by lightning. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename reflex_tap.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/reflex_tap/reflex_tap.png .",
+ "raw": {
+  "bytes": 2980649,
+  "sha256": "c2aa9c11beb6a1d21f2cb07e70f3570c7c65ec527c883aefd371e2b4218394b6"
+ },
+ "src": {
+  "bytes": 2075584,
+  "sha256": "9e4b342d5a91961f0a8875d33811da82c30813f9fec44345d2be043f6646cf43"
+ },
+ "gico": {
+  "bytes": 147621,
+  "sha256": "3492c160e1afdd9bc9005fd72c7db3dc8ef25d0fce7e6608370584416f120955",
+  "file": "gico_reflex_tap.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#668083",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

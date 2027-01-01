@@ -1,0 +1,28 @@
+{
+ "id": "binomial_match",
+ "name": "二项式配对",
+ "enName": "Binomial Match",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a binomial matching math puzzle game (Binomial Match). Centred, filling about three quarters of the square, two chunky jigsaw-like halves of a glowing golden medallion floating toward each other, a coral half carrying a tiny pyramid stack of golden beads and a teal half carrying a matching cluster of beads, with a burst of warm light where they are about to click; small star sparkles and curved trail lines surround them. Background: soft coral-peach wash. Palette: coral, teal, warm gold, cream, peach; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two glowing puzzle halves forming a gold medallion. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename binomial_match.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/binomial_match/binomial_match.png .",
+ "raw": {
+  "bytes": 2714725,
+  "sha256": "e0d85344bab5300c2fbae39da7d823dd02be6222a588adcea7dbd580daabb025"
+ },
+ "src": {
+  "bytes": 1933429,
+  "sha256": "9878b88656a3cb0d5710a702a90ceda95545fbeeb6ba9649fb0bab1d6b5922dd"
+ },
+ "gico": {
+  "bytes": 136325,
+  "sha256": "af796f040430d90d0dbe30b75ef9e720c9f7755ae34147cc299664cf855d89a2",
+  "file": "gico_binomial_match.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#F2AB8F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

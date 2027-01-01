@@ -1,0 +1,28 @@
+{
+ "id": "running_memory_span",
+ "name": "记忆广度",
+ "enName": "Running Memory Span",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a running memory game that tracks a stream of values and recalls only the last few in order (Running Memory Span). Centred, filling about three quarters of the square, a streaming ribbon of small blank tiles dotted like domino pips sweeping in a breezy curve from left to right, the final three tiles caught and glowing inside a golden lasso loop, with tiny motion trails behind. Background: bright sky-blue wash with breezy white streaks. Palette: sky blue, saffron, leaf green, white, coral, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a ribbon of tiles with three caught in a loop. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename running_memory_span.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/running_memory_span/running_memory_span.png .",
+ "raw": {
+  "bytes": 2842471,
+  "sha256": "87efbb001a24afb589b122e68e5e5d1f794c21070063f5122817ce10791872c6"
+ },
+ "src": {
+  "bytes": 2021381,
+  "sha256": "95cc2e1ddfc44325a4dab3eb44c240fef617d5bec7bfc7aa8fcc86f161f52ede"
+ },
+ "gico": {
+  "bytes": 148422,
+  "sha256": "de695dad2fd3786f7731d74b1e2600566e238b99026d9dc6f5d93333c011029e",
+  "file": "gico_running_memory_span.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B2CBCC",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

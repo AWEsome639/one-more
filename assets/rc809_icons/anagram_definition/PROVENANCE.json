@@ -1,0 +1,28 @@
+{
+ "id": "anagram_definition",
+ "name": "字谜定义",
+ "enName": "Anagram Definition",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word puzzle that scrambles tiles and asks you to rebuild the word from its clue (Anagram Definition). Centred, filling about three quarters of the square, a swirl of small blank wooden tiles each stamped with an abstract squiggle tumbling through the air and lining up into one neat row beside a rolled parchment scroll bearing a little picture clue, only pure decorative marks, never readable letters. Background: honey-amber wash with sunny cream flares. Palette: honey amber, turquoise, tomato red, cream, walnut, violet; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: tumbling tiles lining into a row by a scroll. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename anagram_definition.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/anagram_definition/anagram_definition.png .",
+ "raw": {
+  "bytes": 2983049,
+  "sha256": "f79a7f4c3776bba80397b11ca7c5f0db481455b317e29b308bd34200f4c54ba8"
+ },
+ "src": {
+  "bytes": 2059574,
+  "sha256": "1e578978b1a2998009206c5b416d61bf3f2c8d9de880e2b4f1636a32ae1637d1"
+ },
+ "gico": {
+  "bytes": 154688,
+  "sha256": "272e848f2caccd617a62d30865c421408c61fc19c51d72985ae7cedb83d8b997",
+  "file": "gico_anagram_definition.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#DAA873",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "magnets",
+ "name": "磁铁",
+ "enName": "Magnets",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a red-and-blue magnet pairing logic puzzle (Magnets). Centred, filling about three quarters of the square, two chunky horseshoe magnets snapping toward each other with a bright spark between their silver tips, one glossy crimson with a coral band and one cobalt blue with a cream band, surrounded by a few small round red and blue dot discs on a soft grid; tiny white lightning glints and a soft golden halo mark the attraction. Background: pale lemon-cream wash. Palette: crimson red, cobalt blue, silver, cream, sunny yellow; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two colorful horseshoe magnets snapping together. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename magnets.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/magnets/magnets.png .",
+ "raw": {
+  "bytes": 1751308,
+  "sha256": "4a78b8207a7c3ee3e6f2112af4b226bc7bc07fad9d69b37d79c9bf863fcc0548"
+ },
+ "src": {
+  "bytes": 1992591,
+  "sha256": "10412a46f83333b0ba070471b1abd34852e1a433e185be3486f79e9bab3d7afd"
+ },
+ "gico": {
+  "bytes": 142182,
+  "sha256": "64ebebd5124adbfebea302e636b55bbb1b9d1f02a2e898a27de60f4324747426",
+  "file": "gico_magnets.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E3CCA8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

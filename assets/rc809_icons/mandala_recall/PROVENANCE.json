@@ -1,0 +1,28 @@
+{
+ "id": "mandala_recall",
+ "name": "曼陀罗回忆",
+ "enName": "Mandala Recall",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a visual memory game about recalling which coloured cells of a mandala lit up (Mandala Recall). Centred, filling about three quarters of the square, a round lotus mandala wheel built from stained-glass petal cells, five petals glowing bright saffron, teal and rose while the rest sit dim and frosted, delicate golden filigree rings and tiny sparkle motes drifting off the lit petals. Background: warm blush-pink wash with soft cream corners. Palette: saffron, marigold, rose magenta, peacock teal, frosted cream, deep plum; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the glowing mandala flower wheel. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename mandala_recall.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/mandala_recall/mandala_recall.png .",
+ "raw": {
+  "bytes": 2921017,
+  "sha256": "06d3c09d00246c6f87b6b629b3188cd569cfd869de6ef86aeb4cc40ba3ca8e1d"
+ },
+ "src": {
+  "bytes": 2069070,
+  "sha256": "95e5f7fdd3fdc44f5f493ba34ba6a12da1b4940c96d038eb95763386c067f382"
+ },
+ "gico": {
+  "bytes": 152690,
+  "sha256": "0f6c3f4a701566a52cb2353ea01cfb677c30b990218baab2d404eb29f013befd",
+  "file": "gico_mandala_recall.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C99F98",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

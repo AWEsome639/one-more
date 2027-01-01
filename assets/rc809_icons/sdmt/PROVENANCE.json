@@ -1,0 +1,28 @@
+{
+ "id": "sdmt",
+ "name": "符号数字转换",
+ "enName": "Sdmt",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a processing-speed game that converts abstract symbols into their paired values using a key (Symbol Digit Conversion). Centred, filling about three quarters of the square, a little wooden conversion board with two rows of pegs, abstract squiggle shapes along the top paired with dot-cluster tokens below, and a chunky pencil pointing from a loose glyph tile into the row, a small honey-gold hourglass beside it. Background: pale butter-cream wash with slate-blue corners. Palette: butter cream, slate blue, tomato red, mustard, teal, wood brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a matching board of glyphs and dot tokens. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename sdmt.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/sdmt/sdmt.png .",
+ "raw": {
+  "bytes": 2808064,
+  "sha256": "d34d6a1f01232e6c1560590baea15c470f6c39c1e970c2ae7e529f6407ee2d3f"
+ },
+ "src": {
+  "bytes": 2004366,
+  "sha256": "bff4176aee219303d55a0b39ae79fca6109f03750d8242494babc56bb9eaa2ee"
+ },
+ "gico": {
+  "bytes": 149203,
+  "sha256": "23e465c9e2bb66f07527c1bdc3f23d81b4df5da35ba7d0ccb2f53d56a336c3cb",
+  "file": "gico_sdmt.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D6C0A8",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "cognate_catch",
+ "name": "同源词",
+ "enName": "Cognate Catch",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an etymology quiz that decides whether two words share an ancient root (Cognate Catch). Centred, filling about three quarters of the square, two small glowing scrolls drifting on separate blue streams that flow together around the trunk of an ancient gnarled olive tree, its roots braiding into one beneath them, a golden thread tying the two scrolls. Background: olive-grove wash with river-blue streaks. Palette: olive green, river blue, ancient gold, parchment cream, terracotta, bark brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two streams merging at an old tree's roots. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename cognate_catch.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/cognate_catch/cognate_catch.png .",
+ "raw": {
+  "bytes": 2930601,
+  "sha256": "21e90032cb59fa0f7fd29f2891b49cd938a3f8a3c54371516562b8b4d06e54b6"
+ },
+ "src": {
+  "bytes": 2213560,
+  "sha256": "93f7d1aca34e409c18423a813634f9653102c792cb4b34fc31c4a4142da94bff"
+ },
+ "gico": {
+  "bytes": 169779,
+  "sha256": "1843e6d9c422912aec8509c42385e18c3176f211f57471ae51f4d660f8bb3e75",
+  "file": "gico_cognate_catch.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A0A296",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

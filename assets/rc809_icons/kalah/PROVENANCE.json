@@ -1,0 +1,28 @@
+{
+ "id": "kalah",
+ "name": "卡拉哈",
+ "enName": "Kalah",
+ "category": "BOARD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a traditional sowing board game about moving seeds around pits and collecting a harvest. Centred, filling about three quarters of the square, a carved wooden mancala board with two rows of round hollow pits and two larger oval store bowls at the ends, glossy ruby, gold and jade seeds being sown in a sparkling arc from one pit to the next, and both big end bowls brimming with mixed seeds. Background: terracotta sunset wash with soft acacia silhouettes. Palette: terracotta, savanna gold, ruby, jade, dark walnut, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the carved board of pits and two full store bowls. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename kalah.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/kalah/kalah.png .",
+ "raw": {
+  "bytes": 2959245,
+  "sha256": "d5f23e9d76f12c2fb75024e03515d5322675a3fd41b5ad7a3bf40342a63053db"
+ },
+ "src": {
+  "bytes": 2048834,
+  "sha256": "b278266631e95ee18b387209b228a8012fa7f04a8478a07b2bfe847e127882ed"
+ },
+ "gico": {
+  "bytes": 154791,
+  "sha256": "ef1948bbf1c2d9de61e9d8f93c76e113097277f0d2f81a56a1f1a449de18efe5",
+  "file": "gico_kalah.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B06C43",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

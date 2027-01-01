@@ -1,0 +1,28 @@
+{
+ "id": "orbit_tap",
+ "name": "轨道点击",
+ "enName": "Orbit Tap",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a quick-tap reaction game hitting a target hopping around an orbit (Orbit Tap). Centred, filling about three quarters of the square, a glowing ring orbit in space dotted with twelve small golden points, with a tiny chunky satellite carrying round solar panels hopping to one glowing cyan point; a ripple of tap sparkles blooms on the target while a soft curved comet trail follows the orbit. Background: deep starry-navy wash with violet nebula corners. Palette: starry navy, glowing cyan, orange, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a satellite on a glowing ring orbit with a tap ripple. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename orbit_tap.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/orbit_tap/orbit_tap.png .",
+ "raw": {
+  "bytes": 2929943,
+  "sha256": "0a991ba7ea3639b2dc9a4999c42e8cdfb17509e3b33dcccef946db8e0f238195"
+ },
+ "src": {
+  "bytes": 2085249,
+  "sha256": "a40150e8d73d652d6828eb01954b276283911af47e79f377c590a124f0e7a883"
+ },
+ "gico": {
+  "bytes": 147592,
+  "sha256": "0dfbdd48d35f77a9e64db55509a150b0eb0c76ae628ac844d122d75efaf52cd5",
+  "file": "gico_orbit_tap.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#45475C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

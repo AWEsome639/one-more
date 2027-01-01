@@ -1,0 +1,28 @@
+{
+ "id": "graph_coordinate_plot",
+ "name": "坐标绘图",
+ "enName": "Graph Coordinate Plot",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a plotting puzzle game lighting grid coordinates in order (Graph Coordinate Plot). Centred, filling about three quarters of the square, a five-by-five dark chalkboard grid with glowing cyan intersections, where a line of bright golden dots connected by a luminous thread traces out a diamond shape; the last dot sparkles as a tiny chalk pencil touches it, with faint star glints at the plotted corners. Background: deep chalkboard-blue wash with soft indigo corners. Palette: chalkboard blue, glowing cyan, magenta, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: glowing dots joining into a diamond on a blue grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename graph_coordinate_plot.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/graph_coordinate_plot/graph_coordinate_plot.png .",
+ "raw": {
+  "bytes": 1843954,
+  "sha256": "50e2f6cb49b23f00d4381fcd97acbaccb58c87ddc0e73fa6ae5e2926cb75c64d"
+ },
+ "src": {
+  "bytes": 2058625,
+  "sha256": "80b689b37aa5a7ff53515c97ba0d9e12a7317194daee8177037617999fc2edf3"
+ },
+ "gico": {
+  "bytes": 144647,
+  "sha256": "94bd1a7b54dd889bc11ff40f33dfe5cf5ee223018aef8a63a5d0cfe78e56cc28",
+  "file": "gico_graph_coordinate_plot.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#3F4555",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "go_fish",
+ "name": "钓鱼",
+ "enName": "Go Fish",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic card game about asking opponents for matching cards to collect sets of four. Centred, filling about three quarters of the square, four matching cream cards fanned proudly in a neat row, each bearing the same plump orange fish emblem, while a curved brass fishing hook on a silvery line loops around the fan and dangles a matching fish-shaped card with a little splash of water droplets and bubbles. Background: ocean-turquoise wash with rising bubbles and soft waves. Palette: ocean turquoise, coral orange, cream, brass gold, seafoam, navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four fish cards fanned with a curved fishing hook. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename go_fish.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/go_fish/go_fish.png .",
+ "raw": {
+  "bytes": 2968188,
+  "sha256": "37b8775ab49f53cfc68d5f8f7b87a569c2c0c7ee7eff95f20a57178078561268"
+ },
+ "src": {
+  "bytes": 2136081,
+  "sha256": "747a5a1f68eeffb87776a7e5d9e5471a7d3151a43593e6f7c2d73328a84f7222"
+ },
+ "gico": {
+  "bytes": 162111,
+  "sha256": "e3f782ab15c86fd0178261a5bd0cfafb5c975a87fcd57cf776990d514a2ee36e",
+  "file": "gico_go_fish.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#809D9D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

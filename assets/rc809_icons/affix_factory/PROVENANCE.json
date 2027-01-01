@@ -1,0 +1,28 @@
+{
+ "id": "affix_factory",
+ "name": "词缀工厂",
+ "enName": "Affix Factory",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-building puzzle where affix blocks snap onto a root block to make a new word (Affix Factory). Centred, filling about three quarters of the square, a cosy toy factory with wooden gears and a brass lever, two chunky wooden blocks, a big root block and a smaller affix block, clicking together like puzzle pieces on a short conveyor belt and catching a warm spark of light, only abstract carved squiggles on the blocks, never readable letters, with little puffs of peppermint steam. Background: peppermint-teal wash with copper pipe glints. Palette: peppermint teal, brick orange, brass, cream wood, raspberry, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two puzzle blocks clicking together in a toy factory. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename affix_factory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/affix_factory/affix_factory.png .",
+ "raw": {
+  "bytes": 3138966,
+  "sha256": "c522b68a4689b50baeb4076c2e820abfda17dcac3b5333209f883fa1ae481842"
+ },
+ "src": {
+  "bytes": 2124407,
+  "sha256": "f87c5877ba2d18b8cb140f8915759bc7229a6e470ee5b0381a6fbb1b4d2e8fc0"
+ },
+ "gico": {
+  "bytes": 163899,
+  "sha256": "0f6d7c5c76dbe0568cc2c156940fdbd9e9e5ed88113fd661bdc8cb45ae48b531",
+  "file": "gico_affix_factory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9C8D78",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "shutbox",
+ "name": "关盒",
+ "enName": "Shut the Box",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a dice tabletop game about covering hinged tiles to shut a wooden box. Centred, filling about three quarters of the square, an open wooden frame box with a row of small hinged wooden flaps, some flipped down showing dark recesses and some standing raised with only carved dot patterns, two ivory dice with round pips rolling out onto the table in front, and a tiny brass hand bell resting beside the box. Background: cozy warm-oak wash with amber lamplight. Palette: warm oak, amber, ivory, brass, bottle green, brick red; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the open wooden box with hinged flaps and two dice. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename shutbox.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/shutbox/shutbox.png .",
+ "raw": {
+  "bytes": 1927842,
+  "sha256": "86aee432f4cf8fc6f1fdb3f5cb8b5c187f25b25e30f90aeebebff0471ce8c55c"
+ },
+ "src": {
+  "bytes": 2157550,
+  "sha256": "f4aabe3e8064adea3c29f7904f30dabd9dfcc42e22eb5693622dc56c7f2e1a0c"
+ },
+ "gico": {
+  "bytes": 160010,
+  "sha256": "981c311dcb13c8066cea80e09366236fde992e07a1a81507b98d88697947e663",
+  "file": "gico_shutbox.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9B714B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

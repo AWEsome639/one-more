@@ -1,0 +1,28 @@
+{
+ "id": "digit_swap_eq",
+ "name": "数字换位",
+ "enName": "Digit Swap Eq",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a swap-the-digits equation puzzle game (Digit Swap Eq). Centred, filling about three quarters of the square, a row of five plump candy-colored pebbles marked with simple dot pips, while a coral pebble and a teal pebble arc high overhead along two crossed golden arrows as they swap places; below them two glowing golden bars slide into a level balanced line, with mint sparkles popping around the swap. Background: soft violet-mint wash. Palette: coral, teal, violet, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: two dotted pebbles swapping along crossed golden arrows. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename digit_swap_eq.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/digit_swap_eq/digit_swap_eq.png .",
+ "raw": {
+  "bytes": 1677420,
+  "sha256": "95d44bd4cbda6d274ca5c358d793e069a7993aa3f66141551adaf10341b14e65"
+ },
+ "src": {
+  "bytes": 1898772,
+  "sha256": "c2d9ec744d16514dd887e333cc2c4021af86b07f07caba6ec786d1d829e59746"
+ },
+ "gico": {
+  "bytes": 134855,
+  "sha256": "0244962a7ee3c50541ef5236a12e4edd883253180fff3fdd2cbf840115960d87",
+  "file": "gico_digit_swap_eq.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D1C3C3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

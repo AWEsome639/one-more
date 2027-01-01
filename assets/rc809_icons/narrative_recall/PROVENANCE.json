@@ -1,0 +1,28 @@
+{
+ "id": "narrative_recall",
+ "name": "故事回忆",
+ "enName": "Narrative Recall",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a story-memory game that asks questions about a short tale you just read (Narrative Recall). Centred, filling about three quarters of the square, an open storybook with tiny painted scene cameos on its pages, a green hill, a crescent moon and a little red house, three plump blank speech bubbles floating above holding simple picture icons, a satin ribbon bookmark. Background: honey-cream wash with warm butter light. Palette: honey gold, coral, leaf green, cream, sepia ink, sky blue; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the open storybook and three floating bubbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename narrative_recall.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/narrative_recall/narrative_recall.png .",
+ "raw": {
+  "bytes": 2855110,
+  "sha256": "dc765f2e4937cf2dc02b5f328b028af0edbcca9e631aa7f77572371db86684c7"
+ },
+ "src": {
+  "bytes": 2007328,
+  "sha256": "47dd3a2ee52b86ca129e5772f1e423f672bd333afea5342cea8d65b1a38fa1d7"
+ },
+ "gico": {
+  "bytes": 151175,
+  "sha256": "55444949df93b4026947533fa8bbc4879d5c53b07c6c140bc5b23b5a9b955db4",
+  "file": "gico_narrative_recall.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CBB287",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

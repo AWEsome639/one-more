@@ -1,0 +1,28 @@
+{
+ "id": "memory_palace",
+ "name": "记忆宫殿",
+ "enName": "Memory Palace",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory-palace game that hides three objects in nine floor cells (Memory Palace). Centred, filling about three quarters of the square, a miniature storybook palace pavilion with a little dome and six cream columns standing over a nine-cell stone floor, a brass key, a glowing lantern and a red book resting in three cells, tiny golden footsteps leading up the steps. Background: dusty-lilac twilight wash with warm torchlight. Palette: sandstone cream, dusty lilac, brass gold, lantern orange, deep umber, ruby red; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the columned pavilion with three treasures. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename memory_palace.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/memory_palace/memory_palace.png .",
+ "raw": {
+  "bytes": 3026460,
+  "sha256": "830e863ea6ede2559b94bca5bbdf6dc00992716883c372965ba2b294d34f4cf1"
+ },
+ "src": {
+  "bytes": 2120376,
+  "sha256": "d5c4f5d98e51573ab4681a2d3812d68e044ab4cde669672b567d9005737f6a01"
+ },
+ "gico": {
+  "bytes": 160688,
+  "sha256": "295325e1dd7a997801f0e720337e6f25254556217141856030165bcc53cd97f2",
+  "file": "gico_memory_palace.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9E857E",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

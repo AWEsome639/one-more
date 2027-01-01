@@ -1,0 +1,28 @@
+{
+ "id": "countdown_math",
+ "name": "倒计时数学",
+ "enName": "Countdown Math",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a countdown arithmetic puzzle game (Countdown Math). Centred, filling about three quarters of the square, a large antique glass hourglass with warm golden sand trickling down, tiny cross-shaped and triangle-shaped amber sparkles falling with the grains, a round brass stopwatch leaning against its wooden base, and a few floating glowing beads around the top; soft dust motes glitter in the light. Background: burnt orange-teal wash. Palette: amber, teal, brass, cream, vermilion; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a big hourglass with falling golden shapes and a stopwatch. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename countdown_math.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/countdown_math/countdown_math.png .",
+ "raw": {
+  "bytes": 3133527,
+  "sha256": "35520f53f1b537f6cb95a3dfd4d52b2d5653567ee934b2860fe5ce9dd5e45b06"
+ },
+ "src": {
+  "bytes": 2116434,
+  "sha256": "69c4e11e0267d129b7827d2b9fa3881bbfe763488597fbf6244e38bece9f2f65"
+ },
+ "gico": {
+  "bytes": 154212,
+  "sha256": "05f3eb254773cfa31e22bb8632a9d517e0d711337fe3899ac7a4654b9120a008",
+  "file": "gico_countdown_math.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#A87F60",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

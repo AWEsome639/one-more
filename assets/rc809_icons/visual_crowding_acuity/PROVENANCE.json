@@ -1,0 +1,28 @@
+{
+ "id": "visual_crowding_acuity",
+ "name": "拥挤视力",
+ "enName": "Visual Crowding Acuity",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a messy-vision challenge where you identify the central shape while neighbours crowd in closer (Visual Crowding Acuity). Centred, filling about three quarters of the square, a single crisp coral star at the centre, hemmed in tightly by a dense ring of tumbling jade-green pebbles and soft teal leaf shapes pressing nearer and nearer, a small magnifying glass hovering nearby. Background: misty celadon wash with pale fog swirls. Palette: celadon, jade green, coral, cream, teal, mustard; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: one coral star squeezed among green pebbles. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename visual_crowding_acuity.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/visual_crowding_acuity/visual_crowding_acuity.png .",
+ "raw": {
+  "bytes": 2816752,
+  "sha256": "4d75b1e123169d816d7c9ad5300b0d2996f101b4c502a2916551f61c89ab449d"
+ },
+ "src": {
+  "bytes": 1963298,
+  "sha256": "b3ea8a2f2fb60ad636e03d3f5cc72188391f468802213c95c04fe62be9f3e847"
+ },
+ "gico": {
+  "bytes": 153547,
+  "sha256": "55e667a2738a6bd905e534e12d4930f5c65f04d6c1e55ee6144f35aa6ad91a7d",
+  "file": "gico_visual_crowding_acuity.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C5C6BA",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

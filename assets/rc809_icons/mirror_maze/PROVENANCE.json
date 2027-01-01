@@ -1,0 +1,28 @@
+{
+ "id": "mirror_maze",
+ "name": "镜像迷宫",
+ "enName": "Mirror Maze",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a maze navigation game in a mirrored world where left and right are swapped (Mirror Maze). Centred, filling about three quarters of the square, a square maze split down the middle by a shimmering silver mirror line, the left half glowing cyan and the right half a mirrored copy in magenta, with a little golden ball at the entrance and a bright star flag at the exit; arrows on both sides point in opposite directions. Background: deep indigo-violet wash with dark plum corners. Palette: cyan, magenta, silver, indigo, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a two-coloured mirrored maze split by a silver line. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename mirror_maze.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/mirror_maze/mirror_maze.png .",
+ "raw": {
+  "bytes": 2019117,
+  "sha256": "e1dbbc00066ae80553c2f76f5a28c2f3f8e2d3315041c8e2238a77d3aca39edc"
+ },
+ "src": {
+  "bytes": 2047404,
+  "sha256": "261284dda386b344d9991a1e41ba06e80af0fca9e88e929a0a930ffc4e86aed7"
+ },
+ "gico": {
+  "bytes": 142069,
+  "sha256": "41f37a0574c0fcb1844040d47e1f2c828d66003892bb1f652d0558afc54ac768",
+  "file": "gico_mirror_maze.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#62587D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

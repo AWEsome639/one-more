@@ -1,0 +1,28 @@
+{
+ "id": "rhythm_master",
+ "name": "节奏大师",
+ "enName": "Rhythm Master",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a timing game that repeats a rhythm at the same even interval (Rhythm Master). Centred, filling about three quarters of the square, a round cream hand drum with a painted wave pattern, four glowing golden beat orbs arcing evenly across the drumhead, concentric sound-ripple rings and two crossed wooden drumsticks. Background: warm sunset-rose wash with gold flecks. Palette: sunset rose, marigold, cream, walnut brown, teal, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a round drum with four glowing beat orbs. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename rhythm_master.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/rhythm_master/rhythm_master.png .",
+ "raw": {
+  "bytes": 3001077,
+  "sha256": "c53f3709d96c96c138bca8eb45802247bfe534a10786b4a5f57e526d87eca16f"
+ },
+ "src": {
+  "bytes": 2108639,
+  "sha256": "f045bee69ad5834a820c815a6232ee0d535e82a25c23dd79d2b6f18fe3afc28a"
+ },
+ "gico": {
+  "bytes": 155937,
+  "sha256": "4571956679174f1fb63baec37ec3e1f0b8767b7c47fb4b639ce95564b5fc53a8",
+  "file": "gico_rhythm_master.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CF8C71",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "relational_memory",
+ "name": "关系记忆",
+ "enName": "Relational Memory",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a paired-association memory game that shows one half of a pair and asks for its partner (Relational Memory). Centred, filling about three quarters of the square, three pairs of matching rounded medallions, sun and moon, leaf and ladybird, shell and pearl, each pair joined by a looping coral ribbon, the top pair shimmering with golden light. Background: warm apricot wash with cream highlights. Palette: apricot, coral, jade green, sky blue, warm gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three linked pairs of matching charms. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename relational_memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/relational_memory/relational_memory.png .",
+ "raw": {
+  "bytes": 2894821,
+  "sha256": "5d5180a091b10e5ded477b85bf8ddb5be4687d89f507bd87df58936a65ae33b2"
+ },
+ "src": {
+  "bytes": 2049923,
+  "sha256": "60e4b06f80ac457fb3cb1965528a9d5a8a81072f39d482064a522c9a8f78238c"
+ },
+ "gico": {
+  "bytes": 149840,
+  "sha256": "40d29134c454f645dd670932031a39cfa17029d17cd1aa8ca7f832627a005c5e",
+  "file": "gico_relational_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#E0B99A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

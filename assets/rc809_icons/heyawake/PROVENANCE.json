@@ -1,0 +1,28 @@
+{
+ "id": "heyawake",
+ "name": "数间",
+ "enName": "Heyawake",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a room-partitioning grid logic puzzle (Heyawake). Centred, filling about three quarters of the square, a cozy miniature house floor plan divided into neat little rooms by thick dark-ink walls, with some rooms shaded deep plum and others glowing warm cream, a tiny white house with a chimney nestled in the center room, and simple dot-pip marks tucked in the shaded corners; a curl of chimney smoke and moonlit sparkles hover above. Background: dusty blue wash. Palette: midnight plum, cream, warm chalk white, pale rose, ochre; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a tiny house floor plan with dark and light rooms. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename heyawake.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/heyawake/heyawake.png .",
+ "raw": {
+  "bytes": 2734578,
+  "sha256": "5b2aaa79a330398453f691297e2d88ad194d952acc88f7c702c244062797c1e4"
+ },
+ "src": {
+  "bytes": 1938146,
+  "sha256": "21790342b7c056ab8bc63bc40f0981b10f579dd965e471512c15a88c7dc14b9c"
+ },
+ "gico": {
+  "bytes": 141537,
+  "sha256": "2bd77682e64dd18622111f3e8e9547b6b7ddea513478c58e285b2db62f4c5220",
+  "file": "gico_heyawake.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#7C7D8F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "modular_clock_arithmetic",
+ "name": "模运算钟",
+ "enName": "Modular Clock Arithmetic",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a math game about arithmetic on a clock (Modular Clock Arithmetic). Centred, filling about three quarters of the square, a round midnight-blue clock face with twelve glowing pearl tick marks and no numerals, long golden hands sweeping through a ring of orbiting colored beads that loop back to the start, a small hourglass tipped beside it with sand sparkling like stardust, tiny circular arrows around the rim. Background: deep navy wash with stars and soft teal corners. Palette: warm gold, teal, coral, navy blue, pearl white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the round clock with orbiting bead ring. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename modular_clock_arithmetic.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/modular_clock_arithmetic/modular_clock_arithmetic.png .",
+ "raw": {
+  "bytes": 3116168,
+  "sha256": "f63c155940dc31e5567f219176a18c66a77fb2959e93f3e64873889b082063b9"
+ },
+ "src": {
+  "bytes": 2119507,
+  "sha256": "b12068e0c84ae069e90f4a89dda99663c59d93bc72b4d0ba3c821fa3e51ef342"
+ },
+ "gico": {
+  "bytes": 165076,
+  "sha256": "d69c5ed14c321d9dfb41654483927591b12e16fdb528deb94c290710c16317d7",
+  "file": "gico_modular_clock_arithmetic.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#545A66",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

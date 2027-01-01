@@ -1,0 +1,28 @@
+{
+ "id": "source_monitoring",
+ "name": "来源监控",
+ "enName": "Source Monitoring",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory game about remembering who said which message. Centred, filling about three quarters of the square, five little blank cream message bubbles fluttering in an arc, each tied by a colored string to one of five round wooden speaker tokens with simple animal silhouettes like an owl, a fox, a cat, a bear and a frog, with a brass magnifying glass hovering over one knot and a small glowing knot of golden thread. Background: dusty antique-rose wash with soft ledger lines. Palette: antique rose, sepia, teal, mustard, plum, ivory; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the arc of message bubbles tied to round tokens. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename source_monitoring.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/source_monitoring/source_monitoring.png .",
+ "raw": {
+  "bytes": 2929721,
+  "sha256": "d532a66669d884892c9eff5a44b1d11a2821b8d9e62371646b6de4796ec1d2f4"
+ },
+ "src": {
+  "bytes": 2098962,
+  "sha256": "ba273f653cafd0a2e88aa43b2d2e0d508021737dbef16a83c7d3b604eb8f4515"
+ },
+ "gico": {
+  "bytes": 159484,
+  "sha256": "ec2bca766ee31fb114c8e04b72c64e56927af764686c6a26d8156d5eed2740a5",
+  "file": "gico_source_monitoring.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B9A490",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

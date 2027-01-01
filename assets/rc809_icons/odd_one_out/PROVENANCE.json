@@ -1,0 +1,28 @@
+{
+ "id": "odd_one_out",
+ "name": "找不同",
+ "enName": "Odd One Out",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spot-the-difference attention game finding the one shape that does not belong (Odd One Out). Centred, filling about three quarters of the square, a neat grid of identical plump little sky-blue button-like shapes with simple dot marks, and nestled among them a single glowing coral-gold star shape that stands out with a soft halo and tiny sparkles; the identical shapes stay calm and muted around it. Background: soft sand-yellow wash with warm cream corners. Palette: sky blue, coral red, gold, sand yellow, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a grid of blue buttons with one glowing star. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename odd_one_out.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/odd_one_out/odd_one_out.png .",
+ "raw": {
+  "bytes": 2946312,
+  "sha256": "5299fc47e49a2c808b5775dba400aa59a2efc3de0c26c614a20bf11fddfe0b5f"
+ },
+ "src": {
+  "bytes": 2084306,
+  "sha256": "5b740f834b88397f4578fc467c2fd5ecf3f921b859575e8408e48ec0e5c6c165"
+ },
+ "gico": {
+  "bytes": 157295,
+  "sha256": "9afc884db0cee07ea30ccce7cfdd9c158e28d115e9b4772744800f01002363a4",
+  "file": "gico_odd_one_out.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CDBEAD",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

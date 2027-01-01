@@ -1,0 +1,28 @@
+{
+ "id": "attentional_blink_probe",
+ "name": "瞬脱探针",
+ "enName": "Attentional Blink Probe",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an advanced attention game about probing the second target in a stream (Attentional Blink Probe). Centred, filling about three quarters of the square, a fast ribbon of small geometric tokens streaming past a slender brass probe needle, two cyan and magenta star tokens glowing along the ribbon while the probe tip touches the second one with a bright ring pulse, tiny timer ticks and electric sparkles flickering around it. Background: electric-violet wash with neon blue corners. Palette: cyan, magenta, warm gold, violet, white; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the probe touching a glowing star in the token stream. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename attentional_blink_probe.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/attentional_blink_probe/attentional_blink_probe.png .",
+ "raw": {
+  "bytes": 3110349,
+  "sha256": "5edbd19be7c2aab5249f827cf1d00a4552061a4ee387a44ed9f7dddf07d85003"
+ },
+ "src": {
+  "bytes": 2185618,
+  "sha256": "348904b5213db7478888e0f1ade8dc5ef34d5a875e791a328f752769404933ce"
+ },
+ "gico": {
+  "bytes": 157892,
+  "sha256": "3e3f09054f72a30945be3072f76779f4e45be0b7dcbda1c9ce24608a20416761",
+  "file": "gico_attentional_blink_probe.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#6D4F9C",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

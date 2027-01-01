@@ -1,0 +1,28 @@
+{
+ "id": "percentage_peak",
+ "name": "百分比巅峰",
+ "enName": "Percentage Peak",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a percentage puzzle set on a mountain peak (Percentage Peak). Centred, filling about three quarters of the square, a sharp alpine mountain peak topped with a golden pie-chart medallion glowing like a risen sun, one wedge of the pie lifted slightly out as a bright slice, a small fluttering flag planted on the summit, sparkling snow flecks and a winding trail rope looping up the slope. Background: alpine ice-blue wash with pale snow corners. Palette: golden yellow, glacier blue, snow white, coral red, pine green; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the mountain peak crowned by a glowing pie medallion. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename percentage_peak.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/percentage_peak/percentage_peak.png .",
+ "raw": {
+  "bytes": 2703277,
+  "sha256": "2a2889feddb21cb017c6f0c317e6d2f0b82f380807e2588af6bd4609fcb31c34"
+ },
+ "src": {
+  "bytes": 1832473,
+  "sha256": "32f96549fc6806c420f97413f02c36a512e7b3d390f9a9aeb4e897028a16071e"
+ },
+ "gico": {
+  "bytes": 145304,
+  "sha256": "0dee3629c83eebabc6d80d4375bf81f0553414081e74f388051ff7a124238986",
+  "file": "gico_percentage_peak.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#B5C7D3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

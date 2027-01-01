@@ -1,0 +1,28 @@
+{
+ "id": "word_grid_connection",
+ "name": "词格连线",
+ "enName": "Word Grid Connection",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-pairing puzzle game that links related words across a grid (Word Grid Connection). Centred, filling about three quarters of the square, a four-by-four grid of rounded pastel tiles with plain dot and ring marks, where three pairs of tiles glow and are joined by looping golden threads that weave over the board like a sparkling web, while one loose thread coils at the edge waiting to connect the last pair. Background: warm taupe-grey wash with soft slate corners. Palette: dusty teal, dusty rose, gold, slate grey, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a tile grid crossed by glowing golden threads. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename word_grid_connection.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/word_grid_connection/word_grid_connection.png .",
+ "raw": {
+  "bytes": 2889485,
+  "sha256": "df236ae3867eb4bab5c88e992b037ea9744d5eca980e0c806ed38072f5c188de"
+ },
+ "src": {
+  "bytes": 2034831,
+  "sha256": "30ee48df97c486e618868323b4913da5744a78724632448e82a2d69830ec4ee9"
+ },
+ "gico": {
+  "bytes": 151188,
+  "sha256": "fc0ba40aeb20aa0490d56bc1e84d6103ba0b227bf5186f88bed36dab9c3ff28c",
+  "file": "gico_word_grid_connection.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#968C86",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

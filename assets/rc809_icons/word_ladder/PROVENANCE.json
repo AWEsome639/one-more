@@ -1,0 +1,28 @@
+{
+ "id": "word_ladder",
+ "name": "单词阶梯",
+ "enName": "Word Ladder",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word-ladder puzzle game where one letter changes each step (Word Ladder). Centred, filling about three quarters of the square, a small wooden ladder rising diagonally out of an open book, its rungs made of blank rounded tiles that shift in colour from deep violet at the bottom to pale mint and gold at the top, with a tiny glowing star perched on the top rung and a few loose tiles floating beside the rails. Background: twilight blue-violet wash with soft indigo corners. Palette: honey wood brown, violet, mint green, warm cream, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a wooden ladder of coloured tiles rising from a book. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename word_ladder.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/word_ladder/word_ladder.png .",
+ "raw": {
+  "bytes": 2821422,
+  "sha256": "2ff49d621d8908e19659f7a5329e20e0744c77277f37d0ead69d24389a63dddf"
+ },
+ "src": {
+  "bytes": 1943306,
+  "sha256": "4df77de3c5638ba194863ae760a3ce66b66a4d4f0b90e17dca7ce8434ee0e668"
+ },
+ "gico": {
+  "bytes": 143803,
+  "sha256": "03edf238653377291dbf2ecc5289b24f462184e97db2ecf82534f0a786e56a3a",
+  "file": "gico_word_ladder.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#736B84",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

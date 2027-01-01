@@ -1,0 +1,28 @@
+{
+ "id": "binary_matrix_rank",
+ "name": "矩阵秩",
+ "enName": "Binary Matrix Rank",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a binary matrix rank math puzzle game (Binary Matrix Rank). Centred, filling about three quarters of the square, a floating dark slate tablet holding a four-by-four grid of glowing ivory, cyan and charcoal square cells, with a luminous golden staircase of three elevated bars climbing its diagonal and soft coral lines highlighting two rows and columns; tiny star sparkles and a faint wireframe halo lift the tablet in space. Background: slate-black wash. Palette: slate grey, ivory, cyan, coral, gold; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing matrix grid with a golden diagonal staircase. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename binary_matrix_rank.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/binary_matrix_rank/binary_matrix_rank.png .",
+ "raw": {
+  "bytes": 1684923,
+  "sha256": "65742691ba79fa8cf65aa32a334596d3b6b1c8f16c5bde1273a7f34661f21c66"
+ },
+ "src": {
+  "bytes": 1896891,
+  "sha256": "103a5ca9480f28056c14b3f7dc601d12c6864039e218df8ed94daffbc33f1148"
+ },
+ "gico": {
+  "bytes": 133202,
+  "sha256": "b0022c0da1562a6c6f56d688ceff60eb92485a9f50e734cbf263e4f5e1984ca0",
+  "file": "gico_binary_matrix_rank.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#393C42",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

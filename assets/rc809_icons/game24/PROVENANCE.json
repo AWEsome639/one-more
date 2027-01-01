@@ -1,0 +1,28 @@
+{
+ "id": "game24",
+ "name": "24 点",
+ "enName": "Game24",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a four-tile arithmetic puzzle (Game24). Centred, filling about three quarters of the square, four plump glossy counters in cherry red, lemon yellow, plum purple and apple green circling a bright golden cluster of arithmetic spark shapes, a plus cross, a minus bar, a multiplication cross and a slanted division stroke, swirling together into one glowing gold knot. Background: fresh cream-and-mint wash with butter-yellow corners. Palette: cherry red, lemon yellow, plum purple, apple green, honey gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: four bright counters circling golden arithmetic sparks. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename game24.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/game24/game24.png .",
+ "raw": {
+  "bytes": 2834400,
+  "sha256": "55869dac5b52fdf99e0f334cdd0af2871457b441f10914aa7f3858969e0e2da1"
+ },
+ "src": {
+  "bytes": 1834758,
+  "sha256": "d0802f4944bca12c6c6d2da680e47e958e2f263928b6598c1dbb353c408e8d3d"
+ },
+ "gico": {
+  "bytes": 144104,
+  "sha256": "6fe17e7c5a606f474debe6036870c7b80ddc450bfaecf38da34d9bca8f1e7a55",
+  "file": "gico_game24.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CDC0A2",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

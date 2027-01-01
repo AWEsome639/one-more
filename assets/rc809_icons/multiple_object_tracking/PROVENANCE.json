@@ -1,0 +1,28 @@
+{
+ "id": "multiple_object_tracking",
+ "name": "多目标追踪",
+ "enName": "Multiple Object Tracking",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a tracking game where you follow a few glowing dots as they weave among many others (Multiple Object Tracking). Centred, filling about three quarters of the square, a lively whirl of small floating dots, three special ones ringed in coral red with tiny golden halos, weaving among a dozen pale blue dots along looping dotted orbit trails. Background: soft powder-blue wash with creamy clouds. Palette: coral red, powder blue, sunshine yellow, warm cream, navy, turquoise; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three ringed dots swirling among many dots. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename multiple_object_tracking.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/multiple_object_tracking/multiple_object_tracking.png .",
+ "raw": {
+  "bytes": 2479782,
+  "sha256": "1a9f2c497cb3a55078d9171744ef23b8eb00364f99918f8d846de2fa723d000b"
+ },
+ "src": {
+  "bytes": 1816600,
+  "sha256": "ea7b20b33c1f86032aaa24c4bd00eaccb24bf8dde1416cfe9aadeee1bbb060ec"
+ },
+ "gico": {
+  "bytes": 132422,
+  "sha256": "ca45e3fdb5c257be62a33bdb330982c0b189a4c7ceb7fe826997402de593f506",
+  "file": "gico_multiple_object_tracking.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C2D9E5",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "probe_digit_span",
+ "name": "数字探针",
+ "enName": "Probe Digit Span",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a memory-span game that flashes a sequence of values and then asks for one specific position (Probe Digit Span). Centred, filling about three quarters of the square, a row of five small frosted glass tiles each carrying a cluster of colourful dots like domino pips, one tile encircled by a glowing golden probe ring, hovering above a chunky rounded toy keypad of blank candy-coloured buttons. Background: cool seafoam wash with glassy highlights. Palette: seafoam, frosted white, tangerine, royal blue, gold, raspberry; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a ringed dot tile above a blank keypad. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename probe_digit_span.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/probe_digit_span/probe_digit_span.png .",
+ "raw": {
+  "bytes": 1773070,
+  "sha256": "ee82afa9761884399d71fbf09f69d44afb089401f66bfab91322c979eceac998"
+ },
+ "src": {
+  "bytes": 1991626,
+  "sha256": "bce46a5a14d362fa4154068b2922c00661100bdfa0ba9500c638d5f1e2577c6a"
+ },
+ "gico": {
+  "bytes": 145148,
+  "sha256": "7e494ebe7191e965627c37f31df41f94597bc863ba2c6d4cf048993b63c727c7",
+  "file": "gico_probe_digit_span.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#9FC0C3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

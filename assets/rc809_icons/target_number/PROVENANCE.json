@@ -1,0 +1,28 @@
+{
+ "id": "target_number",
+ "name": "目标数字",
+ "enName": "Target Number",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a math game about hitting a target number with operations (Target Number). Centred, filling about three quarters of the square, a plump archery target with a crimson and cream bullseye, a feathered arrow buried in the glowing center, and three small colored bead tokens orbiting the target like satellites joined by tiny golden paths, a quiver of spare arrows resting at the base, bright sparkles. Background: coral-sunset wash with peach corners. Palette: crimson red, warm gold, teal, cream, wood brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the bullseye target with one arrow in the center. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename target_number.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/target_number/target_number.png .",
+ "raw": {
+  "bytes": 3109167,
+  "sha256": "0254cd7b0878430aa3f299d9d348216f7dd604bbf9b865bf67ea1129329d9eb5"
+ },
+ "src": {
+  "bytes": 2178150,
+  "sha256": "86d3c1cd45af69f5784b83f51cb55373e92546ec3362de507fefece3a028bea3"
+ },
+ "gico": {
+  "bytes": 163638,
+  "sha256": "75609889cc9799772d27bebfee6fc4406e43482f8a8cd41f58e4524e27840d0c",
+  "file": "gico_target_number.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#BB906B",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

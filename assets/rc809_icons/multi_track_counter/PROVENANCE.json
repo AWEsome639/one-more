@@ -1,0 +1,28 @@
+{
+ "id": "multi_track_counter",
+ "name": "多轨计数",
+ "enName": "Multi Track Counter",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an attention game counting objects moving along several tracks at once (Multi Track Counter). Centred, filling about three quarters of the square, three curved side-by-side wooden tracks like a little marble run, each carrying a growing stream of glossy marbles in sky blue, ruby and marigold; the marbles cluster into groups of different counts, with motion streaks and a small glowing abacus-like counter bead frame arching above. Background: marigold-cream wash with soft butter corners. Palette: marigold yellow, sky blue, ruby red, warm cream, wood brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three tracks of colourful marbles rolling side by side. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename multi_track_counter.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/multi_track_counter/multi_track_counter.png .",
+ "raw": {
+  "bytes": 2938453,
+  "sha256": "15a8929c315a6bc32c1857ca101152271ce7a052c3f2946a37a3bc48df46982c"
+ },
+ "src": {
+  "bytes": 2075650,
+  "sha256": "a7a2064ff2377e8615a20ca50bb84718ab776b08055dc0679be0aa31beb1566f"
+ },
+ "gico": {
+  "bytes": 155558,
+  "sha256": "49f31d17f8131fa9f2f48d537cef4de6b39ba3683188bd027250a0766ae0e25a",
+  "file": "gico_multi_track_counter.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D9B180",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "vowel_reconstruct",
+ "name": "元音重建",
+ "enName": "Vowel Reconstruct",
+ "category": "WORD",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a word puzzle game about restoring swapped vowels (Vowel Reconstruct). Centred, filling about three quarters of the square, a round brass combination dial ringed with five glossy round gem-beads in red, orange, green, blue and purple, with one glowing amber bead being twisted back into its notch by a small curved rotation arrow, while a soft sparkle halo and tiny looped chain of rings float around the dial. Background: teal lagoon wash with turquoise edges. Palette: teal, coral, amber gold, cream, deep navy; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a brass dial ringed with five coloured beads. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename vowel_reconstruct.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/vowel_reconstruct/vowel_reconstruct.png .",
+ "raw": {
+  "bytes": 1923650,
+  "sha256": "f8778345705423f2d0f3486ddaa661da88f9b8d89a74f5a7b882672e9391cf4b"
+ },
+ "src": {
+  "bytes": 2169813,
+  "sha256": "34fb5b3cbe5b4328ae7f99a8dc376e7f8976ba7ab3511daf68007402648f8e7c"
+ },
+ "gico": {
+  "bytes": 156768,
+  "sha256": "9f2203e50f9cb22418dac6bbbda82335e6cd5ee910ab6ebcbe7e1b39e8c15dbe",
+  "file": "gico_vowel_reconstruct.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#5D908F",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

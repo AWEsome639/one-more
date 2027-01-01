@@ -1,0 +1,28 @@
+{
+ "id": "room_inspector",
+ "name": "房间检查",
+ "enName": "Room Inspector",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spot-the-difference puzzle game set in a cozy room. Centred, filling about three quarters of the square, two tiny cutaway rooms stacked one above the other in a rounded frame, each with a little sofa, a round wall mirror, a lamp and a potted plant, where three small details differ between them and each difference is ringed by a glowing golden magnifying circle, a large brass magnifying glass hovering over the lower room. Background: warm butter-cream wash with tiny wallpaper diamonds. Palette: butter cream, terracotta, teal, plum, honey gold, walnut brown; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the stacked twin room frames and magnifying glass are unmistakable. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename room_inspector.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/room_inspector/room_inspector.png .",
+ "raw": {
+  "bytes": 3064528,
+  "sha256": "5374756fce0f5e8188728730511d148a5208e8cfc47c8058f8fcabf6584ca34d"
+ },
+ "src": {
+  "bytes": 2085411,
+  "sha256": "adbcd7ddae8d56259b96f9062d72a32e8a82758b0ea2e1262f89711b5de8b201"
+ },
+ "gico": {
+  "bytes": 153655,
+  "sha256": "077394998f04cc1c4dc46e8f06fa52dec09fbd8a5fb7acedd75418bb9b5f965c",
+  "file": "gico_room_inspector.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C1966D",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

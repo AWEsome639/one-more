@@ -1,0 +1,28 @@
+{
+ "id": "box_completion",
+ "name": "补全盒子",
+ "enName": "Box Completion",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a spatial puzzle game completing a rectangle outline of cells (Box Completion). Centred, filling about three quarters of the square, a neat rectangular outline made of twelve small glowing square cells on a dark board, the corner cells shining bright gold and two cells still dim and half-lit with a little sparkle arrow pointing to them; the inside of the rectangle stays hollow and softly shaded, while tiny star glints mark the finished corners. Background: deep plum wash with velvety violet corners. Palette: plum purple, gold, coral, warm cream, indigo; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a glowing rectangle outline of twelve small cells. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename box_completion.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/box_completion/box_completion.png .",
+ "raw": {
+  "bytes": 1808295,
+  "sha256": "44a089d0a6b32280b2d8da8e76aa27d2bbb0fe4f32ffa731e548813e8016d239"
+ },
+ "src": {
+  "bytes": 2043966,
+  "sha256": "0b3c97d1944aa30c900b140bdb887f8b38bb4398f61f1e735faac85dde8a2e43"
+ },
+ "gico": {
+  "bytes": 140089,
+  "sha256": "97e277da557a6d7b950a9be121ff6eb5548eb0b671c35c354a593d0dca4186ff",
+  "file": "gico_box_completion.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#8B5B47",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

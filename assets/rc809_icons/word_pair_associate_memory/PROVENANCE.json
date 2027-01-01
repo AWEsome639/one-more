@@ -1,0 +1,28 @@
+{
+ "id": "word_pair_associate_memory",
+ "name": "词对记忆",
+ "enName": "Word Pair Associate Memory",
+ "category": "MEMORY",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a paired-association memory game that learns word pairs and later picks the partner (Word Pair Associate Memory). Centred, filling about three quarters of the square, three pairs of blank cream parchment tags hanging from a wooden rack, each pair tied together with a knotted red thread and stamped with simple picture icons, moon and star, fish and wave, leaf and apple, the central pair glowing warm gold. Background: soft dusty-rose wash with cream lace corners. Palette: dusty rose, cream parchment, red thread, gold, leaf green, walnut; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three pairs of tags tied together. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename word_pair_associate_memory.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/word_pair_associate_memory/word_pair_associate_memory.png .",
+ "raw": {
+  "bytes": 2896112,
+  "sha256": "c4b3873e70cfe7874e35d438c01302850315115157bf4f8b4031b7c0012a0513"
+ },
+ "src": {
+  "bytes": 2037023,
+  "sha256": "48933c18072204bcb4b9199f6b2fe50b21b0fa3d5dd33fe1c7567c1c7b86d23f"
+ },
+ "gico": {
+  "bytes": 153428,
+  "sha256": "7ecae25de3e221dd0fab6f9a69a7ca53020381ef99ae6560d4e8332384cd90b5",
+  "file": "gico_word_pair_associate_memory.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C09581",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "hanoi",
+ "name": "汉诺塔",
+ "enName": "Hanoi",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a disc-stacking tower puzzle (Tower of Hanoi). Centred, filling about three quarters of the square, three smooth wooden pegs on a rounded oak base, a neat rainbow stack of graduated rings on the left peg and a growing stack on the right peg, while one coral ring hovers mid-transfer along a glowing curved arrow, tiny dust sparkles beneath it. Background: warm butter-cream wash with powder-blue corners. Palette: coral red, marigold, leaf green, sky blue, violet, walnut brown, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: three pegs with rainbow ring towers. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename hanoi.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/hanoi/hanoi.png .",
+ "raw": {
+  "bytes": 2677172,
+  "sha256": "5d285093cdc1e3133c12c94670d47afe70327856c482c14af5703fc2b0db22e6"
+ },
+ "src": {
+  "bytes": 1721554,
+  "sha256": "966e71143256b918a04ec3a6cf222175e26cb434bb7425b45d76cc810314b94d"
+ },
+ "gico": {
+  "bytes": 133222,
+  "sha256": "18eb0a095a3b22708d828e52d3505ef8c18c6f8f6129dff759dbfd1eee3de647",
+  "file": "gico_hanoi.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#D4C6B3",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

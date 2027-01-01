@@ -1,0 +1,28 @@
+{
+ "id": "old_maid",
+ "name": "抽乌龟",
+ "enName": "Old Maid",
+ "category": "CLASSIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic card game about discarding matching pairs and avoiding the last odd card. Centred, filling about three quarters of the square, a spread fan of cream cards where several matching pairs of cards with twin cherry emblems sit neatly paired, while one lone askew card shows a colorful jester's cap with three golden bells, and a small green tortoise peeks from behind the fan beside a tiny discarded pair sliding away. Background: vintage rose-tint wash with soft cream toile flourishes. Palette: vintage rose, cream, cherry red, jester gold, emerald, plum; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the fanned cards with one jester-hat card and small tortoise. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename old_maid.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/old_maid/old_maid.png .",
+ "raw": {
+  "bytes": 2917843,
+  "sha256": "77f77612d5aa99521ce9f379ecb39b3a1cf19dd8bc5bc313b50ff6263cdd54e7"
+ },
+ "src": {
+  "bytes": 2126807,
+  "sha256": "4d3ccd91ac90b3a2e85d305b699e18809f59f43cc8fcc170d3756c290f37293d"
+ },
+ "gico": {
+  "bytes": 162544,
+  "sha256": "07464c8865e483e45acdbd0b4c772300f3d1d3e7d2a9cc6a613dce106daf1bec",
+  "file": "gico_old_maid.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C38982",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

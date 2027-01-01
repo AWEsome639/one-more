@@ -1,0 +1,28 @@
+{
+ "id": "slide_puzzle",
+ "name": "数字华容道",
+ "enName": "Slide Puzzle",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a three-by-three sliding-tile puzzle game (Slide Puzzle). Centred, filling about three quarters of the square, a rounded pale-wood three-by-three frame with eight glossy blank tiles in mint, butter, coral and sky blue and one empty slot, a single tile lifting and sliding into the gap with a curved arrow-shaped motion trail and a tiny sparkle; the pastel tiles carry simple embossed dot patterns instead of markings, and a small wooden knob rests at the frame corner. Background: pale pear-mint wash. Palette: mint green, butter yellow, coral, sky blue, pale wood; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a three-by-three tray with one blank and one sliding tile. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename slide_puzzle.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/slide_puzzle/slide_puzzle.png .",
+ "raw": {
+  "bytes": 2638316,
+  "sha256": "4eb6d0ed7b7ac6fcabdf48bce57c13bc82340b9be7d1be2335590affb5cb454f"
+ },
+ "src": {
+  "bytes": 1829394,
+  "sha256": "bfe36a51c558db491cfefccd140f3aa2fe7a9ac1b16787ff7e775ac1ea6895ca"
+ },
+ "gico": {
+  "bytes": 134077,
+  "sha256": "19958f910cbe503b2e7a81eda873c9c22886729128f17b82cf4204af3a99a320",
+  "file": "gico_slide_puzzle.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#CCCAB0",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

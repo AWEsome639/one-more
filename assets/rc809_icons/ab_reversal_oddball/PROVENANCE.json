@@ -1,0 +1,28 @@
+{
+ "id": "ab_reversal_oddball",
+ "name": "AB 反转",
+ "enName": "Ab Reversal Oddball",
+ "category": "SPATIAL",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for an attention game spotting a repeated shape in an alternating sequence (AB Reversal Oddball). Centred, filling about three quarters of the square, a neat row of glossy rounded shapes alternating between soft mint circles and deep navy diamonds, with one spot where a diamond repeats right after another diamond; that repeated pair glows hot coral with a radiant halo and a little alert spark, while a few loose shapes float around. Background: pale mint wash with cream corners. Palette: coral red, navy blue, mint green, gold, cream; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a row of circles and diamonds with one glowing pair. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename ab_reversal_oddball.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/ab_reversal_oddball/ab_reversal_oddball.png .",
+ "raw": {
+  "bytes": 1570524,
+  "sha256": "2ed0fad0bcbd237ab65bbc356104ba154f93bf3a02c1b00e85272f9ea7edfd10"
+ },
+ "src": {
+  "bytes": 1783233,
+  "sha256": "857edbe6c7b1a7941e3e1e5714da319d93634b2f97c39a8285488eafc44d8ab1"
+ },
+ "gico": {
+  "bytes": 125574,
+  "sha256": "5929156eb35221cb074aa019ba577196843471922f1538ea7b490d8753c75bdc",
+  "file": "gico_ab_reversal_oddball.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C6DAD1",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

@@ -1,0 +1,28 @@
+{
+ "id": "inequality_balance_ops",
+ "name": "不等式天平",
+ "enName": "Inequality Balance Ops",
+ "category": "MATH",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a math puzzle about balancing inequalities (Inequality Balance Ops). Centred, filling about three quarters of the square, a brass two-pan balance scale tilting gently, the lower pan piled with glossy coral beads and the higher pan holding a few glowing teal beads, a bright golden sideways wedge arrow floating beside the tilted beam to show the unequal tip, small sparkling grains drifting down. Background: slate cobalt wash with smoky blue corners. Palette: brass gold, cobalt blue, coral red, ivory white, charcoal; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: the tilted two-pan balance scale. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename inequality_balance_ops.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/inequality_balance_ops/inequality_balance_ops.png .",
+ "raw": {
+  "bytes": 2751457,
+  "sha256": "0fbdce84d104f044ee27ffde978df1b14d1dfecacc7677c6068fbca251a65347"
+ },
+ "src": {
+  "bytes": 1845033,
+  "sha256": "f3b00617a26cf4a00c52aa4d35c88287176899bdbd6dcfef0696a27a415ad5e4"
+ },
+ "gico": {
+  "bytes": 139553,
+  "sha256": "3cab4f806069dd09c7119fc93c8f8b27bf14d75588f5e3e2710c8fc98bd56e2b",
+  "file": "gico_inequality_balance_ops.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#57749A",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}

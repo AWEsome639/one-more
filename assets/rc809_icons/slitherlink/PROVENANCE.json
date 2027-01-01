@@ -1,0 +1,28 @@
+{
+ "id": "slitherlink",
+ "name": "数回环",
+ "enName": "Slitherlink",
+ "category": "LOGIC",
+ "source": "Doubao CLI image generation (@bytedance/doubao-cli run.cjs), 2027-01-01, original prompt",
+ "prompt": "Subject: a hand-painted watercolor game icon for a dotted-grid loop logic puzzle (Slitherlink). Centred, filling about three quarters of the square, a single bold vermilion chalk-like loop winding along the edges of a pale blue-grey dotted lattice, curling into a heart-like ring, with a few smooth pearl clue beads sitting inside cells; tiny chalk dust sparkles, a short stub of white chalk and a small brass bell rest near the corners of the board. Background: off-white porcelain wash. Palette: vermilion red, indigo, pearl white, lemon yellow, slate grey; bold clean watercolor shapes with thick rounded dark-ink outlines, cozy storybook arcade icon style. Readable at 48 px: a bold red loop drawn on a dotted grid. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename slitherlink.png. Work autonomously without asking questions. Save the final image file as D:/work/out/icon_refresh/jobs/slitherlink/slitherlink.png .",
+ "raw": {
+  "bytes": 2470666,
+  "sha256": "99dcc9dbcce0d2f52dc01611e0db65a7bde25cdba6235934bd50142111b80722"
+ },
+ "src": {
+  "bytes": 1846904,
+  "sha256": "3115dcd0f4769def991ceac72614d5a70cf9e068b261fc2774b3c2e208bbd18d"
+ },
+ "gico": {
+  "bytes": 134356,
+  "sha256": "19f17d4bf841f03de23ad84026056bb32dfbdf86cfe2ed16e45b16f9e0411fc2",
+  "file": "gico_slitherlink.png",
+  "dims": [
+   256,
+   256
+  ]
+ },
+ "tint": "#C1C0BE",
+ "review": "visually reviewed contact sheet by Lead; no text/watermark/third-party IP/human faces; watercolor storybook style",
+ "notes": "raw/src kept under D:/work/out/icon_refresh (not committed to keep repo small); gico_<id>.png committed to media."
+}
