@@ -1,0 +1,85 @@
+{
+ "round": 88,
+ "rc": "RC804",
+ "game": "#456 杜拉克 Durak",
+ "verdict": "Selected durak_icon_c: a single chunky face-up trump card (warm ivory, thick inked outline) with a huge deep-navy spade pip crowned by a bright golden three-pointed crown, a crimson heart pip in the upper-left corner and an amber diamond pip in the lower-right corner (pips only, no letters or numbers), a round crimson snowflake wax-seal medallion at the bottom edge, two face-down cards peeking out behind (red-backed with cream snowflakes on the left, navy-backed with pale stars on the right) and scattered watercolor snowflakes on a soft cream-to-powder-blue winter wash. It has the strongest 48 px two-tone silhouette (ivory card + navy spade + gold crown + red seal), the clearest 'trump card' read for a Durak icon, zero text and high contrast in both light and dark themes. Runner-up durak_icon_b (two cards clashing heart vs spade with a crown on the spade and a red snowflake card fan) is dynamic and charming but busier and loses the crown silhouette at 48 px; durak_icon_a (three-card fan heart / spade / crown-diamond over a navy snowflake deck) is beautiful watercolor but the crown is smaller and the fan reads less like a single emblem at 48 px.",
+ "icon": {
+  "file": "gico_durak.png",
+  "bytes": 142183,
+  "sha256": "d7cd70fa7290a23704c486868522208c3996bfbb4d98f7de7eaec36d4d59a891",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#C5C3C2",
+  "tint_method": "72 angles x radii 0.40/0.44/0.47 on the 256 RGBA icon (alpha>180), n=216"
+ },
+ "source": {
+  "raw": "out/art_rc804_icon/jobs/durak_icon_c/durak_icon_c.png",
+  "raw_bytes": 2632231,
+  "raw_sha256": "fe73438b8f3b8414fe7ea6812fae633a3bfd5c86dbd4c93d169faf3d11b68443",
+  "src_1024": "assets/rc804_durak/icon_src_1024.png",
+  "src_bytes": 1808390,
+  "src_sha256": "fe3076a38d8abfd5fad0ad32655557c8129ced00c5f362f8cac3ffe569feb8fa",
+  "mask": "raw alpha normalised to opaque (straight-alpha RGB kept, alpha dropped; raw had 8 distinct alpha values, min 220, 4092 non-opaque pixels at the frame edges), then rounded-rectangle radius 224 mask at 4x supersampling (LANCZOS) -> icon_src_1024.png; resized LANCZOS to 256 RGBA gico_durak.png (PNG optimize=True, no extra chunks: IHDR sRGB gAMA pHYs IDAT IEND)"
+ },
+ "candidates": [
+  {
+   "id": "durak_icon_a",
+   "file": "out/art_rc804_icon/jobs/durak_icon_a/durak_icon_a.png",
+   "bytes": 2469546,
+   "sha256": "25f164285266e01e62449fa95840c0d60a2e4b7f8115883e42dbc59e9298fb20",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 88,
+   "selected": false,
+   "verdict": "third: three-card fan (heart, navy spade, ivory crown+diamond) over a navy snowflake deck; beautiful watercolor but smaller crown, weaker emblem read at 48 px."
+  },
+  {
+   "id": "durak_icon_b",
+   "file": "out/art_rc804_icon/jobs/durak_icon_b/durak_icon_b.png",
+   "bytes": 2542504,
+   "sha256": "b7834aa6bb87af1e43751e9b712539a49c6fe25f04d81e1412bc46b88a98748f",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 88,
+   "selected": false,
+   "verdict": "runner-up: heart card vs spade-with-crown card clashing with golden spark + red snowflake card backs; charming duel story, busier at 48 px."
+  },
+  {
+   "id": "durak_icon_c",
+   "file": "out/art_rc804_icon/jobs/durak_icon_c/durak_icon_c.png",
+   "bytes": 2632231,
+   "sha256": "fe73438b8f3b8414fe7ea6812fae633a3bfd5c86dbd4c93d169faf3d11b68443",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 100,
+   "selected": true,
+   "verdict": "selected: single hero trump card with golden crown on navy spade + red heart / amber diamond corner pips + crimson snowflake wax seal, strongest 48px silhouette and clearest Durak trump read."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli 2.40.2, @bytedance/doubao-cli scripts/run.cjs -C <jobdir> -p <prompt> --permission-mode always_allow --output-format json), 3 candidates launched in parallel by out/art_rc804_icon/pool.py with explicit Windows user env (USERPROFILE/APPDATA/LOCALAPPDATA/TEMP) because run_code's environment is empty; attempt 1 succeeded for all three (88 s / 88 s / 100 s); 1024x1024 PNG RGBA.",
+ "prompt": "Subject: a hand-painted watercolor game icon for a classic Russian card game, flat front view. One big chunky playing card stands upright in the centre, slightly tilted, filling about two thirds of the frame: warm ivory face with a thick hand-inked dark border, one huge deep-navy spade pip in the middle, and a bright golden three-pointed crown resting on the top of the spade like a royal trump. A small crimson-red heart pip sits in the upper-left corner and a small amber diamond pip in the lower-right corner of the card (pips only). Behind the card, peeking out to the left and right, two more cards: one red-backed with a cream snowflake motif and one dark navy card with a pale star. At the bottom of the card a round wax-seal medallion in deep red with a simple snowflake embossed on it. Little pale snowflakes float in the air. Background: soft watercolour winter sky wash from pale cream at the edges to light powder-blue behind the card, with faint snowy dots. Russian folk-art palette: crimson, navy, gold, cream; bold clean watercolor shapes with thick rounded outlines, charming and readable at 48 px. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human hands or faces. Bold simple shapes with a clean 48 px silhouette: a tight central cluster of cards and a crown filling about three quarters of the frame. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename durak_icon_c.png. Work autonomously without asking questions. Save the final image file as D:/work/out/art_rc804_icon/jobs/durak_icon_c/durak_icon_c.png .",
+ "review": "Lead viewed all three full 1024 frames directly (read_image): no text, no letters, no digits, no watermark, no signature, no third-party IP, no people. Card faces use suit pips only (heart, spade, diamond) consistent with playing cards; snowflake motifs are generic. Selected durak_icon_c for silhouette, contrast and Durak theme fit; then make_icon.py regenerated 256 RGBA and tint (#C5C3C2, n=216); verify checks: bytes 142183, sha256 d7cd70fa..., IHDR 256x256 8-bit RGBA, chunks only IHDR/IDAT/IEND, corners alpha=0, centre alpha=255, alpha counts 2280/62324/932 (same radius-224 geometry as RC802).",
+ "recipe": [
+  "1. Wrote out/art_rc804_icon/jobs.json (3 prompts A/B/C) and pool.py (adapted from art_rc802_icon) and launched the doubao CLI agents in parallel with explicit Windows profile env.",
+  "2. Each agent saved a 1024x1024 PNG in out/art_rc804_icon/jobs/<id>/<id>.png; jobs.json updated with dims/mode/bytes/sha256/elapsed.",
+  "3. Lead inspected the three images with read_image and picked durak_icon_c.",
+  "4. Ran make_icon.py durak_icon_c -> assets/rc804_durak/icon_raw_1024.png (byte copy), icon_src_1024.png (alpha normalised + radius-224 rounded mask), entry/src/main/resources/base/media/gico_durak.png (256 RGBA, 142,183 B), tint.txt (#C5C3C2, n=216), process_report.json.",
+  "5. IconTint.ets case 'durak' -> '#C5C3C2' (455 cases); GameIcons.ets case 'durak' -> gico_durak; GameRegistry 455 games (CLASSIC 66, BOARD 55)."
+ ],
+ "note": "Icon generated for RC804 (#456 杜拉克 Durak, classic Russian attack-and-defend card game): hand-painted watercolor Russian-winter folk palette (crimson, navy, gold, ivory) with a crowned spade trump card and snowflake wax seal. Prompt restricted to suit pips only (no letters/numbers) and forbade text/watermark/third-party IP. Files: assets/rc804_durak/{icon_raw_1024.png, icon_src_1024.png, PROVENANCE.json}; entry/src/main/resources/base/media/gico_durak.png."
+}
