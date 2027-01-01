@@ -1888,10 +1888,36 @@ ProgressStore.ready = true;
     ProgressStore.putString('shapeStyle', m);
   }
 
-  /** ★ RC770：首页布局落盘（'list' 竖列 / 'lanes' 横列 / 'honeycomb' 蜂窝 / 'gravity' 陀螺仪；EntryAbility 首帧前读取） */
+  /** ★ RC770/RC810：首页布局落盘（'list' 竖列 / 'lanes' 横列 / 'honeycomb' 蜂窝 / 'gravity' 陀螺仪 / 'planet' 星球；EntryAbility 首帧前读取） */
   static saveHomeLayout(v: string): void {
-    const m: string = (v === 'lanes' || v === 'honeycomb' || v === 'gravity') ? v : 'list';
+    const m: string = (v === 'lanes' || v === 'honeycomb' || v === 'gravity' || v === 'planet') ? v : 'list';
     ProgressStore.putString('homeLayout', m);
+  }
+
+  /** ★ RC810：星球布局的图标分布（'default' 自然排布 / 'random' 随机散落 / 'world' 真实世界 / 'custom' 我的布局） */
+  static planetDist(): string {
+    const raw: string = AppStorage.get<string>('planetDist') ?? 'default';
+    if (raw === 'random' || raw === 'world' || raw === 'custom') {
+      return raw;
+    }
+    return 'default';
+  }
+
+  static savePlanetDist(v: string): void {
+    const m: string = (v === 'random' || v === 'world' || v === 'custom') ? v : 'default';
+    AppStorage.setOrCreate<string>('planetDist', m);
+    ProgressStore.putString('planetDist', m);
+  }
+
+  /** ★ RC810：自定义星球分布（JSON：{ "<gameId>": [lon, lat] }，空串 = 尚未自定义） */
+  static planetCustom(): string {
+    const raw: string = AppStorage.get<string>('planetCustom') ?? '';
+    return raw;
+  }
+
+  static savePlanetCustom(raw: string): void {
+    AppStorage.setOrCreate<string>('planetCustom', raw);
+    ProgressStore.putString('planetCustom', raw);
   }
 
   /** ★ RC770：图标形态落盘（'follow' 跟随界面形状 / 'classic' / 'sharp' / 'pill' / 'seal' / 'jelly' 果冻 Q 弹） */

@@ -20,10 +20,11 @@
 
 - 构建 `BUILD SUCCESSFUL`（outputs 18:51:00 签名完成，CompileArkTS 复用缓存 + 资源重打包）；HAP **1,103,187,749 B（1052.08 MiB，+52,621,351 B vs RC808）/ sha256 `9a9d29027404c42192e0f2614f2c47f65661baf4104f1f223573c8a8e83889f7`**；outputs 2,228,935,307 B 已删；迷你验证包 152,863,173 B sha256 `24470215727d40a110199c0f7e1ed4fcf1e4b2a317ca4b9bd3954b087e80b600`（kept 630/dropped 290/droppedMB 905.8）仅模拟器验证后删。
 - 门禁/自检：`GATES PASS 52/52`（`check_game_icons.py`：游戏 457 / 图标 457 / GameIcons case 457 / 规格 256x256:457 / 重复哈希 0 → GAMEICONS PASS）；`RC804_GUARDRAIL_SELFCHECK PASS 146/146`；日志 `out/verify/rc809_gates.log`、`out/verify/rc809_selfcheck.log`。
-- 真机（onemore_fold 1024MB 临时配置，收尾恢复 3072/4）：本轮未取得应用内截图：C 盘可用仅 10.33GB < 模拟器启动要求 12GB（ErrorCode 00801002 `No enough space to start Emulator`），两次启动失败；改为以 15 张联系表（由最终 256 gico 渲染）目检 + GAMEICONS 门禁 + 构建产物作验证；待 C 盘空间回落（<20GB 已报，近 10GB 红线）后补拍。已清理自己产出的 C 盘旧日志/崩溃包/hdc.log 共 352 MB（记账 `C:\dsh-work\cleanup-20270101-rc809.json`）。
+- 真机（onemore_fold，1024MB 临时配置，收尾恢复 3072/4）：首次因 C 盘可用 10.33GB < 模拟器启动要求 12GB 两次失败（ErrorCode 00801002 `No enough space to start Emulator`）；随后把自有测试 AVD `onemore_fold`（2,040.3MB，robocopy 校验 diff=0）搬到 `D:\work\emulator\onemore_fold` 并在原路径建目录联接（junction），C 盘回升到 **12.4GB**；**补拍成功**：迷你验证包 152,863,173 B（sha256 `24470215727d40a110199c0f7e1ed4fcf1e4b2a317ca4b9bd3954b087e80b600`）`hdc install -r` 后冷启 137s；`out/verify/rc809/home_default_01.jpeg`（默认竖列浅色 zh 首页：全部/棋类/经典/逻辑/数学 分类缩略图与宝石迷阵、打砖块、弹珠消、跳棋、复合连线、四子棋卡片均为新水彩图标）、`tilt_jelly_01/02.jpeg`（`layout gravity iconForm jelly tilt 0,1`，`TILT_RENDER n=457 chunks=10`、`TILT_SLEEP n=457 pumps=27 writes=27 steps=367`，457 个新水彩图标堆叠于重力地板）；目检无文字/水印/人脸。迷你包验后删除；已清理自己产出的 C 盘旧日志/崩溃包/hdc.log 共 352 MB（记账 `C:\dsh-work\cleanup-20270101-rc809.json`）。
 
 ## 四、遗留与下一步
 
+- 补拍说明：应用内截图（19:10–19:14）为补拍，补记于真机段落；C 盘现 12.4GB（已迁 onemore_fold 至 D 盘 junction），仍 <20GB 需报。
 - 437 张均为 AI 原创水彩，仅抽检 12 个高风险图做高分辨率复核；其余 425 张经 160px 联系表目视（无显眼文字/水印，但极小字/细节仍可能有个别瑕疵；后续可再抽查/重生成不满意项）。
 - `shape_shifter` v1 已备份 `jobs/shape_shifter/shape_shifter_v1_letters.png`；重生成 v2 已应用。
 - raw/src 1024 未入库（out 目录保留）；PROVENANCE 记录 raw/src 哈希；如需重出 256 可用 out/icon_refresh/jobs 重跑 process_icons。

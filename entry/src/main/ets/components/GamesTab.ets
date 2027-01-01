@@ -36,6 +36,7 @@ import { IconPress } from '../core/MotionKit';
 import { GameSource } from '../core/GameSource';
 import { HomeLayout } from '../core/HomeLayout';
 import { HoneycombField, GravityField } from './HomeFields';
+import { PlanetField } from './HomePlanet';
 import { LaneSource, LaneGroup } from '../core/LaneSource';
 
 /** 顶部分段 */
@@ -1162,6 +1163,26 @@ export struct GamesTab {
     .layoutWeight(1)
   }
 
+  /** RC810 星球：457 图标镶嵌 3D 球面（可旋转）→ 放大平滑展开为世界地图；玩过点亮、未玩变暗；分布 自然/随机/真实世界/我的布局 */
+  @Builder
+  planetField() {
+    Column({ space: 2 }) {
+      this.fieldHint(this.t('拖动旋转星球，放大展开地图', 'Drag to spin the planet, zoom in to unfold the map'))
+      Column() {
+        PlanetField({
+          ids: this.listIds(),
+          onOpen: (id: string) => {
+            this.openGame(id);
+          }
+        })
+      }
+      .width('100%')
+      .layoutWeight(1)
+    }
+    .width('100%')
+    .layoutWeight(1)
+  }
+
   /** RC770 陀螺仪：所有图标按设备重力方向滚落 / 推叠到「底部」，可不停倾斜玩 */
   @Builder
   gravityField() {
@@ -1403,6 +1424,8 @@ build() {
         this.honeycombField()
       } else if (this.effLayout() === 'gravity') {
         this.gravityField()
+      } else if (this.effLayout() === 'planet') {
+        this.planetField()
       } else {
         Grid(this.gridScroller) {
           // ⚠️ 2026-11-08 perf-hunter：**这里试过 `LazyForEach`，已回滚**（真机首帧会空白：

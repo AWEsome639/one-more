@@ -142,7 +142,8 @@ const LAYOUT_OPTS: LayoutCfg[] = [
   { id: 'list', zh: '竖列', en: 'Vertical' },
   { id: 'lanes', zh: '横列', en: 'Horizontal' },
   { id: 'honeycomb', zh: '蜂窝', en: 'Honeycomb' },
-  { id: 'gravity', zh: '陀螺仪', en: 'Gyroscope' }
+  { id: 'gravity', zh: '陀螺仪', en: 'Gyroscope' },
+  { id: 'planet', zh: '星球', en: 'Planet' }
 ];
 
 /** ★ RC770：图标形态选项（跟随界面形状 + 四档轮廓 + 果冻 Q 弹；在全部首页布局下生效） */
@@ -2649,12 +2650,21 @@ build() {
               Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
             }
           }
-        } else {
+        } else if (o.id === 'gravity') {
           Column({ space: 1 }) {
             Text('↓').fontSize(9).fontWeight(FontWeight.Bold).fontColor(this.layoutInk(o.id)).height(10).lineHeight(10)
             Row({ space: 2 }) {
               Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
               Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
+            }
+          }
+        } else if (o.id === 'planet') {
+          Stack() {
+            Column().width(16).height(16).borderRadius(8).border({ width: 1.4, color: this.layoutInk(o.id) })
+            Row({ space: 1.5 }) {
+              Column().width(3).height(3).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+              Column().width(3).height(3).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+              Column().width(3).height(3).borderRadius(2).backgroundColor(this.layoutInk(o.id))
             }
           }
         }

@@ -2276,7 +2276,7 @@ def main():
         rc770_line = next((ln for ln in rc764_i18n_lines if ln.startswith('  "' + rc770_k + '": {')), '')
         rc770_extra_ok = rc770_extra_ok and bool(rc770_line) and all(('"' + rc770_l + '":') in rc770_line for rc770_l in rc770_langs)
     rc770_ok = all((
-        "static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity'];" in rc770_hl and "AppStorage.get<string>('forcedHomeLayout')" in rc770_hl and "AppStorage.setOrCreate<number>('layoutRev', HomeLayout.rev() + 1);" in rc770_hl and 'static isField(id: string): boolean {' in rc770_hl,
+        "static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity', 'planet'];" in rc770_hl and "AppStorage.get<string>('forcedHomeLayout')" in rc770_hl and "AppStorage.setOrCreate<number>('layoutRev', HomeLayout.rev() + 1);" in rc770_hl and 'static isField(id: string): boolean {' in rc770_hl,
         "static readonly IDS: string[] = ['follow', 'classic', 'sharp', 'pill', 'seal', 'jelly'];" in rc770_if and "if (c === 'follow') {" in rc770_if and "if (s === 'sharp' || s === 'pill' || s === 'seal') {" in rc770_if and 'static jellyRadii(size: number): number[] {' in rc770_if,
         rc770_it.count("case '") >= 441 and "static readonly FALLBACK: string = '#6466F1';" in rc770_it,
         'setup(count: number, trayW: number, trayH: number, tokenSize: number, jelly: boolean): void {' in rc770_tp and 'step(dtIn: number, gx: number, gy: number): void {' in rc770_tp and 'const corr: number = ov * 0.5 * soft;' in rc770_tp and 'const keepV: number = this.jellyMode ? 0.72 : 0.86;' in rc770_tp and 'if (av > this.imp[i]) { this.imp[i] = av; this.impAxis[i] = axis; }' in rc770_tp and 'export class LaneSource implements IDataSource {' in rc770_ls and 'onDataReloaded();' in rc770_ls,
@@ -3173,6 +3173,44 @@ def main():
         'let ayScr: number = this.trayH * 0.5;' in rc808_hf and "TILT_PAN cam=" in rc808_hf,
     ))
     checks.append(('RC808 polish gyroscope x jelly II: world+camera model (default token >=28vp & <=56; world width fits 457 in >=2 screens; 2D pan by dragging blank area; camX/camY clamp; +/- buttons and 2-finger PinchGesture zoom 0.7..1.9 with center anchor; floor follows gravity direction naturally; TiltBody @Track w/form/deco so ForEach same-key updates) + lightweight tokens for all non-jelly forms (classic/sharp/pill/seal: tint plate + PNG + seal inner border / pill glass edge; no IconFace in GravityField) + long-press 480ms favourite (ProgressStore.toggleFavorite/isFavorite, existing 32-language Saved/Removed via L(), TILT_FAV, up-after-long does not open) + Row overlay capsules; zero new i18n keys + progressive token mount (TILT_RENDER) + gravity-floor-anchored button zoom (TILT_PAN log)', rc808_ok))
+
+    # RC810: 首页第 5 布局「星球」—— 3D 球面图标星图 + 放大平滑展开世界地图
+    rc810_hp = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'HomePlanet.ets'), encoding='utf-8').read()
+    rc810_geo = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'PlanetGeo.ets'), encoding='utf-8').read()
+    rc810_hl = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'HomeLayout.ets'), encoding='utf-8').read()
+    rc810_gt = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'GamesTab.ets'), encoding='utf-8').read()
+    rc810_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+    rc810_ps = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ProgressStore.ets'), encoding='utf-8').read()
+    rc810_ea = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'entryability', 'EntryAbility.ets'), encoding='utf-8').read()
+    rc810_i18n_lines = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read().split('\n')
+    rc810_langs = ['zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']
+    rc810_keys = ['星球', '拖动旋转星球，放大展开地图', '自然排布', '随机散落', '真实世界', '我的布局', '已点亮 {n} / {t}', '游玩局数', '最高分', '通关次数', '玩一局，点亮它', '已点亮', '编辑布局', '拖动图标，摆到喜欢的位置', '完成', '重置布局', '关闭', '星球旋转', '退回星球视角']
+    rc810_i18n_ok = True
+    for rc810_k in rc810_keys:
+        rc810_line = next((ln for ln in rc810_i18n_lines if ln.startswith('  "' + rc810_k + '": {')), '')
+        rc810_i18n_ok = rc810_i18n_ok and bool(rc810_line) and all(('"' + rc810_l + '":') in rc810_line for rc810_l in rc810_langs)
+        rc810_i18n_ok = rc810_i18n_ok and '(' not in rc810_line and '（' not in rc810_line
+    rc810_ok = all((
+        "static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity', 'planet'];" in rc810_hl and "static readonly PLANET: string = 'planet';" in rc810_hl,
+        'export struct PlanetField' in rc810_hp and '@Observed' in rc810_hp and 'export class PlanetBody' in rc810_hp and '@Track lit: boolean = false;' in rc810_hp and "@Track badge: string = '';" in rc810_hp,
+        'private morph(): number {' in rc810_hp and 'const P_M_LO: number = 2.05;' in rc810_hp and 'const P_M_HI: number = 3.05;' in rc810_hp,
+        'private drawMapNow(): void {' in rc810_hp and 'Canvas(this.mapCtx)' in rc810_hp and 'PlanetGeo.land()' in rc810_hp and '.linearGradient({' in rc810_hp,
+        'private mosaic(n: number): number[][] {' in rc810_hp and "dist === 'world'" in rc810_hp and "dist === 'random'" in rc810_hp and "dist === 'custom'" in rc810_hp,
+        'static cities(): number[][] {' in rc810_geo and 'static land(): number[][] {' in rc810_geo and 'private static readonly CITY_RAW' in rc810_geo,
+        'private refreshPlayed(): void {' in rc810_hp and 'ProgressStore.playsOf(id)' in rc810_hp and 'const dim: number = this.litArr[i] ? 1 : 0.36;' in rc810_hp and '.opacity(this.body.op)' in rc810_hp,
+        'private showInfo(id: string): void {' in rc810_hp and 'ProgressStore.bestOf(id)' in rc810_hp and 'ProgressStore.clearsOf(id)' in rc810_hp and 'PLANET_INFO id=' in rc810_hp,
+        'private toggleEdit(): void {' in rc810_hp and 'private saveCustom(): void {' in rc810_hp and 'ProgressStore.savePlanetCustom(' in rc810_hp and 'PLANET_CUSTOM_SAVE' in rc810_hp and 'PLANET_CUSTOM_RESET' in rc810_hp,
+        'private showChunk(epoch: number, start: number, chunk: number): void {' in rc810_hp and 'PLANET_RENDER n=' in rc810_hp and 'private placeToken(' in rc810_hp,
+        'PLANET_SETUP' in rc810_hp and 'PLANET_DIST dist=' in rc810_hp and 'PLANET_ZOOM z=' in rc810_hp and 'PLANET_ROT yaw=' in rc810_hp and 'PLANET_OPEN id=' in rc810_hp,
+        'private inUi(tx: number, ty: number): boolean {' in rc810_hp and 'private hitToken(tx: number, ty: number): number {' in rc810_hp,
+        'planetField() {' in rc810_gt and "this.effLayout() === 'planet'" in rc810_gt and 'PlanetField({' in rc810_gt,
+        "{ id: 'planet', zh: '星球', en: 'Planet' }" in rc810_st and "o.id === 'planet'" in rc810_st,
+        'static planetDist(): string {' in rc810_ps and 'static savePlanetDist(v: string): void {' in rc810_ps and 'static planetCustom(): string {' in rc810_ps and 'static savePlanetCustom(raw: string): void {' in rc810_ps,
+        "v === 'gravity' || v === 'planet'" in rc810_ps,
+        "['planetDist']" in rc810_ea and "['planetZoom']" in rc810_ea and "['planetRot']" in rc810_ea and "pr.getSync('planetCustom', '')" in rc810_ea and "hly === 'planet'" in rc810_ea,
+        rc810_i18n_ok,
+    ))
+    checks.append(('RC810 home layout 5 planet: 3D globe of all game icons (orthographic lat/lon sphere projection with yaw/pitch camera, foreshortening, depth z-order, gradient globe backdrop, 33ms loop gated by curTab/homeVisible/appForeground) -> smoothstepped morph (z 2.05..3.05) to flat equirectangular world map (Canvas sea + 30deg graticule + 61 Natural Earth land rings, regional zoom 6..10 vp/deg) ; played games lit with golden ring vs unplayed grayscale dim; map badges show rounds played; long-press 480ms info card (name/tagline/rounds/best/clears/lit badge or Play a round to light it up); 4 distributions natural mosaic rows / scattered id-hash / real world 457 Natural Earth city coords / custom editable layout persisted via ProgressStore planetDist+planetCustom; progressive mount PLANET_RENDER 48 per 35ms; 19 new player-facing strings in all 32 languages without parentheses; --ps planetDist/planetZoom/planetRot', rc810_ok))
 
     ok = all(v for _, v in checks)
     for label, passed in checks:

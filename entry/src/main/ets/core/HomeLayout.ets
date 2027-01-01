@@ -11,10 +11,12 @@
  *   honeycomb 蜂窝：Apple Watch 式六角错位集群，可 2D 拖动浏览、居中放大，点图标开局
  *   gravity   陀螺仪：所有游戏图标是软体圆粒，按设备重力方向（GRAVITY 传感器，免权限）
  *             滚落并推叠到对应的「底部」——持续物理过程，可晃动手机玩
+ *   planet    星球（RC810）：457 个图标镶嵌在 3D 球面上，可拖动旋转；放大平滑展开为世界地图；
+ *             玩过点亮、未玩变暗；分布 自然排布/随机散落/真实世界/我的布局（HomePlanet.ets）
  *
  * 持久化：preferences 的 onemore_progress 库 key = 'homeLayout'（EntryAbility 首帧前恢复）。
  * 变更通知：set() 写 AppStorage('homeLayout') + 递增 AppStorage('layoutRev') → GamesTab 重绘。
- * 调试验收：`--ps layout list|lanes|honeycomb|gravity` → AppStorage('forcedHomeLayout')，
+ * 调试验收：`--ps layout list|lanes|honeycomb|gravity|planet` → AppStorage('forcedHomeLayout')，
  *           只影响本次进程显示，不改写玩家存档（与 forcedBgDate / forcedShapeStyle 同构）。
  */
 export class HomeLayout {
@@ -22,10 +24,12 @@ export class HomeLayout {
   static readonly LANES: string = 'lanes';
   static readonly HONEYCOMB: string = 'honeycomb';
   static readonly GRAVITY: string = 'gravity';
-  static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity'];
+  /** RC810：星球（3D 球面图标星图 → 放大展开世界地图） */
+  static readonly PLANET: string = 'planet';
+  static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity', 'planet'];
 
   static normalize(id: string): string {
-    if (id === 'lanes' || id === 'honeycomb' || id === 'gravity') {
+    if (id === 'lanes' || id === 'honeycomb' || id === 'gravity' || id === 'planet') {
       return id;
     }
     return 'list';
@@ -62,6 +66,6 @@ export class HomeLayout {
   }
 
   static isField(id: string): boolean {
-    return id === 'lanes' || id === 'honeycomb' || id === 'gravity';
+    return id === 'lanes' || id === 'honeycomb' || id === 'gravity' || id === 'planet';
   }
 }

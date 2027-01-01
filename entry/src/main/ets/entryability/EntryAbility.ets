@@ -126,10 +126,10 @@ export default class EntryAbility extends UIAbility {
       }
     } catch (err) { /* 忽略 */ }
 
-    // ★ RC770：首页布局强制（`--ps layout list|lanes|honeycomb|gravity`，只用于真机验收；默认无影响）
+    // ★ RC770/RC810：首页布局强制（`--ps layout list|lanes|honeycomb|gravity|planet`，只用于真机验收；默认无影响）
     try {
       const hly: string = ((want.parameters ?? {}) as Record<string, Object>)['layout'] as string;
-      if (hly === 'list' || hly === 'lanes' || hly === 'honeycomb' || hly === 'gravity') {
+      if (hly === 'list' || hly === 'lanes' || hly === 'honeycomb' || hly === 'gravity' || hly === 'planet') {
         AppStorage.setOrCreate<string>('forcedHomeLayout', hly);
       }
     } catch (err) { /* 忽略 */ }
@@ -147,6 +147,26 @@ export default class EntryAbility extends UIAbility {
       const tlt: string = ((want.parameters ?? {}) as Record<string, Object>)['tilt'] as string;
       if (tlt !== undefined && tlt.length > 0) {
         AppStorage.setOrCreate<string>('forcedTilt', tlt);
+      }
+    } catch (err) { /* 忽略 */ }
+
+    // ★ RC810：星球布局验收注入（`--ps planetDist default|random|world|custom`、`--ps planetZoom 0.8..5`、`--ps planetRot "yaw,pitch"`；只用于真机验收，不写存档）
+    try {
+      const pdt: string = ((want.parameters ?? {}) as Record<string, Object>)['planetDist'] as string;
+      if (pdt === 'default' || pdt === 'random' || pdt === 'world' || pdt === 'custom') {
+        AppStorage.setOrCreate<string>('forcedPlanetDist', pdt);
+      }
+    } catch (err) { /* 忽略 */ }
+    try {
+      const pzm: string = ((want.parameters ?? {}) as Record<string, Object>)['planetZoom'] as string;
+      if (pzm !== undefined && pzm.length > 0) {
+        AppStorage.setOrCreate<string>('forcedPlanetZoom', pzm);
+      }
+    } catch (err) { /* 忽略 */ }
+    try {
+      const prt: string = ((want.parameters ?? {}) as Record<string, Object>)['planetRot'] as string;
+      if (prt !== undefined && prt.length > 0) {
+        AppStorage.setOrCreate<string>('forcedPlanetRot', prt);
       }
     } catch (err) { /* 忽略 */ }
 
@@ -467,6 +487,11 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate<string>('homeLayout', HomeLayout.normalize(hly));
       const ifm: string = pr.getSync('iconForm', '') as string;
       AppStorage.setOrCreate<string>('iconForm', IconForm.normalize(ifm));
+      // ★ RC810：星球分布 / 自定义分布（首帧前恢复）
+      const pdt: string = pr.getSync('planetDist', '') as string;
+      AppStorage.setOrCreate<string>('planetDist', (pdt === 'random' || pdt === 'world' || pdt === 'custom') ? pdt : 'default');
+      const pcu: string = pr.getSync('planetCustom', '') as string;
+      AppStorage.setOrCreate<string>('planetCustom', pcu);
       hilog.info(DOMAIN, 'testTag', 'bgRotateOn = %{public}s bgSlot = %{public}d seq = %{public}d', br, RotateBg.slotForLaunch(seq), seq);
       UiModeMgr.apply(mode);
       hilog.info(DOMAIN, 'testTag', 'uiMode = %{public}s', mode);
