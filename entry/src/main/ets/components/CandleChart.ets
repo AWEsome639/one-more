@@ -20,6 +20,10 @@ export struct CandleChart {
   @Prop chartH: number = 50;
   @Prop spacing: number = 2;
   @Prop showLabels: boolean = true;
+  /** RC817：可点选（统计页三行蜡烛用）—— 选中的那根加半透明高亮，并回调 onPick(i) */
+  @Prop pickable: boolean = false;
+  @Prop selIdx: number = -1;
+  onPick: (i: number) => void = () => {};
   @StorageProp('themeDark') private dark: boolean = false;
 
   private idx(): number[] {
@@ -168,7 +172,11 @@ export struct CandleChart {
         }
         .layoutWeight(1)
         .alignItems(HorizontalAlign.Center)
-      }, (i: number) => String(i) + '|' + String(this.values[i]) + '|' + String(i > 0 ? this.values[i - 1] : 0) + '|' + String(this.chartH) + '|' + String(this.showLabels))
+        .borderRadius(5)
+        .backgroundColor(this.pickable && i === this.selIdx ? (this.dark ? '#24FFFFFF' : '#146366F1') : '#00000000')
+        .onClick(() => { if (this.pickable) { this.onPick(i); } })
+        .id(this.pickable ? ('candle_' + String(i)) : '')
+      }, (i: number) => String(i) + '|' + String(this.values[i]) + '|' + String(i > 0 ? this.values[i - 1] : 0) + '|' + String(this.chartH) + '|' + String(this.showLabels) + '|' + String(this.pickable ? this.selIdx : -9) + '|' + String(this.pickable))
     }
     .width('100%')
     .alignItems(VerticalAlign.Bottom)

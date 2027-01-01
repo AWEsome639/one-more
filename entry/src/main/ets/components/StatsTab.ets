@@ -112,6 +112,8 @@ export struct StatsTab {
   // RC814：近 7 天副图蜡烛 —— 每日通关局数 / 每日游玩分钟（与主图同一时间窗、同一批日号）
   private trendSolved: number[] = [];
   private trendMins: number[] = [];
+  /** RC817：当前选中的那一天（0..6，6 = 今天）—— 点任意一根蜡烛切换，图下方显示当日详情 */
+  @State private selDay: number = 6;
 
   /**
    * ★ 2026-11-08 RTL 判据 —— `const observed` 是**渲染依赖声明，别删**。
@@ -903,7 +905,10 @@ build() {
                 labels: this.trendLbls(),
                 chartH: 50,
                 spacing: 2,
-                showLabels: true
+                showLabels: true,
+                pickable: true,
+                selIdx: this.selDay,
+                onPick: (i: number) => { this.onPickDay(i); }
               })
               if (this.trendCap().length > 0) {
                 Text(this.trendCap())
@@ -921,7 +926,10 @@ build() {
                 values: this.trendSolvedVals(),
                 chartH: 34,
                 spacing: 2,
-                showLabels: false
+                showLabels: false,
+                pickable: true,
+                selIdx: this.selDay,
+                onPick: (i: number) => { this.onPickDay(i); }
               })
               Text(this.t('游玩时长', 'Time played'))
                 .fontSize(FontSize.xxs)
@@ -931,8 +939,20 @@ build() {
                 values: this.trendMinVals(),
                 chartH: 34,
                 spacing: 2,
-                showLabels: false
+                showLabels: false,
+                pickable: true,
+                selIdx: this.selDay,
+                onPick: (i: number) => { this.onPickDay(i); }
               })
+              if (this.dayDetailText().length > 0) {
+                Text(this.dayDetailText())
+                  .fontSize(FontSize.xxs)
+                  .fontWeight(FontWeight.Medium)
+                  .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+                  .width('100%')
+                  .maxLines(3)
+                  .textOverflow({ overflow: TextOverflow.Ellipsis })
+              }
             }
             if (this.weekStat().total === 0) {
               Text(this.t('还没有记录 —— 玩一局就有了', 'No records yet — play a round'))   // ★ 同上
@@ -1054,6 +1074,34 @@ build() {
   private trendMinVals(): number[] {
     this.computeTrend();
     return this.trendMins;
+  }
+
+  /** RC817：某一天的日期标签（与主图刻度同一窗口：今天及前 6 个自然日） */
+  private dayDateText(idx: number): string {
+    const todaySerial: number = RecapStats.daySerialFromMs(Date.now());
+    const c: number[] = RecapStats.civilOfSerial(todaySerial - 6 + idx);
+    let dt: string = this.t('{m}{d}日', '{m} {d}');
+    dt = dt.replace('{m}', this.monthNameFor(c[1]));
+    dt = dt.replace('{d}', Digits(String(c[2]), this.langCode));
+    return dt;
+  }
+
+  /** RC817：选中日的详情行 —— 日期 · 游玩局数 N · 通关局数 M · 游玩时长 X（全部复用既有 32 语键，零新增文案） */
+  private dayDetailText(): string {
+    this.computeTrend();
+    if (this.trendValues.length !== 7) { return ''; }
+    let idx: number = this.selDay;
+    if (idx < 0) { idx = 0; }
+    if (idx > 6) { idx = 6; }
+    const p: string = Digits(String(this.trendValues[idx]), this.langCode);
+    const sc: string = Digits(String(this.trendSolved[idx]), this.langCode);
+    const ms: number = Math.round(this.trendMins[idx] * 60000);
+    return this.dayDateText(idx) + ' · ' + this.t('游玩局数', 'Rounds played') + ' ' + p + ' · ' +
+      this.t('通关局数', 'Rounds cleared') + ' ' + sc + ' · ' + this.t('游玩时长', 'Time played') + ' ' + this.fmtPlaytime(ms);
+  }
+
+  private onPickDay(i: number): void {
+    if (i >= 0 && i <= 6) { this.selDay = i; }
   }
 
   /** 「近期」的一行：图标 + 标签（左）+ 值（右）；值最多占 58%，长游戏名不会把标签挤没 */

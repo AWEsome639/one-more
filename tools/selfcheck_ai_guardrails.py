@@ -3349,6 +3349,33 @@ def main():
         rc816_ui_ok,
     ))
     checks.append(('RC816 new game #459 Connect6 六子棋 (13x13; black opens with one stone then two stones a turn; six-in-a-row wins; draw on full board; 3 AI levels incl. one-reply lookahead; hint with why + undo snapshot per turn; C6_* logs + C6TEST self-test; board kept LTR in RTL; original procedural 256px icon; registry 458 ids / BOARD 57; GAME_NAME+GAME_TAGLINE 31 langs; HowTo 31 langs x 3 bullets; 11 new GameI18n UI keys x 31 langs with placeholders preserved; GameHost dispatch)', rc816_ok))
+    # RC817: 统计页近 7 天三行蜡烛可点选某一天看当日详情（零新增 i18n）
+    rc817_cc = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'CandleChart.ets'), encoding='utf-8').read()
+    rc817_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    rc817_keys_ok = True
+    for _k in ['游玩局数', '通关局数', '游玩时长', '{m}{d}日']:
+        _row = next((ln for ln in rc811_i18n_lines if ln.startswith('  "' + _k + '": {')), '')
+        if _row == '' or not all(('"' + _lg + '": "') in _row for _lg in rc813_langs):
+            rc817_keys_ok = False
+    rc817_ok = all((
+        '@Prop pickable: boolean = false;' in rc817_cc and '@Prop selIdx: number = -1;' in rc817_cc,
+        'onPick: (i: number) => void = () => {};' in rc817_cc,
+        ".id(this.pickable ? ('candle_' + String(i)) : '')" in rc817_cc,
+        'if (this.pickable) { this.onPick(i); }' in rc817_cc,
+        'String(this.pickable ? this.selIdx : -9)' in rc817_cc,
+        'this.pickable && i === this.selIdx' in rc817_cc,
+        '@State private selDay: number = 6;' in rc817_st,
+        'private dayDateText(idx: number): string {' in rc817_st and 'private dayDetailText(): string {' in rc817_st,
+        'private onPickDay(i: number): void {' in rc817_st and 'this.selDay = i;' in rc817_st,
+        rc817_st.count('pickable: true,') == 3 and rc817_st.count('selIdx: this.selDay,') == 3 and rc817_st.count('this.onPickDay(i);') == 3,
+        'values: this.trendVals(),' in rc817_st and 'values: this.trendSolvedVals(),' in rc817_st and 'values: this.trendMinVals(),' in rc817_st,
+        "this.t('游玩局数', 'Rounds played')" in rc817_st and "this.t('通关局数', 'Rounds cleared')" in rc817_st and "this.t('游玩时长', 'Time played')" in rc817_st and "this.t('{m}{d}日', '{m} {d}')" in rc817_st,
+        'this.trendValues.length !== 7' in rc817_st and 'Math.round(this.trendMins[idx] * 60000)' in rc817_st,
+        'K线' not in rc817_st and 'K线' not in rc817_cc,
+        rc814_st.count('CandleChart({') == 3 and rc814_st.count('chartH: 34,') == 2 and rc814_st.count('showLabels: false') == 2,
+        rc817_keys_ok,
+    ))
+    checks.append(('RC817 candlestick pick-a-day: shared CandleChart gains pickable/selIdx/onPick props (selected bar highlight, candle_i ids, key includes selIdx; default off so RecapPanel untouched); StatsTab last-7-days three rows call onPick -> selDay and show date / rounds played / rounds cleared / time played detail (zero new i18n keys; 4 reused keys complete in 30 stored locales); no forbidden two-character name', rc817_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
