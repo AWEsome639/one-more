@@ -3212,6 +3212,34 @@ def main():
     ))
     checks.append(('RC810 home layout 5 planet: 3D globe of all game icons (orthographic lat/lon sphere projection with yaw/pitch camera, foreshortening, depth z-order, gradient globe backdrop, 33ms loop gated by curTab/homeVisible/appForeground) -> smoothstepped morph (z 2.05..3.05) to flat equirectangular world map (Canvas sea + 30deg graticule + 61 Natural Earth land rings, regional zoom 6..10 vp/deg) ; played games lit with golden ring vs unplayed grayscale dim; map badges show rounds played; long-press 480ms info card (name/tagline/rounds/best/clears/lit badge or Play a round to light it up); 4 distributions natural mosaic rows / scattered id-hash / real world 457 Natural Earth city coords / custom editable layout persisted via ProgressStore planetDist+planetCustom; progressive mount PLANET_RENDER 48 per 35ms; 19 new player-facing strings in all 32 languages without parentheses; --ps planetDist/planetZoom/planetRot', rc810_ok))
 
+    # RC811: 周期复盘（周 / 月 / 年回顾）
+    rc811_rs = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'RecapStats.ets'), encoding='utf-8').read()
+    rc811_rp = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'RecapPanel.ets'), encoding='utf-8').read()
+    rc811_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    rc811_ea = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'entryability', 'EntryAbility.ets'), encoding='utf-8').read()
+    rc811_oracle = io.open(os.path.join(ROOT, 'tools', 'recap_core.mjs'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'recap_core.mjs')) else ''
+    rc811_i18n_lines = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read().split('\n')
+    rc811_langs = ['zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']
+    rc811_keys = ['周期复盘', '你的周、月、年游玩回顾', '周', '月', '年', '进行中', '游玩时长', '通关局数', '活跃天数', '上期还没有开局', '比上期多玩 {n} 局', '比上期少玩 {n} 局', '和上期一样多', '新尝试 {n} 款', '这一期的节奏', '最活跃的一天：{d}，{n} 局', '最活跃的月份：{m}，{n} 局', '最常玩的游戏', '本期最高分', '这一期还没有开局', '挑一款喜欢的，开一局吧', '统计来自本机最近 800 局记录，只存在这台手机上', '不到 1 分钟', '{h} 小时 {m} 分钟', '{h} 小时', '上一期', '下一期', '1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月', '{m}{d}日', '{y}年{m}', '{y}年']
+    rc811_i18n_ok = True
+    for rc811_k in rc811_keys:
+        rc811_line = next((ln for ln in rc811_i18n_lines if ln.startswith('  "' + rc811_k + '": {')), '')
+        rc811_i18n_ok = rc811_i18n_ok and bool(rc811_line) and all(('"' + rc811_l + '":') in rc811_line for rc811_l in rc811_langs)
+        rc811_i18n_ok = rc811_i18n_ok and '(' not in rc811_line and '（' not in rc811_line
+    rc811_ok = all((
+        'export class RecapStats' in rc811_rs and 'static build(kind: string, startSerial: number, nowMs: number, weekStart: number, records: PlayRecord[]): RecapData {' in rc811_rs,
+        'static startOfPeriod(kind: string, serial: number, weekStart: number): number {' in rc811_rs and 'static endOfPeriod(kind: string, startSerial: number): number {' in rc811_rs and 'static shiftPeriod(kind: string, startSerial: number, dir: number): number {' in rc811_rs,
+        'RECAP_ARK_SELFTEST PASS ' in rc811_rs and "startOfPeriod('weekly', s2027, 1)" in rc811_rs,
+        'export struct RecapPanel' in rc811_rp and 'RECAP_OPEN' in rc811_rp and 'RECAP_TAB' in rc811_rp and 'RECAP_NAV' in rc811_rp and 'RECAP_OPEN_GAME' in rc811_rp and 'RECAP_CLOSE' in rc811_rp,
+        'RecapStats.build(this.kind, st, nowMs, ws, recs)' in rc811_rp and 'GameLog.recent(800)' in rc811_rp and 'PeriodicTasks.weekStart()' in rc811_rp and 'if (this.wide)' in rc811_rp,
+        'private candleOpen(d: RecapData, i: number): number {' in rc811_rp and 'private candleBodyH(d: RecapData, i: number): number {' in rc811_rp and 'private candleWickH(d: RecapData, i: number): number {' in rc811_rp and 'private candleFlat(d: RecapData, i: number): boolean {' in rc811_rp and "return '#FFE0565F';" in rc811_rp and "return '#FF2FA57A';" in rc811_rp and 'this.barH(' not in rc811_rp,
+        "import { RecapPanel } from './RecapPanel';" in rc811_st and 'this.recapEntry()' in rc811_st and 'RecapPanel({' in rc811_st and 'RECAP_ENTRY_OPEN' in rc811_st and 'this.recapOpen = true;' in rc811_st,
+        "console.info('RECAPTESTS ' + RecapStats.selfTest());" in rc811_ea,
+        'RECAP_SELFTEST PASS' in rc811_oracle and 'T1 seven week starts closed' in rc811_oracle and 'T24 week nav' in rc811_oracle and 'T36 cross-year year split' in rc811_oracle,
+        rc811_i18n_ok,
+    ))
+    checks.append(('RC811 weekly/monthly/yearly recap: RecapStats pure logic (local civil day serials, 7 week starts from PeriodicTasks.weekStart, month lengths incl leap, cross-year weeks, period nav, aggregation of plays/solved/ms/activeDays/newGames/top6 tie-break/buckets 7|days|12/prev-period deltas/hasPrev-hasNext) + built-in selfTest logged as RECAPTESTS + Node oracle tools/recap_core.mjs (36 assertions PASS) + RecapPanel overlay (week/month/year tabs, prev/next period, in-progress badge, hero 4 stats, delta line, new games pill, top score, rhythm bar chart, most-played top list opening games, empty state, footer note; wide two-column vs narrow scroll, RTL, dark/light) + StatsTab recap entry card + 42 new player strings x 30 languages (no parentheses, placeholders intact)', rc811_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

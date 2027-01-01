@@ -29,6 +29,7 @@ import { GAMES, GameMeta, GameCategory, CatCount, categoryList, findGame, colorO
 import { ProgressStore, Keys } from '../core/ProgressStore';
 import { GameLog, PlayRecord } from '../core/GameLog';   // ★ 2026-11-07：近期板块的数据源（每局日志）
 import { LevelHeader, iconOf } from './Common';
+import { RecapPanel } from './RecapPanel';
 import { Haptics } from '../core/Haptics';
 import { I18n, L, TN } from '../core/I18n';
 import { Tv } from '../core/Tv';
@@ -97,6 +98,8 @@ export struct StatsTab {
   @StorageProp('lang') langCode: string = 'zh';
   /** RC692：RC690已拥有的周期称号在统计页身份区同步展示；只读，不在此处领取或切换。 */
   @StorageProp('periodicEquippedTitle') private equippedTitle: string = '';
+  /** RC811：周期复盘覆盖层是否打开（打开后由 RecapPanel 全屏覆盖统计页） */
+  @State private recapOpen: boolean = false;
 
   /**
    * ★ 2026-11-08 RTL 判据 —— `const observed` 是**渲染依赖声明，别删**。
@@ -518,6 +521,8 @@ build() {
         //   ⇒ 复用 Common 里现成的 LevelHeader（和首页同一套数据源，不重复实现）
         // ★ 2026-11-24：这里原来不传 theme ⇒ LevelHeader 用默认 Theme.light()，
         //   深色模式下统计页顶部等级卡仍是白卡（实测 dark_stats.jpeg 整块发白）。
+        // RC811：周期复盘入口（周 / 月 / 年回顾）—— 放在统计页最顶，打开即见
+        this.recapEntry()
         LevelHeader({ theme: this.theme() })
         if (this.equippedTitle.length > 0) {
           this.equippedIdentity()
@@ -578,6 +583,17 @@ build() {
     //   Index 那一层继承进 `Tabs/TabContent`（真机验证：阿语下箭头镜像了、
     //   但标题仍在左、模式胶囊仍是 LTR 顺序 ⇒ 继承没穿透到自定义组件）。
     .direction(this.rtl() ? Direction.Rtl : Direction.Ltr)
+    if (this.recapOpen) {
+      RecapPanel({
+        onClose: () => {
+          this.recapOpen = false;
+        },
+        onOpenGame: (id: string) => {
+          this.recapOpen = false;
+          this.openGame(id);
+        }
+      })
+    }
     }
     .width('100%')
     .height('100%')
@@ -598,6 +614,49 @@ build() {
    *   ⚠️ 原来那两行里「再攒 {n} 点经验就升级」与 LevelHeader 的进度行**逐字相同**，
    *     为了不再制造重复，这里换成「LV 9 → LV 10」。
    */
+  /** RC811：周期复盘入口卡 —— 点击打开全屏 RecapPanel（覆盖在本页 Stack 末尾，zIndex 40） */
+  @Builder
+  recapEntry() {
+    Row({ space: Space.md }) {
+      Stack() {
+        Text('🗓️')
+          .fontSize(20)
+      }
+      .width(42)
+      .height(42)
+      .backgroundColor(this.tint(Palette.amber))
+      .borderRadius(Radius.sm)
+      Column({ space: 2 }) {
+        Text(this.t('周期复盘', 'Recap'))
+          .fontSize(FontSize.md)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(Skin.inkColor(this.theme().ink))
+        Text(this.t('你的周、月、年游玩回顾', 'Your play history by week, month and year'))
+          .fontSize(FontSize.xxs)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+      }
+      .alignItems(HorizontalAlign.Start)
+      .layoutWeight(1)
+      Text(this.rtl() ? '‹' : '›')
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+    }
+    .width('100%')
+    .padding(Space.md)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .border({ width: 1, color: Skin.lineColor(this.theme().line) })
+    .shadow(Shadow.card)
+    .onClick(() => {
+      Haptics.tap();
+      this.recapOpen = true;
+      console.info('RECAP_ENTRY_OPEN');
+    })
+  }
+
   @Builder
   statsChips() {
     Column({ space: Space.sm }) {

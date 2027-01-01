@@ -31,6 +31,7 @@ import { UiMode, UiModeMgr } from '../core/UiMode';
 import { ViewTune } from '../core/ViewTune';
 // ★★★ 2026-10-23 路线 E：游玩记录（路线 B/C/F 的数据地基）
 import { GameLog } from '../core/GameLog';
+import { RecapStats } from '../core/RecapStats';
 // ★★★ 2026-10-23 路线 D：端侧 AI 引擎（探针失败是正常状态，不影响任何玩法）
 import { AiEngine } from '../ai/AiEngine';
 // ★★★ 2026-10-23 路线 B：数独难度模型（11→12→1 手写 MLP，权重 2.7 KB）
@@ -270,6 +271,8 @@ export default class EntryAbility extends UIAbility {
       hilog.info(DOMAIN, 'testTag', '%{public}s', 'ProgressStore ready');
       // ★ 路线 E：游玩记录初始化（同步、内部全兜底，失败只是不落盘，不影响启动）
       GameLog.init(this.context);
+      // ★ RC811：周期复盘纯逻辑自测（只读、无副作用；结果写 hilog RECAPTESTS 供真机核对）
+      console.info('RECAPTESTS ' + RecapStats.selfTest());
       // ★ 路线 D：AI 引擎探针 —— 不 await，绝不让模型加载拖慢首屏
       AiEngine.probe(this.context);
       // ★ 路线 B：读不到权重就永久降级（内部只试一次）
