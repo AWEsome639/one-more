@@ -30,6 +30,8 @@ import { ProgressStore, Keys } from '../core/ProgressStore';
 import { GameLog, PlayRecord } from '../core/GameLog';   // ★ 2026-11-07：近期板块的数据源（每局日志）
 import { LevelHeader, iconOf } from './Common';
 import { RecapPanel } from './RecapPanel';
+import { CandleChart } from './CandleChart';
+import { RecapStats } from '../core/RecapStats';
 import { Haptics } from '../core/Haptics';
 import { I18n, L, TN } from '../core/I18n';
 import { Tv } from '../core/Tv';
@@ -65,6 +67,8 @@ const ICON_SM: number = 32;
 const RECENT_BOX: number = 72;
 const RANK_W: number = 22;
 const BAR_H: number = 8;
+/** RC812：近 7 天蜡烛刻度的短月名（与 RecapPanel 同一组 32 语键「1月…12月」） */
+const RECAP_MONTH_EN: string[] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** 最常玩榜的一行 */
 interface RankItem {
@@ -100,6 +104,11 @@ export struct StatsTab {
   @StorageProp('periodicEquippedTitle') private equippedTitle: string = '';
   /** RC811：周期复盘覆盖层是否打开（打开后由 RecapPanel 全屏覆盖统计页） */
   @State private recapOpen: boolean = false;
+  // RC812：近 7 天每日蜡烛走势（记忆化）
+  private trendKey: string = '';
+  private trendValues: number[] = [];
+  private trendLabels: string[] = [];
+  private trendCaption: string = '';
 
   /**
    * ★ 2026-11-08 RTL 判据 —— `const observed` 是**渲染依赖声明，别删**。
@@ -878,6 +887,24 @@ build() {
             .borderRadius(Radius.md)
         } else {
           Column({ space: Space.sm }) {
+            // RC812：近 7 天每日蜡烛走势（One More 图表统一蜡烛形态）
+            if (this.weekStat().total > 0) {
+              CandleChart({
+                values: this.trendVals(),
+                labels: this.trendLbls(),
+                chartH: 50,
+                spacing: 2,
+                showLabels: true
+              })
+              if (this.trendCap().length > 0) {
+                Text(this.trendCap())
+                  .fontSize(FontSize.xxs)
+                  .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+                  .width('100%')
+                  .maxLines(2)
+                  .textOverflow({ overflow: TextOverflow.Ellipsis })
+              }
+            }
             if (this.weekStat().total === 0) {
               Text(this.t('还没有记录 —— 玩一局就有了', 'No records yet — play a round'))   // ★ 同上
                 .fontSize(FontSize.xs)
@@ -898,6 +925,82 @@ build() {
       }
       .width('100%')
     }
+  }
+
+  /** RC812：近 7 天每日蜡烛走势（open=前一天局数，close=当天局数）—— 复用共享 CandleChart；不新增任何玩家文案 */
+  private monthNameFor(m: number): string {
+    const observed: string = this.langCode;
+    if (observed.length < 0) {
+      return '';
+    }
+    let idx: number = m - 1;
+    if (idx < 0) {
+      idx = 0;
+    }
+    if (idx > 11) {
+      idx = 11;
+    }
+    return L(m + '月', RECAP_MONTH_EN[idx]);
+  }
+
+  private computeTrend(): void {
+    const key: string = this.langCode + '|' + String(this.plays) + '|' + String(GameLog.count()) + '|' + String(this.dayStart());
+    if (key === this.trendKey && this.trendValues.length === 7) {
+      return;
+    }
+    this.trendKey = key;
+    const todaySerial: number = RecapStats.daySerialFromMs(Date.now());
+    const vals: number[] = [0, 0, 0, 0, 0, 0, 0];
+    const labels: string[] = [];
+    const recs: PlayRecord[] = GameLog.recent(LOG_WINDOW);
+    const first: number = todaySerial - 6;
+    for (let i = 0; i < recs.length; i++) {
+      const serial: number = RecapStats.daySerialFromMs(recs[i].t);
+      if (serial >= first && serial <= todaySerial) {
+        const idx: number = serial - first;
+        if (idx >= 0 && idx < 7) {
+          vals[idx] = vals[idx] + 1;
+        }
+      }
+    }
+    let bestIdx: number = -1;
+    let bestCnt: number = 0;
+    for (let k = 0; k < 7; k++) {
+      const c: number[] = RecapStats.civilOfSerial(first + k);
+      labels.push(Digits(String(c[2]), this.langCode));
+      if (vals[k] > bestCnt) {
+        bestCnt = vals[k];
+        bestIdx = k;
+      }
+    }
+    let cap: string = '';
+    if (bestIdx >= 0) {
+      const bc: number[] = RecapStats.civilOfSerial(first + bestIdx);
+      let dt: string = this.t('{m}{d}日', '{m} {d}');
+      dt = dt.replace('{m}', this.monthNameFor(bc[1]));
+      dt = dt.replace('{d}', Digits(String(bc[2]), this.langCode));
+      cap = this.t('最活跃的一天：{d}，{n} 局', 'Busiest day: {d}, {n} rounds');
+      cap = cap.replace('{d}', dt);
+      cap = cap.replace('{n}', Digits(String(bestCnt), this.langCode));
+    }
+    this.trendValues = vals;
+    this.trendLabels = labels;
+    this.trendCaption = cap;
+  }
+
+  private trendVals(): number[] {
+    this.computeTrend();
+    return this.trendValues;
+  }
+
+  private trendLbls(): string[] {
+    this.computeTrend();
+    return this.trendLabels;
+  }
+
+  private trendCap(): string {
+    this.computeTrend();
+    return this.trendCaption;
   }
 
   /** 「近期」的一行：图标 + 标签（左）+ 值（右）；值最多占 58%，长游戏名不会把标签挤没 */

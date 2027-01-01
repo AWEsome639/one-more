@@ -16,6 +16,7 @@
  * 日志：RECAP_OPEN / RECAP_TAB / RECAP_NAV / RECAP_OPEN_GAME / RECAP_CLOSE（含 kind/key/plays/solved/ms/days/games/prev）。
  */
 import { RotateBgLayer } from './RotateBgLayer';
+import { CandleChart } from './CandleChart';
 import { FontSize, Space, Radius, Theme, Shadow, Palette } from '../core/Design';
 import { Skin } from '../core/Skin';
 import { I18n, L, TN, Digits } from '../core/I18n';
@@ -302,85 +303,6 @@ export struct RecapPanel {
     return mx;
   }
 
-  /** ── 蜡烛图（走势线）几何：每根蜡烛 open = 前一格局数、close = 本格局数 ──
-   * 可画区高 40vp（基线 y=46，最高点 y=6），上下影线各 4vp；上涨珊瑚红、下跌翠绿、平盘横线。
-   * 奥森 2027-01-01：One More 里图表只用这种蜡烛形态，界面不写那两个字。 */
-  private candleScale(d: RecapData): number {
-    let mx: number = this.maxBucket(d);
-    if (mx < 1) {
-      mx = 1;
-    }
-    return mx;
-  }
-
-  private candleOpen(d: RecapData, i: number): number {
-    return i <= 0 ? 0 : d.buckets[i - 1];
-  }
-
-  private candleClose(d: RecapData, i: number): number {
-    return d.buckets[i];
-  }
-
-  private candleActive(d: RecapData, i: number): boolean {
-    return this.candleOpen(d, i) > 0 || this.candleClose(d, i) > 0;
-  }
-
-  private candleFlat(d: RecapData, i: number): boolean {
-    return this.candleOpen(d, i) === this.candleClose(d, i);
-  }
-
-  private candleColor(d: RecapData, i: number): string {
-    const o: number = this.candleOpen(d, i);
-    const c: number = this.candleClose(d, i);
-    if (c > o) {
-      return '#FFE0565F';
-    }
-    if (c < o) {
-      return '#FF2FA57A';
-    }
-    return this.dark ? '#FFD0D7E4' : '#FF5B6B80';
-  }
-
-  private candleBodyTop(d: RecapData, i: number): number {
-    const mx: number = this.candleScale(d);
-    const o: number = this.candleOpen(d, i) / mx * 40;
-    const c: number = this.candleClose(d, i) / mx * 40;
-    const hi: number = Math.max(o, c);
-    const lo: number = Math.min(o, c);
-    if (hi === lo) {
-      return 45 - hi;
-    }
-    const h: number = Math.max(2, hi - lo);
-    return 46 - lo - h;
-  }
-
-  private candleBodyH(d: RecapData, i: number): number {
-    const mx: number = this.candleScale(d);
-    const o: number = this.candleOpen(d, i) / mx * 40;
-    const c: number = this.candleClose(d, i) / mx * 40;
-    const hi: number = Math.max(o, c);
-    const lo: number = Math.min(o, c);
-    if (hi === lo) {
-      return 2;
-    }
-    return Math.max(2, hi - lo);
-  }
-
-  private candleWickTop(d: RecapData, i: number): number {
-    const mx: number = this.candleScale(d);
-    const o: number = this.candleOpen(d, i) / mx * 40;
-    const c: number = this.candleClose(d, i) / mx * 40;
-    let top: number = 46 - Math.max(o, c) - 4;
-    if (top < 0) {
-      top = 0;
-    }
-    return top;
-  }
-
-  private candleWickH(d: RecapData, i: number): number {
-    return this.candleBodyH(d, i) + 8;
-  }
-
   private bucketIdx(n: number): number[] {
     const out: number[] = [];
     for (let i = 0; i < n; i++) {
@@ -389,16 +311,20 @@ export struct RecapPanel {
     return out;
   }
 
-  private bucketLabel(d: RecapData, i: number): string {
+  /** 蜡烛图刻度：周=日期号（7 个）、年=月份号（12 个）；月视图不画逐柱刻度（改用下方首尾日号 1…N） */
+  private chartLabels(d: RecapData): string[] {
+    const out: string[] = [];
     if (d.kind === RecapStats.WEEKLY) {
-      const c: number[] = RecapStats.civilOfSerial(d.startSerial + i);
-      return this.num(c[2]);
+      for (let i = 0; i < d.buckets.length; i++) {
+        const c: number[] = RecapStats.civilOfSerial(d.startSerial + i);
+        out.push(this.num(c[2]));
+      }
+    } else if (d.kind === RecapStats.YEARLY) {
+      for (let i = 0; i < d.buckets.length; i++) {
+        out.push(this.num(i + 1));
+      }
     }
-    if (d.kind === RecapStats.YEARLY) {
-      return this.num(i + 1);
-    }
-    // 月视图 31 根细柱放不下刻度：改在柱状图下方显示首尾日号（见 rhythmCard）
-    return '';
+    return out;
   }
 
   private iconOf(id: string): Resource {
@@ -702,56 +628,14 @@ export struct RecapPanel {
         .fontWeight(FontWeight.Bold)
         .fontColor(this.ink())
         .maxLines(1)
-      // 蜡烛图：open = 前一格局数、close = 本格局数；带上下影线；平盘画横线或短十字
-      Row({ space: 2 }) {
-        ForEach(this.bucketIdx(this.data().buckets.length), (i: number) => {
-          Column({ space: 2 }) {
-            Stack({ alignContent: Alignment.Top }) {
-              if (this.candleActive(this.data(), i)) {
-                Column()
-                  .width(1.5)
-                  .height(this.candleWickH(this.data(), i))
-                  .borderRadius(1)
-                  .backgroundColor(this.candleColor(this.data(), i))
-                  .translate({ y: this.candleWickTop(this.data(), i) })
-              }
-              if (this.candleFlat(this.data(), i) && this.candleActive(this.data(), i)) {
-                Column()
-                  .width('56%')
-                  .height(2)
-                  .borderRadius(1)
-                  .backgroundColor(this.candleColor(this.data(), i))
-                  .translate({ y: this.candleBodyTop(this.data(), i) })
-              } else if (this.candleActive(this.data(), i)) {
-                Column()
-                  .width('64%')
-                  .height(this.candleBodyH(this.data(), i))
-                  .borderRadius(1.5)
-                  .backgroundColor(this.candleColor(this.data(), i))
-                  .translate({ y: this.candleBodyTop(this.data(), i) })
-              } else {
-                Column()
-                  .width('52%')
-                  .height(1.5)
-                  .borderRadius(1)
-                  .backgroundColor(this.dark ? '#40FFFFFF' : '#303B5E8C')
-                  .translate({ y: 45 })
-              }
-            }
-            .width('100%')
-            .height(50)
-            Text(this.bucketLabel(this.data(), i))
-              .fontSize(8.5)
-              .fontColor(this.faint())
-              .maxLines(1)
-          }
-          .layoutWeight(1)
-          .alignItems(HorizontalAlign.Center)
-          .height(66)
-        }, (i: number) => String(i) + '#' + String(this.data().kind) + '|' + String(this.data().startSerial) + '|' + String(this.data().buckets[i]) + '|' + String(i > 0 ? this.data().buckets[i - 1] : 0))
-      }
-      .width('100%')
-      .alignItems(VerticalAlign.Bottom)
+      // 蜡烛走势图：open = 前一格局数、close = 本格局数；带上下影线；平盘横线/短十字（共享组件）
+      CandleChart({
+        values: this.data().buckets,
+        labels: this.chartLabels(this.data()),
+        chartH: 50,
+        spacing: 2,
+        showLabels: this.data().kind !== RecapStats.MONTHLY
+      })
       if (this.data().kind === RecapStats.MONTHLY) {
         Row() {
           Text(this.num(1))

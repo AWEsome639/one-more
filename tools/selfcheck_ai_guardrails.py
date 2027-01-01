@@ -3215,6 +3215,7 @@ def main():
     # RC811: 周期复盘（周 / 月 / 年回顾）
     rc811_rs = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'RecapStats.ets'), encoding='utf-8').read()
     rc811_rp = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'RecapPanel.ets'), encoding='utf-8').read()
+    rc811_cc = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'CandleChart.ets'), encoding='utf-8').read()
     rc811_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
     rc811_ea = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'entryability', 'EntryAbility.ets'), encoding='utf-8').read()
     rc811_oracle = io.open(os.path.join(ROOT, 'tools', 'recap_core.mjs'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'recap_core.mjs')) else ''
@@ -3232,13 +3233,30 @@ def main():
         'RECAP_ARK_SELFTEST PASS ' in rc811_rs and "startOfPeriod('weekly', s2027, 1)" in rc811_rs,
         'export struct RecapPanel' in rc811_rp and 'RECAP_OPEN' in rc811_rp and 'RECAP_TAB' in rc811_rp and 'RECAP_NAV' in rc811_rp and 'RECAP_OPEN_GAME' in rc811_rp and 'RECAP_CLOSE' in rc811_rp,
         'RecapStats.build(this.kind, st, nowMs, ws, recs)' in rc811_rp and 'GameLog.recent(800)' in rc811_rp and 'PeriodicTasks.weekStart()' in rc811_rp and 'if (this.wide)' in rc811_rp,
-        'private candleOpen(d: RecapData, i: number): number {' in rc811_rp and 'private candleBodyH(d: RecapData, i: number): number {' in rc811_rp and 'private candleWickH(d: RecapData, i: number): number {' in rc811_rp and 'private candleFlat(d: RecapData, i: number): boolean {' in rc811_rp and "return '#FFE0565F';" in rc811_rp and "return '#FF2FA57A';" in rc811_rp and 'this.barH(' not in rc811_rp,
+        "import { CandleChart } from './CandleChart';" in rc811_rp and 'CandleChart({' in rc811_rp and 'private chartLabels(d: RecapData): string[] {' in rc811_rp and 'this.barH(' not in rc811_rp and 'private candleOpen' not in rc811_rp and all(('export struct CandleChart' in rc811_cc, 'private bodyTop(i: number): number {' in rc811_cc, 'private bodyH(i: number): number {' in rc811_cc, 'private wickH(i: number): number {' in rc811_cc, 'private flat(i: number): boolean {' in rc811_cc, "return '#FFE0565F';" in rc811_cc, "return '#FF2FA57A';" in rc811_cc, '@Prop values: number[] = [];' in rc811_cc)),
         "import { RecapPanel } from './RecapPanel';" in rc811_st and 'this.recapEntry()' in rc811_st and 'RecapPanel({' in rc811_st and 'RECAP_ENTRY_OPEN' in rc811_st and 'this.recapOpen = true;' in rc811_st,
         "console.info('RECAPTESTS ' + RecapStats.selfTest());" in rc811_ea,
         'RECAP_SELFTEST PASS' in rc811_oracle and 'T1 seven week starts closed' in rc811_oracle and 'T24 week nav' in rc811_oracle and 'T36 cross-year year split' in rc811_oracle,
         rc811_i18n_ok,
     ))
     checks.append(('RC811 weekly/monthly/yearly recap: RecapStats pure logic (local civil day serials, 7 week starts from PeriodicTasks.weekStart, month lengths incl leap, cross-year weeks, period nav, aggregation of plays/solved/ms/activeDays/newGames/top6 tie-break/buckets 7|days|12/prev-period deltas/hasPrev-hasNext) + built-in selfTest logged as RECAPTESTS + Node oracle tools/recap_core.mjs (36 assertions PASS) + RecapPanel overlay (week/month/year tabs, prev/next period, in-progress badge, hero 4 stats, delta line, new games pill, top score, rhythm bar chart, most-played top list opening games, empty state, footer note; wide two-column vs narrow scroll, RTL, dark/light) + StatsTab recap entry card + 42 new player strings x 30 languages (no parentheses, placeholders intact)', rc811_ok))
+
+    # RC812: 蜡烛走势形态推广 I —— 共享 CandleChart + StatsTab 近 7 天每日走势（零新增 i18n）
+    rc812_cc = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'CandleChart.ets'), encoding='utf-8').read()
+    rc812_st = rc811_st
+    rc812_rp = rc811_rp
+    rc812_keys_ok = all(any(ln.startswith('  "' + k + '": {') for ln in rc811_i18n_lines) for k in ['近 7 天', '最活跃的一天：{d}，{n} 局', '{m}{d}日', '1月', '12月', '{n} 局'])
+    rc812_ok = all((
+        'export struct CandleChart' in rc812_cc and '@Prop values: number[] = [];' in rc812_cc and '@Prop labels: string[] = [];' in rc812_cc and '@Prop chartH: number = 50;' in rc812_cc and '@StorageProp(\'themeDark\') private dark: boolean = false;' in rc812_cc,
+        'private bodyTop(i: number): number {' in rc812_cc and 'private wickTop(i: number): number {' in rc812_cc and 'private wickH(i: number): number {' in rc812_cc and '.translate({ y: this.wickTop(i) })' in rc812_cc and '.translate({ y: this.bodyTop(i) })' in rc812_cc and "return this.o(i) === this.c(i);" in rc812_cc,
+        "console.info" not in rc812_cc and 'K线' not in rc812_cc and 'K线' not in rc812_st and 'K线' not in rc812_rp,
+        "import { CandleChart } from './CandleChart';" in rc812_rp and 'CandleChart({' in rc812_rp and 'showLabels: this.data().kind !== RecapStats.MONTHLY' in rc812_rp and 'private chartLabels(d: RecapData): string[] {' in rc812_rp,
+        "import { CandleChart } from './CandleChart';" in rc812_st and "import { RecapStats } from '../core/RecapStats';" in rc812_st,
+        'private computeTrend(): void {' in rc812_st and 'GameLog.recent(LOG_WINDOW)' in rc812_st and 'RecapStats.daySerialFromMs(recs[i].t)' in rc812_st and 'CandleChart({' in rc812_st and 'values: this.trendVals(),' in rc812_st and 'labels: this.trendLbls(),' in rc812_st and 'chartH: 50,' in rc812_st and 'showLabels: true' in rc812_st and 'this.weekStat().total > 0' in rc812_st,
+        "this.t('最活跃的一天：{d}，{n} 局', 'Busiest day: {d}, {n} rounds')" in rc812_st and "this.t('{m}{d}日', '{m} {d}')" in rc812_st,
+        rc812_keys_ok,
+    ))
+    checks.append(('RC812 candlestick visual-language rollout I: shared CandleChart component (open=prev value / close=current value, coral red up #E0565F, green down #2FA57A, 4vp upper/lower wicks, flat cross / zero dash, @Prop values+labels+chartH, dark-aware, reactive ForEach keys) reused by RecapPanel rhythm card and StatsTab Last-7-days card (daily plays from GameLog.recent(800) via RecapStats civil-day serials, day-number ticks, busiest-day caption using existing 32-language keys 最活跃的一天：{d}，{n} 局 / {m}{d}日 / 1月..12月); zero new i18n keys; UI never contains the literal two-character name', rc812_ok))
 
     ok = all(v for _, v in checks)
     for label, passed in checks:
