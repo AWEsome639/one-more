@@ -3298,6 +3298,18 @@ def main():
         rc814_keys_ok,
     ))
     checks.append(('RC814 candlestick rollout III: StatsTab last-7-days card now shows three candlestick rows from one memoised computeTrend pass (main: plays w/ day ticks + busiest-day caption; sub: daily cleared counts and daily play minutes from GameLog.recent(800), chartH 34, no duplicated ticks), labels reuse existing 32-language keys 游玩局数 / 通关局数 / 游玩时长 (zero new i18n keys), no forbidden two-character name in the file', rc814_ok))
+    # RC815: 逐语核查修复 —— 统计页四宫格标题不再二次取词（TG() 结果当 zh 键 → EXTRA 落空退英文）
+    rc815_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    rc815_ok = all((
+        "this.statCell('🏆', String(Math.max(this.solvedShown, this.totalSolved)), '局', 'rounds', '通关了', 'Cleared', Palette.amber)" in rc815_st,
+        "this.statCell('🎯', String(Math.max(this.playsShown, this.plays)), '局', 'rounds', '一共玩了', 'Played', this.accentColor())" in rc815_st,
+        "this.statCell('⏱️', this.durationText(), '', '', '玩了多久', 'Time played', Palette.emerald)" in rc815_st,
+        "this.statCell('🧩', ProgressStore.playedKinds() + '/' + GAMES.length, '款', 'games', '玩过几款', 'Tried', Palette.violet)" in rc815_st,
+        "TG('通关了')" not in rc815_st and "TG('一共玩了')" not in rc815_st and "TG('玩了多久')" not in rc815_st and "TG('玩过几款')" not in rc815_st,
+        all(any(ln.startswith('  "' + k + '": {') and all(('"' + lg + '": "') in ln for lg in rc813_langs) for ln in rc811_i18n_lines) for k in ['通关了', '一共玩了', '玩了多久', '玩过几款']),
+        'Text(this.t(labelZh, labelEn))' in rc815_st,
+    ))
+    checks.append(('RC815 multilingual fix from RTL/script sweep: StatsTab statGrid passes zh literals (通关了/一共玩了/玩了多久/玩过几款) into statCell so this.t() hits the 30-language EXTRA rows instead of re-looking-up a TG()-translated string and falling back to English (Tried/Time played seen in de/ru/ar/he/fa/ur/hi/mr); the four EXTRA rows carry all 30 languages', rc815_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
