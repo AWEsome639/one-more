@@ -1,0 +1,85 @@
+{
+ "round": 89,
+ "rc": "RC805",
+ "game": "#457 德冯 DVONN",
+ "verdict": "Selected dvonn_icon_a: a chunky stack of five ivory and midnight-navy stone discs on a soft honeycomb of cream hexagonal tiles, with exactly three glowing crimson anchor discs tied to the stack by a looping hand-painted red thread and two small loose ivory discs; pale cream to powder-blue and lavender watercolor wash with light specks. Best rules fidelity (stacking, three red anchors, hex spaces, connection thread), strongest 48 px two-tone silhouette and clean center cluster.",
+ "icon": {
+  "file": "gico_dvonn.png",
+  "bytes": 139870,
+  "sha256": "b9b3c7f41feef4c18d8671021baa572959a16ab11d28c59bec2e2ef6c87ee67c",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#DCC6B9",
+  "tint_method": "72 angles x radii 0.40/0.44/0.47 on the 256 RGBA icon (alpha>180), n=216"
+ },
+ "source": {
+  "raw": "out/art_rc805_icon/jobs/dvonn_icon_a/dvonn_icon_a.png",
+  "raw_bytes": 2588697,
+  "raw_sha256": "64078668742acacb00f714a612b92dacc8536c0d740701af564600905bb16953",
+  "src_1024": "assets/rc805_dvonn/icon_src_1024.png",
+  "src_bytes": 1763302,
+  "src_sha256": "41f518f476bdad339c00e1f5ed82a6ae76b59043c73141ba0432535cbf5b1236",
+  "mask": "raw alpha normalised to opaque (straight-alpha RGB kept, alpha dropped), then rounded-rectangle radius 224 mask at 4x supersampling (LANCZOS) -> icon_src_1024.png; resized LANCZOS to 256 RGBA gico_dvonn.png (PNG optimize=True, no extra chunks: IHDR sRGB gAMA pHYs IDAT IEND)"
+ },
+ "candidates": [
+  {
+   "id": "dvonn_icon_a",
+   "file": "out/art_rc805_icon/jobs/dvonn_icon_a/dvonn_icon_a.png",
+   "bytes": 2588697,
+   "sha256": "64078668742acacb00f714a612b92dacc8536c0d740701af564600905bb16953",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 68.0,
+   "selected": true,
+   "verdict": "selected: tall warm-ivory and midnight-navy stone disc stack standing on a cream honeycomb patch, with three bright crimson anchor discs joined by a hand-painted red thread and two loose ivory discs; warm lavender-blue-and-cream watercolor wash with light speckles; clearest read of stacking + staying linked to three red anchors, strongest 48 px silhouette."
+  },
+  {
+   "id": "dvonn_icon_b",
+   "file": "out/art_rc805_icon/jobs/dvonn_icon_b/dvonn_icon_b.png",
+   "bytes": 2743237,
+   "sha256": "09e5e7a0354be7ea0923de6032e87ad7b97ebc60efa628b03337c77ddd690eb0",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 64.0,
+   "selected": false,
+   "verdict": "runner-up: seven pale ink-outlined hexagon tiles holding a central stack and four crimson discs linked by glowing golden ripples; elegant board abstraction, but depicts four red discs instead of three and reads flatter at 48 px."
+  },
+  {
+   "id": "dvonn_icon_c",
+   "file": "out/art_rc805_icon/jobs/dvonn_icon_c/dvonn_icon_c.png",
+   "bytes": 2468521,
+   "sha256": "ec88eb4b46b80d1d9516a4a74df0c2bc8e21f8f68ee6cc19dc80ad3280fccda0",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "attempts": 1,
+   "elapsed_s": 72.0,
+   "selected": false,
+   "verdict": "third: hero tower of five discs alternating ivory and navy, crowned by a glowing crimson ringed anchor disc, with faint golden hexagon outlines, snow mountains, pines and a red ribbon over crimson pebbles; gorgeous winter storybook scene but busier background at 48 px."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli 2.40.2, @bytedance/doubao-cli scripts/run.cjs -C <jobdir> -p <prompt> --permission-mode always_allow --output-format json), 3 candidates launched in parallel by out/art_rc805_icon/pool.py with explicit Windows user env; attempt 1 succeeded for all three (68 s / 64 s / 72 s); 1024x1024 PNG RGBA.",
+ "prompt": "Subject: a hand-painted watercolor game icon for an abstract stacking-and-connection board game, seen flat from above at a slight angle. In the centre, filling about three quarters of the square, stands a chunky tall stack of five rounded circular stone discs in warm ivory and deep midnight-navy, stacked slightly off-centre like a playful tower, each disc with thick hand-inked rims and soft watercolor shading. Around the base of the stack, on a soft honeycomb patch of seven pale cream hexagonal tiles, lie three glowing crimson-red anchor discs arranged in a loose triangle; a thin hand-painted crimson thread loops around and connects the three red discs to the tower, with tiny golden knots where the thread touches the discs. Two or three small ivory discs loll nearby. Background: soft watercolor wash from warm cream at the edges to pale powder-blue and dusky lavender behind the stack, with faint snow-like speckles. Palette: ivory, midnight navy, glowing crimson, warm gold, cream; bold clean watercolor shapes with thick rounded dark outlines, cozy storybook game icon style, stylized toy-like proportions. Readable at 48 px: the red-and-ivory tower and crimson thread silhouette must stay clear. No text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no third-party characters or brands, no existing commercial product artwork; no human hands or faces. Bold simple shapes with a clean 48 px silhouette: the stack and three red anchor discs fill about three quarters of the frame. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename dvonn_icon_a.png. Work autonomously without asking questions. Save the final image file as D:/work/out/art_rc805_icon/jobs/dvonn_icon_a/dvonn_icon_a.png .",
+ "review": "Lead viewed all three full 1024 frames directly (read_image): no text, no letters, no digits, no watermark, no signature, no third-party characters or brands, no people. Selected dvonn_icon_a for rules fidelity (three crimson anchor discs, tall stack, hex tiles, red connecting thread), silhouette and warm watercolor look; make_icon.py regenerated 256 RGBA and tint (#DCC6B9, n=216); verify checks: bytes 139870, sha256 b9b3c7f4..., IHDR 256x256 8-bit RGBA, chunks only IHDR/IDAT/IEND, corners alpha=0, centre alpha=255, alpha counts 2280/62324/932.",
+ "recipe": [
+  "1. Wrote out/art_rc805_icon/jobs.json (3 prompts A/B/C) and pool.py (adapted from art_rc804_icon) and launched the doubao CLI agents in parallel.",
+  "2. Each agent saved a 1024x1024 PNG in out/art_rc805_icon/jobs/<id>/<id>.png; jobs.json updated with dims/mode/bytes/sha256/elapsed.",
+  "3. Lead inspected the three images with read_image and picked dvonn_icon_a.",
+  "4. Ran make_icon.py dvonn_icon_a -> assets/rc805_dvonn/icon_raw_1024.png (byte copy), icon_src_1024.png (alpha normalised + radius-224 rounded mask), entry/src/main/resources/base/media/gico_dvonn.png (256 RGBA, 139,870 B), tint.txt (#DCC6B9, n=216), process_report.json.",
+  "5. IconTint.ets case 'dvonn' -> '#DCC6B9' (456 cases); GameIcons.ets case 'dvonn' -> gico_dvonn; GameRegistry 456 games (BOARD 56)."
+ ],
+ "note": "Icon generated for RC805 (#457 德冯 DVONN, abstract stacking-and-connection board game): hand-painted watercolor style with ivory and midnight-navy stone discs stacked on hexagonal cream tiles and three crimson anchor discs tied by a red thread. Prompt forbade text/letters/numbers/watermark/logo/third-party brands and existing commercial product artwork. Files: assets/rc805_dvonn/{icon_raw_1024.png, icon_src_1024.png, PROVENANCE.json}; entry/src/main/resources/base/media/gico_dvonn.png."
+}
