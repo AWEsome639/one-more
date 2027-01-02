@@ -3497,6 +3497,23 @@ def main():
         rc823_i18n_ok,
     ))
     checks.append(('RC823 result-overlay score candlesticks pickable: GameHost refreshScoreTrend also stores per-round timestamps (histDates parallel to histVals, okTrend guard, histPick reset on each refresh); overlay CandleChart gains pickable/selIdx/onPick via onHistPick and shows a detail line date / score built from existing 32-language keys ({m}{d}日, 1月..12月, 得分) and localized digits; zero new i18n; RC813 assertions preserved', rc823_ok))
+    # RC824: 一局到底近 7 日得分蜡烛可点选 + 默认高亮最近有成绩的一天（零新增 i18n）
+    rc824_i18n_ok = True
+    for _k in ['得分', '{m}{d}日', '1月', '12月']:
+        _row = next((ln for ln in rc811_i18n_lines if ln.startswith('  "' + _k + '": {')), '')
+        if _row == '' or not all(('"' + _lg + '": "') in _row for _lg in rc813_langs):
+            rc824_i18n_ok = False
+    rc824_ok = all((
+        "import { Digits, L } from '../core/I18n';" in rc813_omr,
+        '@State private histPick: number = -1;' in rc813_omr and 'this.histPick = -1;' in rc813_omr,
+        'private histDays(): string[] {' in rc813_omr and 'private pickedHistIdx(count: number): number {' in rc813_omr and 'private onHistPick(i: number): void {' in rc813_omr and 'private histDetailText(): string {' in rc813_omr,
+        'pickable: true,' in rc813_omr and 'selIdx: this.pickedHistIdx(this.histScores().length),' in rc813_omr and 'onPick: (i: number) => { this.onHistPick(i); }' in rc813_omr,
+        "L('{m}{d}日', '{m} {d}')" in rc813_omr and "L('得分', 'Score')" in rc813_omr and "L(m + '月', men[m - 1])" in rc813_omr,
+        'if (this.histDetailText().length > 0) {' in rc813_omr and 'Text(this.histDetailText())' in rc813_omr,
+        'K线' not in rc813_omr and 'values: this.histScores(),' in rc813_omr and 'chartH: 46,' in rc813_omr and 'showLabels: true' in rc813_omr and 'private histScores(): number[] {' in rc813_omr and 'private histLabels(): string[] {' in rc813_omr,
+        rc824_i18n_ok,
+    ))
+    checks.append(('RC824 One More Run last-7-days candlesticks pickable with default highlight: histDays parsed from omrDailyHistory; pickedHistIdx default = last day with score>0 (or last entry), manual histPick overrides; onHistPick + histDetailText show date / score via existing 32-language keys ({m}{d}日, 1月..12月, 得分) with L() and Digits; CandleChart gains pickable/selIdx/onPick and detail Text; zero new i18n; RC813 assertions preserved', rc824_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

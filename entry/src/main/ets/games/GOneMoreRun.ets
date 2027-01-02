@@ -18,7 +18,7 @@ import { Skin } from '../core/Skin';
 import { ProgressStore } from '../core/ProgressStore';
 import { AppClock } from '../core/AppClock';
 import { LanRace } from '../core/LanRace';
-import { Digits } from '../core/I18n';
+import { Digits, L } from '../core/I18n';
 import { CandleChart } from '../components/CandleChart';
 
 const KIND_REFLEX: number = 0;
@@ -70,6 +70,8 @@ export struct GOneMoreRun {
   @State private mod: number = 0;
   /** RC813：近 7 日挑战记录（day:score 逗号串）—— @StorageProp 让跑完每日挑战后蜡烛立刻重绘 */
   @StorageProp('omrDailyHistory') private dailyHist: string = '';
+  /** RC824：近 7 日蜡烛可点选（-1 = 未手选，默认高亮最近有成绩的一天） */
+  @State private histPick: number = -1;
 
   private timer: number = -1;
   private tickMs: number = 100;
@@ -83,6 +85,7 @@ export struct GOneMoreRun {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    this.histPick = -1;
     this.dailyKey = this.dayKey();
     this.dailyBest = ProgressStore.omrDailyBest(this.dailyKey);
     this.runSelfTest();
@@ -521,6 +524,67 @@ LanRace.noteDone();
     return out;
   }
 
+  /** RC824：与 histScores 对齐的日期串（YYYYMMDD，过滤测试日期） */
+  private histDays(): string[] {
+    const out: string[] = [];
+    const raw: string = this.dailyHist;
+    if (raw.length === 0) { return out; }
+    const parts: string[] = raw.split(',');
+    for (let i = 0; i < parts.length; i++) {
+      const idx: number = parts[i].indexOf(':');
+      if (idx > 0) {
+        const day: string = parts[i].substring(0, idx);
+        if (parseInt(day.substring(0, 4), 10) >= 2000 && day.length >= 8) {
+          out.push(day);
+        }
+      }
+    }
+    return out;
+  }
+
+  /** RC824：当前高亮 / 详情的格 —— 手动点选优先；否则默认最后一个有分数 (>0) 的格；全 0 则最后一格 */
+  private pickedHistIdx(count: number): number {
+    if (count <= 0) { return -1; }
+    if (this.histPick >= 0 && this.histPick < count) { return this.histPick; }
+    const vals: number[] = this.histScores();
+    for (let i = vals.length - 1; i >= 0; i--) {
+      if (vals[i] > 0) { return i; }
+    }
+    return vals.length - 1;
+  }
+
+  private onHistPick(i: number): void {
+    const cnt: number = this.histScores().length;
+    if (i < 0 || i >= cnt) { return; }
+    this.histPick = i;
+    try {
+      Haptics.tick();
+    } catch (e) {
+    }
+  }
+
+  /** RC824：选中那天的详情 —— 「12月31日 · 得分 880」（复用既有 {m}{d}日 / 1月…12月 / 得分 键与本语数字，零新增 i18n） */
+  private histDetailText(): string {
+    const observed: string = this.langCode;
+    if (observed.length < 0) { return ''; }
+    const vals: number[] = this.histScores();
+    const days: string[] = this.histDays();
+    const idx: number = this.pickedHistIdx(vals.length);
+    if (idx < 0 || idx >= vals.length || idx >= days.length) { return ''; }
+    const day: string = days[idx];
+    if (day.length < 8) { return ''; }
+    let m: number = parseInt(day.substring(4, 6), 10);
+    let d: number = parseInt(day.substring(6, 8), 10);
+    if (m < 1) { m = 1; }
+    if (m > 12) { m = 12; }
+    if (d < 1) { d = 1; }
+    const men: string[] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    let ds: string = L('{m}{d}日', '{m} {d}');
+    ds = ds.replace('{m}', L(m + '月', men[m - 1]));
+    ds = ds.replace('{d}', Digits(String(d), this.langCode));
+    return ds + ' · ' + L('得分', 'Score') + ' ' + Digits(String(vals[idx]), this.langCode);
+  }
+
   /** 极小屏（高 <340vp）兜底的一行数字摘要（不占蜡烛高度；手机/折叠/平板都画蜡烛） */
   private histText(): string {
     const vals: number[] = this.histScores();
@@ -557,8 +621,21 @@ LanRace.noteDone();
                   labels: this.histLabels(),
                   chartH: 46,
                   spacing: 3,
-                  showLabels: true
+                  showLabels: true,
+                  pickable: true,
+                  selIdx: this.pickedHistIdx(this.histScores().length),
+                  onPick: (i: number) => { this.onHistPick(i); }
                 })
+                if (this.histDetailText().length > 0) {
+                  Text(this.histDetailText())
+                    .fontSize(FontSize.xxs)
+                    .fontWeight(FontWeight.Medium)
+                    .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+                    .width('100%')
+                    .textAlign(TextAlign.Center)
+                    .maxLines(2)
+                    .textOverflow({ overflow: TextOverflow.Ellipsis })
+                }
               }
               .width('100%')
               .constraintSize({ maxWidth: 260 })
