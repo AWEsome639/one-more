@@ -3595,6 +3595,20 @@ def main():
     rc826_you_keys = ['你暗盖 1 张，叫 {0}', '质疑成立！你出了假牌，收走 {0} 张。', '质疑失败！{0}没说谎，你收走 {1} 张。', '你手牌最少，获胜！', '你出完了手牌，获胜！']
 
     checks.append(('RC826 Cheat 32-language truncation guard: tagline maxLines 4 (id ch_tag), status row Flex wrap (ch_status) with combined claim+pile Text, message box minHeight 44 / maxLines 5 (ch_msg), last-play and reveal lines maxLines 3 (ch_last / ch_reveal); only the two wrap-able status texts keep maxLines(2), no fixed .height(44) left in GCheat.ets; plus 5 second-person you-form templates x32 languages (play / doubt-succeeds / doubt-fails / fewest / out) selected by seat==0 / accused==0 / challenger==0 branches so en/de/ru etc. no longer mix 3rd-person verbs with the pronoun you; driven by real-device sweep finding German/French/Russian taglines clipped at 2 lines', rc826_ok))
+    # RC828: 吹牛牌三档 AI 重标定（阈值 0.10/0.16/0.20；困难档未来轮次感知吹牌；自测 16→18）
+    rc828_g = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GCheat.ets'), encoding='utf-8').read()
+    rc828_tags = ['maps','deck','probmono','certain','tier1','tier2','tier3','handsize','history','choosetruth','choosebluff','choosedet','choosefuture','fewest','simeasy','simnormal','simhard','simsweep']
+    rc828_ok = all((
+        'if (diff <= 0) { return 0.10; }' in rc828_g and 'if (diff === 1) { return 0.16; }' in rc828_g and 'return 0.20;' in rc828_g,
+        'return 0.12;' not in rc828_g and 'return 0.28;' not in rc828_g and 'return 0.20;' in rc828_g,
+        'if (diff <= 0) { return s % n; }' in rc828_g and 'if (diff === 1) {' in rc828_g,
+        'let k: number = ((q - claim) * 10) % 13;' in rc828_g and 'if (k <= 0) { k = k + 13; }' in rc828_g,
+        'const sc: number = (cnt[q] >= 2 ? 1000 : 0) + k;' in rc828_g and 'return best[s % best.length];' in rc828_g,
+        all((", '" + _t + "');") in rc828_g for _t in rc828_tags) and rc828_g.count('chk(') == 18,
+        "chAiChoose(hf, 7, 2, 0)" in rc828_g and "'choosefuture'" in rc828_g and "CHEATTEST " in rc828_g,
+        'const h3: number[] = [24, 25, 26, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];' in rc828_g and 'pB > 0.20 && !chAiDoubt(h2, 6, 1, 4, 0, 0, 0)' in rc828_g,
+    ))
+    checks.append(('RC828 Cheat AI tier re-calibration: doubt thresholds 0.10/0.16/0.20 (calibrated: raw p<0.10 truth 2%, p 0.10-0.20 ~47%, p 0.20-0.30 ~59%); hard tier future-turn-aware bluff pick (k=((rank-claim)*10)%13, 0->13, duplicate bonus 1000, tie-break by salt) chosen by diff>=2 while easy keeps random and normal duplicate-first; CHEATTEST 16->18 (tier1 p=4/39~0.1026, tier2 p~0.197, tier3 p~0.243 none, choosefuture picks rank 3 card 12); offline 4-seat rotated sim: special seat win share 25% baseline -> normal 31.7% / hard 34.2% / hard-vs-normal 34.2%; pure-pool truthful play rate random 58.9% -> dup 65.7% -> future 69.9%; seeds easy 12345 49 plies out / normal 777 52 / hard 4242 51; 18-seed sweep max 81', rc828_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

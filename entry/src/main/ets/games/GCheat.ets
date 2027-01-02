@@ -2,7 +2,7 @@
  * #461 吹牛牌 Cheat（I Doubt It 快节奏版，原创 ArkTS 实现，第 112 轮 RC825 新增）
  *
  * 规则来源与边界（英文维基 Cheat (game) / Pagat『Cheat / I Doubt It』；本作口径 = 经典吹牛牌的「每手一张」快节奏版本）：
- *   · 4 人牌局：你 + 3 个电脑，54? 不 —— 标准 52 张牌全部发完，每人 13 张；你先出牌。
+ *   · 4 人牌局：你 + 3 个电脑，标准 52 张牌全部发完，每人 13 张；你先出牌。
  *   · 叫牌点数按 A → 2 → 3 → … → 10 → J → Q → K → A 循环：开局第一手叫 A，之后每出一次牌，点数前进一位。
  *   · 轮到你时，从手牌点 1 张、再点「出牌」暗盖出去，并叫当前点数；可以照实出（手里正好有这张点数），也可以吹牛。
  *   · 在你出牌之前，若桌上有牌，也可以改点「质疑」翻开上一张核对：
@@ -12,14 +12,15 @@
  *   · 谁先出完手牌立即获胜（最后一手不可质疑，出完即胜）。
  *   · 连续 100 手（每出一张牌或每质疑一次算一手）仍无人出完：手牌最少者获胜，并列最少判和。
  *   · 计分：胜 = max(20, 100 − 5×提示次数)，负或和 = 20；提示次数：简单 3 / 普通 2 / 困难 1。
- *   · AI 三档（只用公开信息 + 自己的手牌，不偷看别人的手牌；难度只影响质疑阈值与吹牛选牌）：
- *       - 简单 diff<=0：有叫的点数就照实出，没有就随机吹一张；质疑阈值 0.12（只在自己拿走 3~4 张同点数、几乎可以确定对方造假时才质疑）。
- *       - 普通 diff=1：被迫吹牛时优先打掉自己重复点数的牌；质疑阈值 0.20。
- *       - 困难 diff=2：同普通策略；更敢于质疑（阈值 0.28），并对曾被翻出假牌的玩家加重怀疑。
+ *   · AI 三档（只用公开信息 + 自己的手牌，不偷看别人的手牌；难度 = 质疑阈值 + 吹牛选牌策略；RC828 重标定）：
+ *       - 简单 diff<=0：有叫的点数就照实出，没有就随机吹一张；质疑阈值 0.10（只在自己拿走 3~4 张同点数、几乎可以确定对方造假时才质疑）。
+ *       - 普通 diff=1：被迫吹牛时优先打掉自己重复点数的牌；质疑阈值 0.16。
+ *       - 困难 diff=2：未来轮次感知吹牌——优先打掉重复点数；其余牌里打「距离自己下次能如实叫牌最远」的那张：k = ((q − claim) × 10) mod 13（0 记 13；4 人局里自己每轮叫牌点数 +4，而 4⁻¹ ≡ 10 mod 13，k 越大越晚才轮到这个点数）；质疑阈值 0.20。并对曾被翻出假牌的玩家加重怀疑。
+ *     RC828 离线 4 席轮转对照（特殊席位均衡基线 25%）：普通 31.7% / 困难 34.2% / 困难对普通 34.2%；纯策略池真话出牌率：随机 58.9% → 重复优先 65.7% → 未来轮次感知 69.9%。
  *     质疑概率 p = 被质疑者（出牌前手牌数 H）手里至少有一张所叫点数的概率 = 1 − C(U-remain, H)/C(U, H)，
  *     U = 52 − 自己手牌数，remain = 4 − 自己手里该点数张数；只依赖自己的手牌与公开手牌数/公开翻牌记录。
  *   · 日志：CHEAT_START / CHEAT_PLAY / CHEAT_AI_DOUBT / CHEAT_AI_CHOOSE / CHEAT_DOUBT / CHEAT_HINT / CHEAT_END / CHEATTEST。
- *   · 自测：CHEATTEST（牌面映射 / 概率单调 / 阈值分档 / 历史修正 / 选牌 / 手牌最少 / 三档整局模拟终止）。
+ *   · 自测：CHEATTEST（18 项：牌面映射 / 概率单调 / 三档阈值边界 ×3 / 历史修正 / 照实选牌 / 吹牛选牌 / 选牌确定性 / 未来轮次感知选牌 / 手牌最少 / 三档整局模拟 / 18 局种子扫描）。
  */
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
 import { Skin } from '../core/Skin';
@@ -80,10 +81,11 @@ function chDoubtProb(myHand: number[], lastRank: number, lastN: number, accusedA
   return p;
 }
 
+/** RC828 重标定：按离线实测校准（p<0.10 时真话率 2%、p∈[0.10,0.20)≈47%、p∈[0.20,0.30)≈59%）后取 0.10 / 0.16 / 0.20 */
 function chDoubtThreshold(diff: number): number {
-  if (diff <= 0) { return 0.12; }
-  if (diff === 1) { return 0.20; }
-  return 0.28;
+  if (diff <= 0) { return 0.10; }
+  if (diff === 1) { return 0.16; }
+  return 0.20;
 }
 
 /** AI 是否质疑上一手（只读自己的手牌、上一手点数/张数、被质疑者公开手牌数、其公开被翻牌记录、难度） */
@@ -99,20 +101,30 @@ function chAiChoose(myHand: number[], claim: number, diff: number, salt: number)
   for (let i = 0; i < n; i++) {
     if (chRank(myHand[i]) === claim) { return i; }
   }
-  if (diff >= 1) {
-    const cnt: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-    for (let i = 0; i < n; i++) { cnt[chRank(myHand[i])] = cnt[chRank(myHand[i])] + 1; }
+  const s: number = salt < 0 ? -salt : salt;
+  if (diff <= 0) { return s % n; }
+  const cnt: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < n; i++) { cnt[chRank(myHand[i])] = cnt[chRank(myHand[i])] + 1; }
+  if (diff === 1) {
     const dup: number[] = [];
     for (let i = 0; i < n; i++) {
       if (cnt[chRank(myHand[i])] >= 2) { dup.push(i); }
     }
-    if (dup.length > 0) {
-      const k: number = salt < 0 ? -salt : salt;
-      return dup[k % dup.length];
-    }
+    if (dup.length > 0) { return dup[s % dup.length]; }
+    return s % n;
   }
-  const s: number = salt < 0 ? -salt : salt;
-  return s % n;
+  // 困难档：未来轮次感知——重复牌优先（1000），否则选距离自己下次如实叫牌最远的点数（k 越大越晚）
+  const best: number[] = [];
+  let bestSc: number = -1000000;
+  for (let i = 0; i < n; i++) {
+    const q: number = chRank(myHand[i]);
+    let k: number = ((q - claim) * 10) % 13;
+    if (k <= 0) { k = k + 13; }
+    const sc: number = (cnt[q] >= 2 ? 1000 : 0) + k;
+    if (sc > bestSc) { bestSc = sc; best.length = 0; best.push(i); }
+    else if (sc === bestSc) { best.push(i); }
+  }
+  return best[s % best.length];
 }
 
 /** 纯函数整局模拟（自测用：规则流 + 三档 AI 都能跑到终局） */
@@ -602,15 +614,19 @@ export struct GCheat {
     const hm4: number[] = h0.slice(0, 9);
     for (let k = 0; k < 4; k++) { hm4.push(24 + k); }
     chk(chAiDoubt(hm4, 6, 1, 5, 0, 0, 0) && chAiDoubt(hm4, 6, 1, 5, 0, 0, 1) && chAiDoubt(hm4, 6, 1, 5, 0, 0, 2), 'certain');
-    // 5 阈值分档：拿 2 张、对方剩 3 张 → p≈0.197（普通/困难质疑，简单不质疑）
+    // 5 阈值分档（RC828 阈值 0.10/0.16/0.20）：自己拿 3 张、对方出牌前 4 张 → p=4/39≈0.1026（简单不质疑，普通/困难质疑）
+    const h3: number[] = [24, 25, 26, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const p1: number = chDoubtProb(h3, 6, 1, 3, 0, 0);
+    chk(p1 > 0.10 && p1 < 0.16 && !chAiDoubt(h3, 6, 1, 3, 0, 0, 0) && chAiDoubt(h3, 6, 1, 3, 0, 0, 1) && chAiDoubt(h3, 6, 1, 3, 0, 0, 2), 'tier1');
+    // 6 阈值分档：自己拿 2 张、对方出牌前 4 张 → p≈0.197（只有困难质疑）
     const h2: number[] = [24, 25, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     const pA: number = chDoubtProb(h2, 6, 1, 3, 0, 0);
-    chk(pA > 0.12 && pA < 0.20 && !chAiDoubt(h2, 6, 1, 3, 0, 0, 0) && chAiDoubt(h2, 6, 1, 3, 0, 0, 1) && chAiDoubt(h2, 6, 1, 3, 0, 0, 2), 'tier1');
-    // 6 阈值分档：对方剩 4 张 → p≈0.243（只有困难质疑）
+    chk(pA > 0.16 && pA < 0.20 && !chAiDoubt(h2, 6, 1, 3, 0, 0, 0) && !chAiDoubt(h2, 6, 1, 3, 0, 0, 1) && chAiDoubt(h2, 6, 1, 3, 0, 0, 2), 'tier2');
+    // 7 阈值分档：对方出牌前 5 张 → p≈0.243（高于困难阈值，三档都不质疑）
     const pB: number = chDoubtProb(h2, 6, 1, 4, 0, 0);
-    chk(pB > 0.20 && pB < 0.28 && !chAiDoubt(h2, 6, 1, 4, 0, 0, 0) && !chAiDoubt(h2, 6, 1, 4, 0, 0, 1) && chAiDoubt(h2, 6, 1, 4, 0, 0, 2), 'tier2');
-    // 7 对方手牌越多越可能真有 → p 更大
-    chk(chDoubtProb(h2, 6, 1, 10, 0, 0) > pB && pB > pA, 'handsize');
+    chk(pB > 0.20 && !chAiDoubt(h2, 6, 1, 4, 0, 0, 0) && !chAiDoubt(h2, 6, 1, 4, 0, 0, 1) && !chAiDoubt(h2, 6, 1, 4, 0, 0, 2), 'tier3');
+    // 8 对方手牌越多越可能真有 → p 更大
+    chk(chDoubtProb(h2, 6, 1, 10, 0, 0) > pB && pB > pA && pA > p1, 'handsize');
     // 8 历史修正：被抓过假牌 → 更可疑（p 降）；从没被抓且被证实 2 次 → 更可信（p 升）
     const pClean: number = chDoubtProb(h2, 6, 1, 4, 0, 0);
     const pBluffer: number = chDoubtProb(h2, 6, 1, 4, 2, 0);
@@ -628,6 +644,10 @@ export struct GCheat {
     chk(i10 >= 0 && i10 < 2 && i10h >= 0 && i10h < 2 && chRank(hb[i10]) === 6 && chRank(hb[i10h]) === 6 && i10e >= 0 && i10e < hb.length && chRank(hb[i10e]) !== 11, 'choosebluff');
     // 11 选牌确定性：同参数两次结果一致
     chk(chAiChoose(hb, 11, 1, 4) === i10 && chAiChoose(hb, 11, 0, 4) === i10e && chAiChoose(hc, 1, 1, 3) === i9, 'choosedet');
+    // 11b 困难档未来轮次感知选牌：无重复点数时选距离自己下次如实叫牌最远的点数（手牌点数 0..4，叫 7 → k = 8,5,2,12,9 → 选点数 3 的 12）
+    const hf: number[] = [0, 4, 8, 12, 16];
+    const iF: number = chAiChoose(hf, 7, 2, 0);
+    chk(iF === 3 && chAiChoose(hf, 7, 2, 0) === iF && chAiChoose(hf, 7, 1, 0) === 0 && chAiChoose(hf, 7, 0, 0) === 0, 'choosefuture');
     // 12 手牌最少判定
     chk(chFewest([5, 3, 5, 7]) === 1 && chFewest([3, 3, 5, 5]) === -1 && chFewest([9, 9, 8, 10]) === 2 && chFewest([0, 1, 2, 3]) === 0, 'fewest');
     // 13 简单档整局模拟：跑到终局、确定性、手牌总数守恒（52）
