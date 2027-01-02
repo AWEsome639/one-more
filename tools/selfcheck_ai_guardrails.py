@@ -3458,6 +3458,19 @@ def main():
         rc820_i18n_ok,
     ))
     checks.append(('RC820 recap rhythm candles pickable: RecapPanel rhythm card CandleChart becomes pickable (selBucket reset on open / tab switch / period nav; bucketStats maps GameLog.recent(800) to weekly 7 days / monthly days / yearly 12 months with year filter, per-bucket plays + solved + ms + top game) and shows a detail line date-or-month / rounds played / rounds cleared / time played / most played reusing existing 32-language keys (dateText, monthName, num, detailDur); zero new i18n keys; RC812 recap candle assertions preserved', rc820_ok))
+    # RC821: 西加棋 AI 升级 —— 放子争中心四邻 + 内环布防、评估加中心/内环位置分、普通档防送子惩罚、自测 18→20 项
+    rc821_g = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GSeega.ets'), encoding='utf-8').read()
+    rc821_ok = all((
+        'function sgIsCenterN(i: number): boolean { return i === 7 || i === 11 || i === 13 || i === 17; }' in rc821_g,
+        'function sgIsInner(i: number): boolean { return i === 2 || i === 6 || i === 8 || i === 10 || i === 14 || i === 16 || i === 18 || i === 22; }' in rc821_g,
+        'if (sgIsCenterN(i)) { s = s + 9; }' in rc821_g and 'else if (sgIsInner(i)) { s = s + 7; }' in rc821_g and 'if (sgIsCorner(i)) { s = s + 6; }' in rc821_g,
+        'else if (sgIsCenterN(i)) { v = 2; }' in rc821_g and 'else if (sgIsInner(i)) { v = 2; }' in rc821_g and 'if (i === SG_CENTER) { v = v + 4; }' in rc821_g,
+        'const oppM: SgMove[] = sgMoveListRaw(nb, op, false);' in rc821_g and 'sc = sc - oc * 95;' in rc821_g,
+        "chk(p19.length === 2 && sgIsCenterN(p19[0]), 'placecenter');" in rc821_g and "chk(ok20, 'placementdefense');" in rc821_g and 'const advList: number[] = [7, 11, 13, 17, 0, 24, 4, 20, 1, 5, 3, 15];' in rc821_g,
+        rc821_g.count('chk(') == 20,
+        'SEEGATEST（20 项）' in rc821_g,
+    ))
+    checks.append(('RC821 Seega AI upgrade: placement heuristic contests center neighbours (+9) and the 8 inner-ring squares (+7) with corner +6 / edge +1; static eval adds corner 3 / center-neighbour & inner-ring 2 / center +4; normal AI subtracts 95 per stone the opponent could capture next move (no more free hanging); two new self-test checks (empty-board first pick is a center neighbour; after human grabs all 4 center neighbours and AI places with the new heuristic, AI still has a legal move after human enters the center) bringing SEEGATEST to 20 checks; no UI or i18n change', rc821_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

@@ -12,10 +12,10 @@
  *   · 胜负：对手只剩 1 枚或更少，或轮到对手时无合法走子（困毙），你获胜；连续 50 手没有吃子判和棋（双方各走一次算两手）。
  *     若你首手进中心后电脑无子可动，电脑过一手由你继续走；若放子结束时你中心旁没有己方棋子，改由电脑先走一步。
  *   · 计分：胜 = max(20, 100 − 5×提示次数 − 10×撤销次数)，负或和 = 20。提示次数：简单 3 / 普通 2 / 困难 1。
- *   · AI 三档（只用公开棋盘，不偷看/不作弊）：0 简单 = 合法走子带盐随机；1 普通 = 一步评分（夹吃优先 + 局面评估）；
- *     2 困难 = 负极大值 + α-β 剪枝，向前看三步（含连吃）。提示给出推荐走法/放子格与一句「为什么」。
+ *   · AI 三档（只用公开棋盘，不偷看/不作弊）：0 简单 = 合法走子带盐随机；1 普通 = 一步评分（夹吃优先 + 局面评估 + RC821 防送子惩罚）；
+ *     2 困难 = 负极大值 + α-β 剪枝，向前看三步（含连吃）。RC821：放子争中心四邻 + 内环布防、评估加中心/内环位置分（旧版会被人类占满中心四邻后一步困毙）。
  *   · 撤销：回退到上一个你的回合开始（连电脑的应手与连吃一并回退），每撤销一次 −10 分；进入走子阶段时清空历史。
- *   · 日志 SEEGA_START / SEEGA_PLACE / SEEGA_AI_PLACE / SEEGA_PHASE / SEEGA_MOVE / SEEGA_AI / SEEGA_PASS / SEEGA_HINT / SEEGA_UNDO / SEEGA_END / SEEGATEST。
+ *   · 日志 SEEGA_START / SEEGA_PLACE / SEEGA_AI_PLACE / SEEGA_PHASE / SEEGA_MOVE / SEEGA_AI / SEEGA_PASS / SEEGA_HINT / SEEGA_UNDO / SEEGA_END / SEEGATEST（20 项）。
  */
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
 import { Skin } from '../core/Skin';
@@ -42,6 +42,9 @@ function sgRow(i: number): number { return Math.floor(i / SG_N); }
 function sgCol(i: number): number { return i % SG_N; }
 function sgIsCorner(i: number): boolean { return i === 0 || i === 4 || i === 20 || i === 24; }
 function sgIsEdge(i: number): boolean { return i < 5 || i >= 20 || i % 5 === 0 || i % 5 === 4; }
+/** RC821：中心四邻（7/11/13/17）与内环 8 格（2/6/8/10/14/16/18/22）—— 西加棋的兵家必争之地 */
+function sgIsCenterN(i: number): boolean { return i === 7 || i === 11 || i === 13 || i === 17; }
+function sgIsInner(i: number): boolean { return i === 2 || i === 6 || i === 8 || i === 10 || i === 14 || i === 16 || i === 18 || i === 22; }
 
 function sgAdj(i: number): number[] {
   const out: number[] = [];
@@ -188,11 +191,16 @@ function sgEval(board: number[], who: number): number {
   const mv: SgMove[] = sgMoveListRaw(board, who, false);
   const om: SgMove[] = sgMoveListRaw(board, op, false);
   s = s + (mv.length - om.length) * 2;
+  // RC821：位置分 —— 角 3、中心四邻与内环各 2、中心格 +4（中心四邻/内环是进中心与防困毙的要点）
   for (let i = 0; i < SG_CELLS; i++) {
-    if (sgIsCorner(i)) {
-      if (board[i] === who) { s = s + 4; }
-      else if (board[i] === op) { s = s - 4; }
-    }
+    const w: number = board[i];
+    if (w !== who && w !== op) { continue; }
+    let v: number = 0;
+    if (sgIsCorner(i)) { v = 3; }
+    else if (sgIsCenterN(i)) { v = 2; }
+    else if (sgIsInner(i)) { v = 2; }
+    if (i === SG_CENTER) { v = v + 4; }
+    if (w === who) { s = s + v; } else { s = s - v; }
   }
   return s;
 }
@@ -208,8 +216,11 @@ function sgPlaceScore(board: number[], i: number, who: number): number {
     else if (board[adj[k]] === op) { their++; }
   }
   let s: number = own * 10 - their * 2;
-  if (sgIsCorner(i)) { s = s + 8; }
-  else if (sgIsEdge(i)) { s = s + 2; }
+  // RC821：角 +6、边 +1、中心四邻 +9、内环 8 格 +7（放子先争中心与内环，避免被人类占满中心四邻后一步困毙）
+  if (sgIsCorner(i)) { s = s + 6; }
+  else if (sgIsEdge(i)) { s = s + 1; }
+  if (sgIsCenterN(i)) { s = s + 9; }
+  else if (sgIsInner(i)) { s = s + 7; }
   return s;
 }
 
@@ -331,7 +342,17 @@ function sgAiMove(board: number[], who: number, diff: number, centerFirst: boole
       const m: SgMove = ms[i];
       const nb: number[] = sgApplyMove(board, who, m.from, m.to);
       let sc: number = sgEval(nb, who);
-      if (m.caps > 0) { sc = sc + 60; }
+      if (m.caps > 0) {
+        sc = sc + 60;
+      } else {
+        // RC821：防送子 —— 不吃子的走法要扣掉对手下一手能夹吃的最大子数（普通档不再随手把子送到夹口）
+        let oc: number = 0;
+        const oppM: SgMove[] = sgMoveListRaw(nb, op, false);
+        for (let k = 0; k < oppM.length; k++) {
+          if (oppM[k].caps > oc) { oc = oppM[k].caps; }
+        }
+        sc = sc - oc * 95;
+      }
       sc = sc + ((salt + i * 13) % 3);
       if (sc > bestScore) { bestScore = sc; best = m; }
     }
@@ -1031,6 +1052,26 @@ export struct GSeega {
       }
     }
     chk(bad === 0, 'playout');
+    // 19 RC821 放子（普通档）空盘首选必是中心四邻之一（争中心）
+    const p19: number[] = sgPickPlace(this.fresh(), 2, 1, 3, 2);
+    chk(p19.length === 2 && sgIsCenterN(p19[0]), 'placecenter');
+    // 20 RC821 布防：人类抢走中心四邻、AI 新启发式放满后，人类 11→12 进中心时 AI 仍有合法走子（不会被三下困毙）
+    const advList: number[] = [7, 11, 13, 17, 0, 24, 4, 20, 1, 5, 3, 15];
+    let ok20: boolean = true;
+    for (let df = 1; df <= 2; df++) {
+      const pb: number[] = this.fresh();
+      let hi: number = 0;
+      for (let tn = 0; tn < 6; tn++) {
+        for (let k = 0; k < 2; k++) { pb[advList[hi]] = 1; hi++; }
+        for (let k = 0; k < 2; k++) {
+          const pp: number[] = sgPickPlace(pb, 2, df, 7 + tn * 2 + k, 1);
+          if (pp.length > 0) { pb[pp[0]] = 2; }
+        }
+      }
+      const afterMove: number[] = sgApplyMove(pb, 1, 11, 12);
+      if (sgLegalMoves(afterMove, 2, false).length === 0) { ok20 = false; }
+    }
+    chk(ok20, 'placementdefense');
     console.info('SEEGATEST ' + (pass === total ? 'PASS ' : 'FAIL ') + String(pass) + '/' + String(total));
     this.testing = false;
   }
