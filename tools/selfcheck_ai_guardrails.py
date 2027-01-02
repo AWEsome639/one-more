@@ -3415,6 +3415,28 @@ def main():
         rc818_ui_ok,
     ))
     checks.append(('RC818 new game #460 Seega 西加棋 (5x5 ancient Egyptian custodial-capture game: center left empty during placement, 2 stones a turn until 12 each, orthogonal one-step movement, sandwich captures with chain captures, first move into center, win by reducing opponent to <=1 stone or blocking, draw after 50 quiet plies; 3 AI levels incl. alpha-beta depth 3; hint with why + undo per turn; SEEGA_* logs + SEEGATEST self-test; board kept LTR in RTL; original procedural 256px icon; registry 459 ids / BOARD 58; GAME_NAME+GAME_TAGLINE 31 langs; HowTo 31 langs x 3 bullets; 17 new GameI18n UI keys x 31 langs with placeholders preserved; GameHost dispatch)', rc818_ok))
+    # RC819: 统计页近 7 天蜡烛多窗口回看（最多回看 3 周）+ 选日详情追加「最常玩」那款（零新增 i18n）
+    rc819_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    rc819_i18n_ok = True
+    for _k in ['最常玩', '游玩局数', '通关局数', '游玩时长', '{m}{d}日']:
+        _row = next((ln for ln in rc811_i18n_lines if ln.startswith('  "' + _k + '": {')), '')
+        if _row == '' or not all(('"' + _lg + '": "') in _row for _lg in rc813_langs):
+            rc819_i18n_ok = False
+    rc819_ok = all((
+        '@State private weekOff: number = 0;' in rc819_st and 'private trendTopIds: string[] = [];' in rc819_st and 'private trendMaxOff: number = 0;' in rc819_st,
+        "String(this.dayStart()) + '|' + String(this.weekOff);" in rc819_st and "'|' + String(this.weekOff);" in rc819_st,
+        'const first: number = todaySerial - 6 - this.weekOff * 7;' in rc819_st and 'serial >= first && serial <= first + 6' in rc819_st,
+        'const dayMaps: Map<string, number>[] = [];' in rc819_st and 'dayMaps[idx].set(recs[i].g, (dayMaps[idx].get(recs[i].g) ?? 0) + 1);' in rc819_st and 'this.trendTopIds = topIds;' in rc819_st and 'this.trendMaxOff = maxOff;' in rc819_st,
+        'maxOff = Math.ceil((base0 - minSerial) / 7);' in rc819_st and 'if (maxOff > 3) { maxOff = 3; }' in rc819_st,
+        'private shortDate(serial: number): string {' in rc819_st and 'private rangeText(): string {' in rc819_st and 'private maxWeekOff(): number {' in rc819_st and 'private prevWeek(): void {' in rc819_st and 'private nextWeek(): void {' in rc819_st,
+        'return this.shortDate(todaySerial - 6 - this.weekOff * 7 + idx);' in rc819_st and "return this.shortDate(first) + ' – ' + this.shortDate(first + 6);" in rc819_st,
+        "this.t('最常玩', 'Most played') + ' ' + nm" in rc819_st and 'const gm: GameMeta | undefined = findGame(this.trendTopIds[idx]);' in rc819_st,
+        ".id('trend_prev')" in rc819_st and ".id('trend_next')" in rc819_st and 'this.weekOff >= this.maxWeekOff()' in rc819_st and 'this.weekOff = this.weekOff + 1;' in rc819_st and 'this.weekOff = this.weekOff - 1;' in rc819_st and 'this.selDay = 6;' in rc819_st,
+        'const wk: number = this.weekStart() - this.weekOff * 7 * MS_PER_DAY;' in rc819_st and 'if (r.t >= wk && r.t < wEnd) {' in rc819_st,
+        'K线' not in rc819_st and rc817_st.count('pickable: true,') == 3 and rc817_st.count('this.onPickDay(i);') == 3,
+        rc819_i18n_ok,
+    ))
+    checks.append(('RC819 candlestick multi-window: StatsTab last-7-days card can page back up to 3 weeks (weekOff state; range line built from existing month/day keys + localized digits; arrows swap glyph in RTL; trend_prev/trend_next ids; prev/next reset selDay to 6); computeTrend and weekStat both shift by weekOff so title total, clear rate and most-played follow the window while today row stays real today; picked-day detail appends the day most-played game via existing 32-language key 最常玩 + displayName; zero new i18n keys', rc819_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

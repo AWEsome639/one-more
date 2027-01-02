@@ -112,8 +112,15 @@ export struct StatsTab {
   // RC814：近 7 天副图蜡烛 —— 每日通关局数 / 每日游玩分钟（与主图同一时间窗、同一批日号）
   private trendSolved: number[] = [];
   private trendMins: number[] = [];
+  // RC819：每日精确游玩毫秒（详情行直接使用，避免分钟两位小数回乘造成的 ±1 秒误差）
+  private trendMs: number[] = [];
+  // RC819：每日最常玩的那款（游戏 id）与最多可回看的窗口数（按最早日志算，上限 3）
+  private trendTopIds: string[] = [];
+  private trendMaxOff: number = 0;
   /** RC817：当前选中的那一天（0..6，6 = 今天）—— 点任意一根蜡烛切换，图下方显示当日详情 */
   @State private selDay: number = 6;
+  /** RC819：蜡烛窗口偏移（0 = 最近 7 天；1..3 = 再往前 7 天）—— 箭头切换，同时带动 weekStat 窗口 */
+  @State private weekOff: number = 0;
 
   /**
    * ★ 2026-11-08 RTL 判据 —— `const observed` 是**渲染依赖声明，别删**。
@@ -353,7 +360,7 @@ export struct StatsTab {
   private weekCache: WeekStat | null = null;
   private weekCacheKey: string = '';
   private weekStat(): WeekStat {
-    const memoKey: string = this.plays + '|' + GameLog.count() + '|' + this.dayStart();
+    const memoKey: string = this.plays + '|' + GameLog.count() + '|' + this.dayStart() + '|' + String(this.weekOff);
     if (this.weekCache !== null && memoKey === this.weekCacheKey) {
       return this.weekCache;
     }
@@ -361,23 +368,23 @@ export struct StatsTab {
     const observed: number = this.plays;      // ← 依赖声明，别删（读一下才会重算；同 t() 的 langCode）
     const st: WeekStat = { total: 0, solved: 0, todayMs: 0, todayTotal: 0, topId: '', topCount: 0 };
     const recs: PlayRecord[] = GameLog.recent(LOG_WINDOW);
-    const wk: number = this.weekStart();
+    const wk: number = this.weekStart() - this.weekOff * 7 * MS_PER_DAY;
+    const wEnd: number = wk + 7 * MS_PER_DAY;
     const td: number = this.dayStart();
     const cnt: Map<string, number> = new Map<string, number>();
     for (let i = 0; i < recs.length; i++) {
       const r: PlayRecord = recs[i];
-      if (r.t < wk) {
-        continue;                             // 7 天以前的不算
-      }
-      st.total++;
-      if (r.ok) {
-        st.solved++;
+      if (r.t >= wk && r.t < wEnd) {
+        st.total++;
+        if (r.ok) {
+          st.solved++;
+        }
+        cnt.set(r.g, (cnt.get(r.g) ?? 0) + 1);
       }
       if (r.t >= td) {
-        st.todayMs += r.ms;                   // 「今日玩了多久」= 今天这些局的时长之和
-      st.todayTotal++;                      // ★ 2026-11-25：今日局数也从日志派生（原来用内存 dailyCount，只数赢局且重启归零）
+        st.todayMs += r.ms;                   // 「今日玩了多久」= 今天这些局的时长之和（始终按真实今天）
+        st.todayTotal++;                      // 今日局数从日志派生
       }
-      cnt.set(r.g, (cnt.get(r.g) ?? 0) + 1);
     }
     cnt.forEach((n: number, gid: string) => {
       if (n > st.topCount) {
@@ -881,6 +888,37 @@ build() {
         }
         .width('100%')
 
+        // RC819：窗口导航 ‹ 日期范围 ›（0 = 最近 7 天；可回看最多 3 周；RTL 时箭头方向随语言翻转）
+        if (!Bp.tinyScreen() && !Bp.isWatch()) {
+          Row({ space: Space.sm }) {
+            Text(this.rtl() ? '›' : '‹')
+              .fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+              .fontColor(this.weekOff < this.maxWeekOff() ? this.accentColor() : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+              .padding({ left: 12, right: 12, top: 2, bottom: 2 })
+              .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
+              .borderRadius(Radius.sm)
+              .opacity(this.weekOff < this.maxWeekOff() ? 1 : 0.45)
+              .onClick(() => { this.prevWeek(); })
+              .id('trend_prev')
+            Text(this.rangeText())
+              .fontSize(FontSize.xxs)
+              .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+              .layoutWeight(1).textAlign(TextAlign.Center).maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+            Text(this.rtl() ? '‹' : '›')
+              .fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+              .fontColor(this.weekOff > 0 ? this.accentColor() : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+              .padding({ left: 12, right: 12, top: 2, bottom: 2 })
+              .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
+              .borderRadius(Radius.sm)
+              .opacity(this.weekOff > 0 ? 1 : 0.45)
+              .onClick(() => { this.nextWeek(); })
+              .id('trend_next')
+          }
+          .width('100%')
+          .alignItems(VerticalAlign.Center)
+        }
+
         if (Bp.tinyScreen() || Bp.isWatch()) {
           Text(this.weekLineText())
             .fontSize(FontSize.xxs)
@@ -993,7 +1031,7 @@ build() {
   }
 
   private computeTrend(): void {
-    const key: string = this.langCode + '|' + String(this.plays) + '|' + String(GameLog.count()) + '|' + String(this.dayStart());
+    const key: string = this.langCode + '|' + String(this.plays) + '|' + String(GameLog.count()) + '|' + String(this.dayStart()) + '|' + String(this.weekOff);
     if (key === this.trendKey && this.trendValues.length === 7) {
       return;
     }
@@ -1004,10 +1042,16 @@ build() {
     const msSum: number[] = [0, 0, 0, 0, 0, 0, 0];
     const labels: string[] = [];
     const recs: PlayRecord[] = GameLog.recent(LOG_WINDOW);
-    const first: number = todaySerial - 6;
+    const first: number = todaySerial - 6 - this.weekOff * 7;
+    let minSerial: number = todaySerial;
+    const dayMaps: Map<string, number>[] = [];
+    for (let d = 0; d < 7; d++) {
+      dayMaps.push(new Map<string, number>());
+    }
     for (let i = 0; i < recs.length; i++) {
       const serial: number = RecapStats.daySerialFromMs(recs[i].t);
-      if (serial >= first && serial <= todaySerial) {
+      if (serial < minSerial) { minSerial = serial; }
+      if (serial >= first && serial <= first + 6) {
         const idx: number = serial - first;
         if (idx >= 0 && idx < 7) {
           vals[idx] = vals[idx] + 1;
@@ -1015,8 +1059,24 @@ build() {
             solved[idx] = solved[idx] + 1;
           }
           msSum[idx] = msSum[idx] + (recs[i].ms > 0 ? recs[i].ms : 0);
+          dayMaps[idx].set(recs[i].g, (dayMaps[idx].get(recs[i].g) ?? 0) + 1);
         }
       }
+    }
+    const topIds: string[] = ['', '', '', '', '', '', ''];
+    for (let k = 0; k < 7; k++) {
+      let bestId: string = '';
+      let bestN: number = 0;
+      dayMaps[k].forEach((n: number, gid: string) => {
+        if (n > bestN) { bestN = n; bestId = gid; }
+      });
+      topIds[k] = bestId;
+    }
+    const base0: number = todaySerial - 6;
+    let maxOff: number = 0;
+    if (minSerial < base0) {
+      maxOff = Math.ceil((base0 - minSerial) / 7);
+      if (maxOff > 3) { maxOff = 3; }
     }
     // 副图数值：分钟保留 2 位小数（0.01 分钟精度），负值/空值保持 0（组件按非负几何）
     const mins: number[] = [0, 0, 0, 0, 0, 0, 0];
@@ -1048,6 +1108,9 @@ build() {
     this.trendCaption = cap;
     this.trendSolved = solved;
     this.trendMins = mins;
+    this.trendMs = msSum;
+    this.trendTopIds = topIds;
+    this.trendMaxOff = maxOff;
   }
 
   private trendVals(): number[] {
@@ -1076,14 +1139,46 @@ build() {
     return this.trendMins;
   }
 
-  /** RC817：某一天的日期标签（与主图刻度同一窗口：今天及前 6 个自然日） */
-  private dayDateText(idx: number): string {
-    const todaySerial: number = RecapStats.daySerialFromMs(Date.now());
-    const c: number[] = RecapStats.civilOfSerial(todaySerial - 6 + idx);
+  /** RC819：serial → 「12月31日」/「Dec 31」（复用既有 {m}{d}日 与 1月…12月 键 + 本语数字） */
+  private shortDate(serial: number): string {
+    const c: number[] = RecapStats.civilOfSerial(serial);
     let dt: string = this.t('{m}{d}日', '{m} {d}');
     dt = dt.replace('{m}', this.monthNameFor(c[1]));
     dt = dt.replace('{d}', Digits(String(c[2]), this.langCode));
     return dt;
+  }
+
+  /** RC817/RC819：某一天的日期标签（与主图刻度同一窗口：今天及前 6 个自然日，可再往前翻 weekOff 周） */
+  private dayDateText(idx: number): string {
+    const todaySerial: number = RecapStats.daySerialFromMs(Date.now());
+    return this.shortDate(todaySerial - 6 - this.weekOff * 7 + idx);
+  }
+
+  /** RC819：当前窗口的起止日期，如「12月27日 – 1月2日」 */
+  private rangeText(): string {
+    const todaySerial: number = RecapStats.daySerialFromMs(Date.now());
+    const first: number = todaySerial - 6 - this.weekOff * 7;
+    return this.shortDate(first) + ' – ' + this.shortDate(first + 6);
+  }
+
+  /** RC819：最多可回看几周（按日志里最早一条记录算，上限 3） */
+  private maxWeekOff(): number {
+    this.computeTrend();
+    return this.trendMaxOff;
+  }
+
+  private prevWeek(): void {
+    if (this.weekOff >= this.maxWeekOff()) { return; }
+    this.weekOff = this.weekOff + 1;
+    this.selDay = 6;
+    Haptics.tick();
+  }
+
+  private nextWeek(): void {
+    if (this.weekOff <= 0) { return; }
+    this.weekOff = this.weekOff - 1;
+    this.selDay = 6;
+    Haptics.tick();
   }
 
   /** RC817：选中日的详情行 —— 日期 · 游玩局数 N · 通关局数 M · 游玩时长 X（全部复用既有 32 语键，零新增文案） */
@@ -1095,9 +1190,18 @@ build() {
     if (idx > 6) { idx = 6; }
     const p: string = Digits(String(this.trendValues[idx]), this.langCode);
     const sc: string = Digits(String(this.trendSolved[idx]), this.langCode);
-    const ms: number = Math.round(this.trendMins[idx] * 60000);
-    return this.dayDateText(idx) + ' · ' + this.t('游玩局数', 'Rounds played') + ' ' + p + ' · ' +
+    const ms: number = this.trendMs.length === 7 ? this.trendMs[idx] : Math.round(this.trendMins[idx] * 60000);
+    let out: string = this.dayDateText(idx) + ' · ' + this.t('游玩局数', 'Rounds played') + ' ' + p + ' · ' +
       this.t('通关局数', 'Rounds cleared') + ' ' + sc + ' · ' + this.t('游玩时长', 'Time played') + ' ' + this.fmtPlaytime(ms);
+    // RC819：再补「最常玩」那款（当日局数最多的游戏；无记录不显示）—— 仍复用既有 32 语键
+    if (this.trendTopIds.length === 7 && this.trendTopIds[idx].length > 0) {
+      const gm: GameMeta | undefined = findGame(this.trendTopIds[idx]);
+      const nm: string = gm !== undefined ? displayName(gm) : '';
+      if (nm.length > 0) {
+        out = out + ' · ' + this.t('最常玩', 'Most played') + ' ' + nm;
+      }
+    }
+    return out;
   }
 
   private onPickDay(i: number): void {
