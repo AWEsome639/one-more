@@ -3437,6 +3437,27 @@ def main():
         rc819_i18n_ok,
     ))
     checks.append(('RC819 candlestick multi-window: StatsTab last-7-days card can page back up to 3 weeks (weekOff state; range line built from existing month/day keys + localized digits; arrows swap glyph in RTL; trend_prev/trend_next ids; prev/next reset selDay to 6); computeTrend and weekStat both shift by weekOff so title total, clear rate and most-played follow the window while today row stays real today; picked-day detail appends the day most-played game via existing 32-language key 最常玩 + displayName; zero new i18n keys', rc819_ok))
+    # RC820: 周期复盘节奏蜡烛可点选看每格详情（周 7 日 / 月按天 / 年 12 个月）—— 零新增 i18n
+    rc820_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    rc820_i18n_ok = True
+    for _k in ['游玩局数', '通关局数', '游玩时长', '最常玩', '分', '秒', '{m}{d}日']:
+        _row = next((ln for ln in rc811_i18n_lines if ln.startswith('  "' + _k + '": {')), '')
+        if _row == '' or not all(('"' + _lg + '": "') in _row for _lg in rc813_langs):
+            rc820_i18n_ok = False
+    rc820_ok = all((
+        'interface RbStat { plays: number; solved: number; ms: number; topId: string; }' in rc811_rp,
+        '@State private selBucket: number = -1;' in rc811_rp and "private bucketCacheKey: string = '';" in rc811_rp and 'private bucketCache: RbStat[] = [];' in rc811_rp,
+        'private bucketStats(d: RecapData): RbStat[] {' in rc811_rp and 'if (c[0] !== d.startY) { continue; }' in rc811_rp and 'idx = serial - d.startSerial;' in rc811_rp,
+        'private detailDur(ms: number): string {' in rc811_rp and 'private onPickBucket(i: number): void {' in rc811_rp and 'private bucketDetailText(): string {' in rc811_rp,
+        "this.t('游玩局数', 'Rounds played') + ' ' + this.num(st[idx].plays)" in rc811_rp and "this.t('通关局数', 'Rounds cleared')" in rc811_rp and "this.t('游玩时长', 'Time played') + ' ' + this.detailDur(st[idx].ms)" in rc811_rp and "this.t('最常玩', 'Most played') + ' ' + this.nameOf(st[idx].topId)" in rc811_rp,
+        'label = this.dateText(c[1], c[2]);' in rc811_rp and 'label = this.monthName(idx + 1);' in rc811_rp,
+        'pickable: true,' in rc811_rp and 'selIdx: this.selBucket,' in rc811_rp and 'onPick: (i: number) => { this.onPickBucket(i); }' in rc811_rp,
+        'if (this.bucketDetailText().length > 0) {' in rc811_rp and 'Text(this.bucketDetailText())' in rc811_rp,
+        rc811_rp.count('this.selBucket = -1;') == 3,
+        'K线' not in rc811_rp and 'K线' not in rc820_st and 'showLabels: this.data().kind !== RecapStats.MONTHLY' in rc811_rp and 'private chartLabels(d: RecapData): string[] {' in rc811_rp,
+        rc820_i18n_ok,
+    ))
+    checks.append(('RC820 recap rhythm candles pickable: RecapPanel rhythm card CandleChart becomes pickable (selBucket reset on open / tab switch / period nav; bucketStats maps GameLog.recent(800) to weekly 7 days / monthly days / yearly 12 months with year filter, per-bucket plays + solved + ms + top game) and shows a detail line date-or-month / rounds played / rounds cleared / time played / most played reusing existing 32-language keys (dateText, monthName, num, detailDur); zero new i18n keys; RC812 recap candle assertions preserved', rc820_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

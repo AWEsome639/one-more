@@ -33,6 +33,9 @@ const RP_MIN_H: number = 60;
 const RP_BAR_MAX: number = 46;
 const RP_WIDE_W: number = 600;
 
+/** RC820：复盘蜡烛每格的点选详情（局数 / 通关 / 毫秒 / 最常玩 gameId） */
+interface RbStat { plays: number; solved: number; ms: number; topId: string; }
+
 @Component
 export struct RecapPanel {
   onClose: () => void = () => {};
@@ -51,10 +54,15 @@ export struct RecapPanel {
   private themeCacheDark: boolean = false;
   private dataCache: RecapData | null = null;
   private dataCacheKey: string = '';
+  /** RC820：复盘节奏蜡烛可点选（-1 = 未选）；每格详情按 周期/日志数/rev 记忆化 */
+  @State private selBucket: number = -1;
+  private bucketCacheKey: string = '';
+  private bucketCache: RbStat[] = [];
 
   aboutToAppear(): void {
     this.kind = 'weekly';
     this.startSerial = -1;
+    this.selBucket = -1;
     this.rev++;
     this.dataCacheKey = '';
     this.logRecap('OPEN');
@@ -176,6 +184,7 @@ export struct RecapPanel {
     }
     this.kind = k;
     this.startSerial = -1;
+    this.selBucket = -1;
     this.dataCacheKey = '';
     this.rev++;
     try {
@@ -199,6 +208,7 @@ export struct RecapPanel {
       next = curStart;
     }
     this.startSerial = next === curStart ? -1 : next;
+    this.selBucket = -1;
     this.dataCacheKey = '';
     this.rev++;
     try {
@@ -620,6 +630,96 @@ export struct RecapPanel {
     .shadow(Shadow.card)
   }
 
+  /** RC820：当前周期每格的局数 / 通关 / 毫秒 / 最常玩（按 GameLog 与 RecapData 的格划分统计；年 = 同年 1..12 月） */
+  private bucketStats(d: RecapData): RbStat[] {
+    const nb: number = d.kind === RecapStats.YEARLY ? 12 : d.buckets.length;
+    const key: string = d.kind + '|' + String(d.startSerial) + '|' + String(d.startY) + '|' + String(nb) + '|' + String(GameLog.count()) + '|' + String(this.totalPlays) + '|' + String(this.rev);
+    if (this.bucketCache.length === nb && key === this.bucketCacheKey) {
+      return this.bucketCache;
+    }
+    const out: RbStat[] = [];
+    const maps: Map<string, number>[] = [];
+    for (let i = 0; i < nb; i++) {
+      out.push({ plays: 0, solved: 0, ms: 0, topId: '' });
+      maps.push(new Map<string, number>());
+    }
+    const recs: PlayRecord[] = GameLog.recent(800);
+    for (let i = 0; i < recs.length; i++) {
+      const r: PlayRecord = recs[i];
+      const serial: number = RecapStats.daySerialFromMs(r.t);
+      let idx: number = -1;
+      if (d.kind === RecapStats.YEARLY) {
+        const c: number[] = RecapStats.civilOfSerial(serial);
+        if (c[0] !== d.startY) { continue; }
+        idx = c[1] - 1;
+      } else {
+        idx = serial - d.startSerial;
+      }
+      if (idx < 0 || idx >= nb) { continue; }
+      out[idx].plays = out[idx].plays + 1;
+      if (r.ok) { out[idx].solved = out[idx].solved + 1; }
+      out[idx].ms = out[idx].ms + (r.ms > 0 ? r.ms : 0);
+      maps[idx].set(r.g, (maps[idx].get(r.g) ?? 0) + 1);
+    }
+    for (let i = 0; i < nb; i++) {
+      let bid: string = '';
+      let bn: number = 0;
+      maps[i].forEach((v: number, gid: string) => {
+        if (v > bn) { bn = v; bid = gid; }
+      });
+      out[i].topId = bid;
+    }
+    this.bucketCacheKey = key;
+    this.bucketCache = out;
+    return out;
+  }
+
+  /** RC820：详情行时长 —— 「8 分 57 秒」/「4 分」/「0 秒」 */
+  private detailDur(ms: number): string {
+    const sec: number = Math.floor(ms / 1000);
+    const m: number = Math.floor(sec / 60);
+    const s: number = sec % 60;
+    const minU: string = this.t('分', 'min');
+    const secU: string = this.t('秒', 'sec');
+    if (m <= 0) { return this.num(s) + ' ' + secU; }
+    if (s <= 0) { return this.num(m) + ' ' + minU; }
+    return this.num(m) + ' ' + minU + ' ' + this.num(s) + ' ' + secU;
+  }
+
+  private onPickBucket(i: number): void {
+    const d: RecapData = this.data();
+    const nb: number = d.kind === RecapStats.YEARLY ? 12 : d.buckets.length;
+    if (i < 0 || i >= nb) { return; }
+    this.selBucket = i;
+    try {
+      Haptics.tick();
+    } catch (e) {
+    }
+  }
+
+  /** RC820：选中那格（周/月 = 某天；年 = 某月）的详情行 —— 全部复用既有键（零新增 i18n） */
+  private bucketDetailText(): string {
+    const d: RecapData = this.data();
+    const nb: number = d.kind === RecapStats.YEARLY ? 12 : d.buckets.length;
+    const idx: number = this.selBucket;
+    if (idx < 0 || idx >= nb) { return ''; }
+    const st: RbStat[] = this.bucketStats(d);
+    let label: string = '';
+    if (d.kind === RecapStats.YEARLY) {
+      label = this.monthName(idx + 1);
+    } else {
+      const c: number[] = RecapStats.civilOfSerial(d.startSerial + idx);
+      label = this.dateText(c[1], c[2]);
+    }
+    let out: string = label + ' · ' + this.t('游玩局数', 'Rounds played') + ' ' + this.num(st[idx].plays) + ' · ' +
+      this.t('通关局数', 'Rounds cleared') + ' ' + this.num(st[idx].solved) + ' · ' +
+      this.t('游玩时长', 'Time played') + ' ' + this.detailDur(st[idx].ms);
+    if (st[idx].topId.length > 0) {
+      out = out + ' · ' + this.t('最常玩', 'Most played') + ' ' + this.nameOf(st[idx].topId);
+    }
+    return out;
+  }
+
   @Builder
   rhythmCard() {
     Column({ space: 8 }) {
@@ -634,7 +734,10 @@ export struct RecapPanel {
         labels: this.chartLabels(this.data()),
         chartH: 50,
         spacing: 2,
-        showLabels: this.data().kind !== RecapStats.MONTHLY
+        showLabels: this.data().kind !== RecapStats.MONTHLY,
+        pickable: true,
+        selIdx: this.selBucket,
+        onPick: (i: number) => { this.onPickBucket(i); }
       })
       if (this.data().kind === RecapStats.MONTHLY) {
         Row() {
@@ -649,6 +752,15 @@ export struct RecapPanel {
             .maxLines(1)
         }
         .width('100%')
+      }
+      if (this.bucketDetailText().length > 0) {
+        Text(this.bucketDetailText())
+          .fontSize(10.5)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(this.soft())
+          .width('100%')
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
       if (this.busiestText(this.data()).length > 0) {
         Text(this.busiestText(this.data()))
