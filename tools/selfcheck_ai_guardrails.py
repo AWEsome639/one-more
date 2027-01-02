@@ -3481,6 +3481,22 @@ def main():
         'K线' not in rc811_rp and rc811_rp.count('this.selBucket = -1;') == 3,
     ))
     checks.append(('RC822 recap auto-highlight: RecapPanel rhythm candles highlight and show detail for a default bucket before any tap (pickedIndex: explicit selBucket wins; otherwise current period -> today for weekly/monthly and current month for yearly; past periods -> last bucket with plays; empty period -> -1 so no highlight/detail); candle selIdx and bucketDetailText both use pickedIndex; existing selBucket reset semantics kept; zero new i18n keys', rc822_ok))
+    # RC823: 结算弹窗「最近 7 局」得分蜡烛可点选看那一局日期与得分（零新增 i18n）
+    rc823_i18n_ok = True
+    for _k in ['得分', '{m}{d}日', '1月', '12月']:
+        _row = next((ln for ln in rc811_i18n_lines if ln.startswith('  "' + _k + '": {')), '')
+        if _row == '' or not all(('"' + _lg + '": "') in _row for _lg in rc813_langs):
+            rc823_i18n_ok = False
+    rc823_ok = all((
+        '@State private histPick: number = -1;' in rc813_gh and 'private histDates: number[] = [];' in rc813_gh,
+        'allT.push(recs[i].t);' in rc813_gh and 'takeT.push(allT[i]);' in rc813_gh and 'this.histDates = okTrend ? takeT : [];' in rc813_gh and 'this.histPick = -1;' in rc813_gh,
+        'private onHistPick(i: number): void {' in rc813_gh and 'private histDetailText(): string {' in rc813_gh,
+        "this.t('{m}{d}日', '{m} {d}')" in rc813_gh and "this.t(m + '月', men[m - 1])" in rc813_gh and "this.t('得分', 'Score')" in rc813_gh,
+        'selIdx: this.histPick,' in rc813_gh and 'onPick: (i: number) => { this.onHistPick(i); }' in rc813_gh and 'if (this.histDetailText().length > 0) {' in rc813_gh and 'Text(this.histDetailText())' in rc813_gh,
+        'K线' not in rc813_gh and 'values: this.histVals,' in rc813_gh and 'chartH: 44,' in rc813_gh and 'Bp.height >= 480 && this.histVals.length >= 2' in rc813_gh and 'private refreshScoreTrend(gid: string): void {' in rc813_gh,
+        rc823_i18n_ok,
+    ))
+    checks.append(('RC823 result-overlay score candlesticks pickable: GameHost refreshScoreTrend also stores per-round timestamps (histDates parallel to histVals, okTrend guard, histPick reset on each refresh); overlay CandleChart gains pickable/selIdx/onPick via onHistPick and shows a detail line date / score built from existing 32-language keys ({m}{d}日, 1月..12月, 得分) and localized digits; zero new i18n; RC813 assertions preserved', rc823_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

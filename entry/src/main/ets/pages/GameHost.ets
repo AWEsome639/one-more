@@ -656,6 +656,9 @@ struct GameHost {
   @State newAch: string[] = [];
   /** RC813：这款游戏最近 ≤7 局得分（旧→新）—— 结算弹窗蜡烛走势；空 = 不画 */
   @State private histVals: number[] = [];
+  /** RC823：结算弹窗「最近 7 局」蜡烛可点选（-1 = 未选）；histDates 与 histVals 平行记录每局结束时间 */
+  @State private histPick: number = -1;
+  private histDates: number[] = [];
 
   /** 成就 id → 本地化名称（此前结算里直接显示 first_play 这种内部 id） */
   private achTitle(id: string): string {
@@ -1305,22 +1308,56 @@ struct GameHost {
   private refreshScoreTrend(gid: string): void {
     const recs: PlayRecord[] = GameLog.recent(800);
     const all: number[] = [];
+    const allT: number[] = [];
     for (let i = 0; i < recs.length; i++) {
       if (recs[i].g === gid) {
         let v: number = recs[i].s || 0;
         if (v < 0) { v = 0; }
         all.push(v);
+        allT.push(recs[i].t);
       }
     }
     const from: number = all.length > 7 ? all.length - 7 : 0;
     const take: number[] = [];
+    const takeT: number[] = [];
     let mx: number = 0;
     for (let i = from; i < all.length; i++) {
       take.push(all[i]);
+      takeT.push(allT[i]);
       if (all[i] > mx) { mx = all[i]; }
     }
-    this.histVals = (take.length >= 2 && mx > 0) ? take : [];
+    const okTrend: boolean = take.length >= 2 && mx > 0;
+    this.histVals = okTrend ? take : [];
+    this.histDates = okTrend ? takeT : [];
+    this.histPick = -1;
     console.info('SCORETREND gid=' + gid + ' n=' + this.histVals.length + ' max=' + mx);
+  }
+
+  /** RC823：结算弹窗「最近 7 局」蜡烛点选第 i 局（越界忽略） */
+  private onHistPick(i: number): void {
+    if (i < 0 || i >= this.histVals.length) { return; }
+    this.histPick = i;
+    try {
+      Haptics.tick();
+    } catch (e) {
+    }
+  }
+
+  /** RC823：选中那局的详情 —— 「12月31日 · 得分 1680」（复用既有键 {m}{d}日 / 1月…12月 / 得分 + 本语数字，零新增 i18n） */
+  private histDetailText(): string {
+    const n: number = this.histVals.length;
+    const idx: number = this.histPick;
+    if (idx < 0 || idx >= n) { return ''; }
+    const ms: number = this.histDates.length === n ? this.histDates[idx] : 0;
+    const dt: Date = new Date(ms);
+    const men: string[] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    let m: number = dt.getMonth() + 1;
+    if (m < 1) { m = 1; }
+    if (m > 12) { m = 12; }
+    let ds: string = this.t('{m}{d}日', '{m} {d}');
+    ds = ds.replace('{m}', this.t(m + '月', men[m - 1]));
+    ds = ds.replace('{d}', Digits(String(dt.getDate()), this.langCode));
+    return ds + ' · ' + this.t('得分', 'Score') + ' ' + Digits(String(this.histVals[idx]), this.langCode);
   }
 
   /** ★ 2026-11-08 复数透传（与 StatsTab/Common 同一口径）：
@@ -4430,8 +4467,19 @@ struct GameHost {
                 values: this.histVals,
                 chartH: 44,
                 spacing: 4,
-                showLabels: false
+                showLabels: false,
+                pickable: true,
+                selIdx: this.histPick,
+                onPick: (i: number) => { this.onHistPick(i); }
               })
+              if (this.histDetailText().length > 0) {
+                Text(this.histDetailText())
+                  .fontSize(FontSize.xxs)
+                  .fontWeight(FontWeight.Medium)
+                  .fontColor(this.theme().inkSoft)
+                  .maxLines(2)
+                  .textOverflow({ overflow: TextOverflow.Ellipsis })
+              }
             }
             .width('100%')
             .constraintSize({ maxWidth: 300 })
