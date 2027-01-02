@@ -3451,7 +3451,7 @@ def main():
         'private detailDur(ms: number): string {' in rc811_rp and 'private onPickBucket(i: number): void {' in rc811_rp and 'private bucketDetailText(): string {' in rc811_rp,
         "this.t('游玩局数', 'Rounds played') + ' ' + this.num(st[idx].plays)" in rc811_rp and "this.t('通关局数', 'Rounds cleared')" in rc811_rp and "this.t('游玩时长', 'Time played') + ' ' + this.detailDur(st[idx].ms)" in rc811_rp and "this.t('最常玩', 'Most played') + ' ' + this.nameOf(st[idx].topId)" in rc811_rp,
         'label = this.dateText(c[1], c[2]);' in rc811_rp and 'label = this.monthName(idx + 1);' in rc811_rp,
-        'pickable: true,' in rc811_rp and 'selIdx: this.selBucket,' in rc811_rp and 'onPick: (i: number) => { this.onPickBucket(i); }' in rc811_rp,
+        'pickable: true,' in rc811_rp and 'onPick: (i: number) => { this.onPickBucket(i); }' in rc811_rp and ('selIdx: this.selBucket,' in rc811_rp or 'selIdx: this.pickedIndex(),' in rc811_rp),
         'if (this.bucketDetailText().length > 0) {' in rc811_rp and 'Text(this.bucketDetailText())' in rc811_rp,
         rc811_rp.count('this.selBucket = -1;') == 3,
         'K线' not in rc811_rp and 'K线' not in rc820_st and 'showLabels: this.data().kind !== RecapStats.MONTHLY' in rc811_rp and 'private chartLabels(d: RecapData): string[] {' in rc811_rp,
@@ -3471,6 +3471,16 @@ def main():
         'SEEGATEST（20 项）' in rc821_g,
     ))
     checks.append(('RC821 Seega AI upgrade: placement heuristic contests center neighbours (+9) and the 8 inner-ring squares (+7) with corner +6 / edge +1; static eval adds corner 3 / center-neighbour & inner-ring 2 / center +4; normal AI subtracts 95 per stone the opponent could capture next move (no more free hanging); two new self-test checks (empty-board first pick is a center neighbour; after human grabs all 4 center neighbours and AI places with the new heuristic, AI still has a legal move after human enters the center) bringing SEEGATEST to 20 checks; no UI or i18n change', rc821_ok))
+    # RC822: 周期复盘蜡烛默认高亮 + 默认详情（未点选也有内容；零新增 i18n）
+    rc822_ok = all((
+        'private pickedIndex(): number {' in rc811_rp and 'if (d.plays <= 0) { return -1; }' in rc811_rp,
+        'if (this.selBucket >= 0 && this.selBucket < nb) { return this.selBucket; }' in rc811_rp,
+        'const todaySerial: number = RecapStats.daySerialFromMs(Date.now());' in rc811_rp and 'const idx: number = todaySerial - d.startSerial;' in rc811_rp,
+        "    for (let i = nb - 1; i >= 0; i--) {\n      if (d.buckets[i] > 0) { return i; }\n    }" in rc811_rp,
+        'const idx: number = this.pickedIndex();' in rc811_rp and 'selIdx: this.pickedIndex(),' in rc811_rp,
+        'K线' not in rc811_rp and rc811_rp.count('this.selBucket = -1;') == 3,
+    ))
+    checks.append(('RC822 recap auto-highlight: RecapPanel rhythm candles highlight and show detail for a default bucket before any tap (pickedIndex: explicit selBucket wins; otherwise current period -> today for weekly/monthly and current month for yearly; past periods -> last bucket with plays; empty period -> -1 so no highlight/detail); candle selIdx and bucketDetailText both use pickedIndex; existing selBucket reset semantics kept; zero new i18n keys', rc822_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

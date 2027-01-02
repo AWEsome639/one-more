@@ -697,11 +697,33 @@ export struct RecapPanel {
     }
   }
 
+  /** RC822：当前高亮 / 详情的格 —— 手动点选优先；否则默认：进行中周期 = 今天（年 = 本月）；往期 = 最后一个有记录的格；整期无记录 = -1（不显示） */
+  private pickedIndex(): number {
+    const d: RecapData = this.data();
+    if (d.plays <= 0) { return -1; }
+    const nb: number = d.kind === RecapStats.YEARLY ? 12 : d.buckets.length;
+    if (this.selBucket >= 0 && this.selBucket < nb) { return this.selBucket; }
+    if (d.isCurrent) {
+      const todaySerial: number = RecapStats.daySerialFromMs(Date.now());
+      if (d.kind === RecapStats.YEARLY) {
+        const c: number[] = RecapStats.civilOfSerial(todaySerial);
+        const m: number = c[1] - 1;
+        return m < 0 ? 0 : (m > 11 ? 11 : m);
+      }
+      const idx: number = todaySerial - d.startSerial;
+      if (idx >= 0 && idx < nb) { return idx; }
+    }
+    for (let i = nb - 1; i >= 0; i--) {
+      if (d.buckets[i] > 0) { return i; }
+    }
+    return nb - 1;
+  }
+
   /** RC820：选中那格（周/月 = 某天；年 = 某月）的详情行 —— 全部复用既有键（零新增 i18n） */
   private bucketDetailText(): string {
     const d: RecapData = this.data();
     const nb: number = d.kind === RecapStats.YEARLY ? 12 : d.buckets.length;
-    const idx: number = this.selBucket;
+    const idx: number = this.pickedIndex();
     if (idx < 0 || idx >= nb) { return ''; }
     const st: RbStat[] = this.bucketStats(d);
     let label: string = '';
@@ -736,7 +758,7 @@ export struct RecapPanel {
         spacing: 2,
         showLabels: this.data().kind !== RecapStats.MONTHLY,
         pickable: true,
-        selIdx: this.selBucket,
+        selIdx: this.pickedIndex(),
         onPick: (i: number) => { this.onPickBucket(i); }
       })
       if (this.data().kind === RecapStats.MONTHLY) {
