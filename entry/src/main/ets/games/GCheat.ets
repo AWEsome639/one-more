@@ -381,7 +381,11 @@ export struct GCheat {
     Haptics.tap();
     const truthful: boolean = chRank(card) === claimed;
     console.info('CHEAT_PLAY seat=' + String(seat) + ' rank=' + CH_RANK_CH[claimed] + ' truth=' + (truthful ? '1' : '0') + ' left=' + String(hand.length) + ' plays=' + String(this.playsTotal));
-    this.msg = TG4('{0}暗盖 1 张，叫 {1}', this.seatName(seat), CH_RANK_CH[claimed]);
+    if (seat === 0) {
+      this.msg = TG2('你暗盖 1 张，叫 {0}', CH_RANK_CH[claimed]);
+    } else {
+      this.msg = TG4('{0}暗盖 1 张，叫 {1}', this.seatName(seat), CH_RANK_CH[claimed]);
+    }
     if (hand.length === 0) { this.finish(seat, 'out'); return; }
     if (this.playsTotal >= CH_DRAW) { this.finishByFewest(); return; }
     this.turn = chNextSeat(seat);
@@ -417,9 +421,17 @@ export struct GCheat {
     Haptics.tick();
     console.info('CHEAT_DOUBT by=' + String(challenger) + ' on=' + String(accused) + ' called=' + CH_RANK_CH[oldRank] + ' actual=' + CH_RANK_CH[chRank(card)] + ' lie=' + (lied ? '1' : '0') + ' pile=' + String(pileSize) + ' taker=' + String(taker) + ' plays=' + String(this.playsTotal));
     if (lied) {
-      this.msg = TG4('质疑成立！{0}出了假牌，收走 {1} 张。', this.seatName(accused), String(pileSize));
+      if (accused === 0) {
+        this.msg = TG2('质疑成立！你出了假牌，收走 {0} 张。', String(pileSize));
+      } else {
+        this.msg = TG4('质疑成立！{0}出了假牌，收走 {1} 张。', this.seatName(accused), String(pileSize));
+      }
     } else {
-      this.msg = TG4('质疑失败！{0}没说谎，{1}收走 {2} 张。', this.seatName(accused), this.seatName(challenger), String(pileSize));
+      if (challenger === 0) {
+        this.msg = TG4('质疑失败！{0}没说谎，你收走 {1} 张。', this.seatName(accused), String(pileSize));
+      } else {
+        this.msg = TG4('质疑失败！{0}没说谎，{1}收走 {2} 张。', this.seatName(accused), this.seatName(challenger), String(pileSize));
+      }
     }
     if (this.playsTotal >= CH_DRAW) { this.finishByFewest(); return; }
     this.turn = chNextSeat(accused);
@@ -459,9 +471,9 @@ export struct GCheat {
     if (seat < 0) {
       this.msg = TG('手牌最少并列，判和。');
     } else if (reason === 'fewest') {
-      this.msg = TG2('{0}手牌最少，获胜！', this.seatName(seat));
+      this.msg = seat === 0 ? TG('你手牌最少，获胜！') : TG2('{0}手牌最少，获胜！', this.seatName(seat));
     } else {
-      this.msg = TG2('{0}出完了手牌，获胜！', this.seatName(seat));
+      this.msg = seat === 0 ? TG('你出完了手牌，获胜！') : TG2('{0}出完了手牌，获胜！', this.seatName(seat));
     }
     console.info('CHEAT_END winner=' + (seat < 0 ? 'draw' : String(seat)) + ' reason=' + reason + ' plays=' + String(this.playsTotal) + ' hints=' + String(this.hintsUsed) + ' left=' + String(this.hands[0].length) + ',' + String(this.hands[1].length) + ',' + String(this.hands[2].length) + ',' + String(this.hands[3].length));
     LanRace.noteDone();
@@ -650,17 +662,15 @@ export struct GCheat {
             Text(TG('吹牛牌')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
           }.width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
 
-          Text(TG('面朝下出牌、虚张声势，喊「吹牛」当场翻牌！先出完手牌者胜。')).fontSize(FontSize.xs).fontColor(this.accentInk()).textAlign(TextAlign.Center).width('100%').maxLines(2)
+          Text(TG('面朝下出牌、虚张声势，喊「吹牛」当场翻牌！先出完手牌者胜。')).fontSize(FontSize.xs).fontColor(this.accentInk()).textAlign(TextAlign.Center).width('100%').maxLines(4).id('ch_tag')
 
-          Row({ space: 6 }) {
-            Text(this.statusText()).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.accentInk()).maxLines(1)
-            Text('·').fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
-            Text(this.claimText()).fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
-            Text('·').fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
-            Text(TG2('牌堆 {0} 张', String(this.pileN))).fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
-          }.width('100%').justifyContent(FlexAlign.Center)
+          Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {
+            Text(this.statusText()).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.accentInk()).maxLines(2).margin({ left: 3, right: 3 })
+            Text('· ' + this.claimText() + ' · ' + TG2('牌堆 {0} 张', String(this.pileN)))
+              .fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(2).margin({ left: 3, right: 3 })
+          }.width('100%').constraintSize({ maxWidth: 420 }).id('ch_status')
 
-          Text(this.msg).fontSize(FontSize.sm).fontColor(this.skInk()).maxLines(3).textAlign(TextAlign.Center).width('100%').height(44)
+          Text(this.msg).fontSize(FontSize.sm).fontColor(this.skInk()).maxLines(5).textAlign(TextAlign.Center).width('100%').constraintSize({ minHeight: 44 }).id('ch_msg')
 
           Row({ space: 6 }) {
             Button(TG('重开')).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).padding({ left: 0, right: 0 })
@@ -692,14 +702,14 @@ export struct GCheat {
             if (this.lastBy >= 0) {
               Text(TG4('{0}暗盖 1 张，叫 {1}', this.seatName(this.lastBy), CH_RANK_CH[this.lastRank]))
                 .fontSize(FontSize.sm).fontWeight(FontWeight.Medium).fontColor(this.skInk())
-                .textAlign(TextAlign.Center).maxLines(2).id('ch_last')
+                .textAlign(TextAlign.Center).maxLines(3).id('ch_last')
             } else {
               Text(this.claimText()).fontSize(FontSize.sm).fontWeight(FontWeight.Medium).fontColor(this.skSoft()).maxLines(1)
             }
             if (this.revealOpen && this.reveal.length > 0) {
               Text(this.revealLabel()).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
                 .fontColor(this.revealLie ? this.cardInkRed() : this.accentInk())
-                .textAlign(TextAlign.Center).maxLines(2).id('ch_reveal')
+                .textAlign(TextAlign.Center).maxLines(3).id('ch_reveal')
             }
           }
           .width('100%').constraintSize({ maxWidth: 420 })

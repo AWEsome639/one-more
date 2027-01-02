@@ -3570,6 +3570,31 @@ def main():
         rc825_ui_ok,
     ))
     checks.append(('RC825 new game #461 Cheat 吹牛牌 (4-player shedding card game, 52 cards 13 each, called rank cycles A->2->...->K->A one card a hand; play face down honestly or bluff; Doubt flips the last card and the wrong side takes the whole pile; first to empty hand wins at once, last card undoubtable; 100-hand limit -> fewest cards wins / tie draw; AI 3 tiers read only own hand + public counts/history, Bayes hypergeometric doubt probability 1 - C(U-remain,H)/C(U,H) with thresholds 0.12/0.20/0.28 and duplicate-first bluffing; 32 languages name/tagline/16 UI keys/3-sentence HowTo; original procedural icon; selftest CHEATTEST 16 checks incl. deterministic full-game sims; registry 460 ids / CLASSIC 68 / BOARD 58; 6 gates coverage via check_all) => ' + ('PASS' if rc825_ok else 'FAIL'), rc825_ok))
+    # RC826: 吹牛牌多语种防截断加固（标语 4 行 / 状态行可换行 / 消息区自适应高度 / 上一手与翻牌 3 行）
+    rc826_g = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GCheat.ets'), encoding='utf-8').read()
+    rc826_you_i18n_ok = True
+    for _k in ['你暗盖 1 张，叫 {0}', '质疑成立！你出了假牌，收走 {0} 张。', '质疑失败！{0}没说谎，你收走 {1} 张。', '你手牌最少，获胜！', '你出完了手牌，获胜！']:
+        _row = next((ln for ln in rc825_gi_lines if ln.startswith('  ' + json.dumps(_k, ensure_ascii=False) + ': {')), '')
+        if _row == '' or not all(('"' + _lg + '": "') in _row for _lg in rc825_gi_order):
+            rc826_you_i18n_ok = False
+        for _ph in sorted(set(re.findall(r'\{\d\}', _k))):
+            if _row.count(_ph) < (len(rc825_gi_order) + 1):
+                rc826_you_i18n_ok = False
+    rc826_ok = all((
+        ".maxLines(4).id('ch_tag')" in rc826_g and rc826_g.count('.maxLines(2)') == 2,
+        'Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {' in rc826_g and ".id('ch_status')" in rc826_g,
+        "Text('· ' + this.claimText() + ' · ' + TG2('牌堆 {0} 张', String(this.pileN)))" in rc826_g,
+        '.constraintSize({ minHeight: 44 }).id(\'ch_msg\')' in rc826_g and '.height(44)' not in rc826_g and '.maxLines(5)' in rc826_g,
+        ".maxLines(3).id('ch_last')" in rc826_g and ".maxLines(3).id('ch_reveal')" in rc826_g,
+        "this.finish(seat, 'out'); return; }" in rc826_g and 'CHEATTEST ' in rc826_g,
+        "TG2('你暗盖 1 张，叫 {0}', CH_RANK_CH[claimed])" in rc826_g and 'if (seat === 0) {' in rc826_g,
+        "TG2('质疑成立！你出了假牌，收走 {0} 张。', String(pileSize))" in rc826_g and "TG4('质疑失败！{0}没说谎，你收走 {1} 张。', this.seatName(accused), String(pileSize))" in rc826_g,
+        "seat === 0 ? TG('你手牌最少，获胜！')" in rc826_g and "seat === 0 ? TG('你出完了手牌，获胜！')" in rc826_g and 'if (accused === 0) {' in rc826_g and 'if (challenger === 0) {' in rc826_g,
+        rc826_you_i18n_ok,
+    ))
+    rc826_you_keys = ['你暗盖 1 张，叫 {0}', '质疑成立！你出了假牌，收走 {0} 张。', '质疑失败！{0}没说谎，你收走 {1} 张。', '你手牌最少，获胜！', '你出完了手牌，获胜！']
+
+    checks.append(('RC826 Cheat 32-language truncation guard: tagline maxLines 4 (id ch_tag), status row Flex wrap (ch_status) with combined claim+pile Text, message box minHeight 44 / maxLines 5 (ch_msg), last-play and reveal lines maxLines 3 (ch_last / ch_reveal); only the two wrap-able status texts keep maxLines(2), no fixed .height(44) left in GCheat.ets; plus 5 second-person you-form templates x32 languages (play / doubt-succeeds / doubt-fails / fewest / out) selected by seat==0 / accused==0 / challenger==0 branches so en/de/ru etc. no longer mix 3rd-person verbs with the pronoun you; driven by real-device sweep finding German/French/Russian taglines clipped at 2 lines', rc826_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
