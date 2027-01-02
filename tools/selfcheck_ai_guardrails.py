@@ -3551,7 +3551,7 @@ def main():
         'function chRank(' in rc825_g and 'function chNextRank(' in rc825_g and 'function chNextSeat(' in rc825_g and 'function chFewest(' in rc825_g and 'function chSimGame(' in rc825_g,
         rc825_doubt_sig in rc825_g and rc825_choose_sig in rc825_g and rc825_ai_body.count('this.hands') == 0 and 'hands[' not in rc825_ai_body and 'Math.random' not in rc825_g,
         'private doPlay(seat: number, card: number): void {' in rc825_g and 'private resolveDoubt(challenger: number): void {' in rc825_g,
-        'private aiStep(): void {' in rc825_g and 'chAiDoubt(my, this.lastRank, this.lastN, this.hands[this.lastBy].length, this.bluffs[this.lastBy], this.truths[this.lastBy], diff)' in rc825_g and 'chAiChoose(my, this.claim, diff, this.aiSalt)' in rc825_g,
+        'private aiStep(): void {' in rc825_g and 'chAiDoubtLvl(my, this.lastRank, this.lastN, this.hands[this.lastBy].length, this.bluffs[this.lastBy], this.truths[this.lastBy], this.level)' in rc825_g and 'chAiChooseLvl(my, this.claim, this.level, this.aiSalt)' in rc825_g,
         'const CH_PLAYERS: number = 4;' in rc825_g and 'const CH_DRAW: number = 100;' in rc825_g and 'const CH_RANK_CH: string[]' in rc825_g,
         'if (hand.length === 0) { this.finish(seat, \'out\'); return; }' in rc825_g and 'if (this.playsTotal >= CH_DRAW) { this.finishByFewest(); return; }' in rc825_g,
         'CHEATTEST ' in rc825_g and 'CHEAT_START' in rc825_g and 'CHEAT_PLAY' in rc825_g and 'CHEAT_AI_DOUBT' in rc825_g and 'CHEAT_AI_CHOOSE' in rc825_g and 'CHEAT_DOUBT' in rc825_g and 'CHEAT_HINT' in rc825_g and 'CHEAT_END' in rc825_g,
@@ -3604,11 +3604,32 @@ def main():
         'if (diff <= 0) { return s % n; }' in rc828_g and 'if (diff === 1) {' in rc828_g,
         'let k: number = ((q - claim) * 10) % 13;' in rc828_g and 'if (k <= 0) { k = k + 13; }' in rc828_g,
         'const sc: number = (cnt[q] >= 2 ? 1000 : 0) + k;' in rc828_g and 'return best[s % best.length];' in rc828_g,
-        all((", '" + _t + "');") in rc828_g for _t in rc828_tags) and rc828_g.count('chk(') == 18,
+        all((", '" + _t + "');") in rc828_g for _t in rc828_tags) and rc828_g.count('chk(') == 22,
         "chAiChoose(hf, 7, 2, 0)" in rc828_g and "'choosefuture'" in rc828_g and "CHEATTEST " in rc828_g,
         'const h3: number[] = [24, 25, 26, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];' in rc828_g and 'pB > 0.20 && !chAiDoubt(h2, 6, 1, 4, 0, 0, 0)' in rc828_g,
     ))
     checks.append(('RC828 Cheat AI tier re-calibration: doubt thresholds 0.10/0.16/0.20 (calibrated: raw p<0.10 truth 2%, p 0.10-0.20 ~47%, p 0.20-0.30 ~59%); hard tier future-turn-aware bluff pick (k=((rank-claim)*10)%13, 0->13, duplicate bonus 1000, tie-break by salt) chosen by diff>=2 while easy keeps random and normal duplicate-first; CHEATTEST 16->18 (tier1 p=4/39~0.1026, tier2 p~0.197, tier3 p~0.243 none, choosefuture picks rank 3 card 12); offline 4-seat rotated sim: special seat win share 25% baseline -> normal 31.7% / hard 34.2% / hard-vs-normal 34.2%; pure-pool truthful play rate random 58.9% -> dup 65.7% -> future 69.9%; seeds easy 12345 49 plies out / normal 777 52 / hard 4242 51; 18-seed sweep max 81', rc828_ok))
+    # RC829: 吹牛牌可拖动难度条（Slider 0..100 步长 5 默认 50；连续阈值 0.08+0.0016L；策略/提示分段 34/67；持久化 cheatLevel；自测 22 项）
+    rc829_g = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GCheat.ets'), encoding='utf-8').read()
+    rc829_ps = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ProgressStore.ets'), encoding='utf-8').read()
+    rc829_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    rc829_tags = ['lvlthr', 'lvlpol', 'lvlchoose', 'lvldoubt']
+    rc829_i18n_line = [l for l in rc829_i18n.split('\n') if l.startswith('  "难度": {')]
+    rc829_ok = all((
+        "Slider({ value: this.level, min: 0, max: 100, step: 5, style: SliderStyle.OutSet })" in rc829_g,
+        ".onChange((v: number, mode: SliderChangeMode) => {" in rc829_g and ".id('ch_lvl')" in rc829_g and ".id('ch_lvl_val')" in rc829_g and "Text(TG('难度'))" in rc829_g,
+        'function chLevelThreshold(lv: number): number {' in rc829_g and 'Math.round((0.08 + 0.0016 * L) * 10000) / 10000' in rc829_g,
+        'function chLevelPolicy(lv: number): number {' in rc829_g and 'function chLevelHints(lv: number): number {' in rc829_g,
+        'function chAiDoubtLvl(' in rc829_g and 'function chAiChooseLvl(' in rc829_g,
+        "const d: boolean = chAiDoubtLvl(my, this.lastRank, this.lastN, this.hands[this.lastBy].length, this.bluffs[this.lastBy], this.truths[this.lastBy], this.level);" in rc829_g,
+        "const idx: number = chAiChooseLvl(my, this.claim, this.level, this.aiSalt);" in rc829_g,
+        "console.info('CHEAT_LEVEL lv=' + String(lv)" in rc829_g and "ProgressStore.setCheatLevel(lv);" in rc829_g and "ProgressStore.setDiff('cheat', chLevelPolicy(lv));" in rc829_g,
+        "const raw: string = AppStorage.get<string>('cheatLevel') ?? '50';" in rc829_g and "this.level = rawTier <= 0 ? 15 : (rawTier === 1 ? 50 : 85);" in rc829_g,
+        "static setCheatLevel(lv: number): void {" in rc829_ps and "p.getSync('cheatLevel', '50') as string" in rc829_ps and "AppStorage.setOrCreate('cheatLevel', cheatLvRaw);" in rc829_ps,
+        all((", '" + _t + "');") in rc829_g for _t in rc829_tags) and rc829_g.count('chk(') == 22,
+        len(rc829_i18n_line) == 1 and all(('"' + _l + '":') in rc829_i18n_line[0] for _l in ['zh-Hant','en','ja','ko','es','fr','de','pt','ru','it','ar','tr','vi','id','hi','nl','pl','uk','sv','da','nb','ms','el','fi','cs','ro','fil','fa','ur','he','mr']),
+    ))
+    checks.append(('RC829 Cheat draggable difficulty slider: in-game Slider 0..100 step 5 default 50 (id ch_lvl, value ch_lvl_val, label TG(难度) x32 langs); continuous mapping thr=0.08+0.0016*L (0->0.08, 50->0.16, 75->0.20, 100->0.24); policy L<34 random / L<67 dup-first / else future-turn-aware; hints L<34->3 / L<67->2 / else->1; drag writes ProgressStore.setCheatLevel (AppStorage + prefs cheatLevel loaded at startup) and syncs header tier via setDiff; reset honors forced tier (easy 15 / normal 50 / hard 85); CHEATTEST 18->22 (lvlthr/lvlpol/lvlchoose/lvldoubt)', rc829_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)

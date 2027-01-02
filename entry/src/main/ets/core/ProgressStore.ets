@@ -299,6 +299,9 @@ export class ProgressStore {
       AppStorage.setOrCreate(Keys.perGameClears, clearsRaw);
       const diffRaw: string = p.getSync(Keys.perGameDiff, '{}') as string;
       AppStorage.setOrCreate(Keys.perGameDiff, diffRaw);
+      // RC829：吹牛牌可拖动难度条（0..100，默认 50）
+      const cheatLvRaw: string = p.getSync('cheatLevel', '50') as string;
+      AppStorage.setOrCreate('cheatLevel', cheatLvRaw);
       // ★★★ 2026-11-08 真机 BUG 修复（ai-fixer-b 设备验收发现）：
       //   原来没把 `lastWhere` 从盘里装回 AppStorage ⇒ 两个后果：
       //     ① 重启后 `lastWhere()` 永远读不到 ⇒ **退出恢复完全不生效**；
@@ -1472,6 +1475,13 @@ ProgressStore.ready = true;
     }
   }
 
+  /** RC829：保存吹牛牌难度条（0..100；AppStorage + prefs `cheatLevel`） */
+  static setCheatLevel(lv: number): void {
+    const s: string = String(lv);
+    AppStorage.setOrCreate('cheatLevel', s);
+    ProgressStore.putString('cheatLevel', s);
+  }
+
   /** 切这款游戏的难度 */
   static setDiff(gameId: string, d: number): void {
     const raw: string = AppStorage.get<string>(Keys.perGameDiff) ?? '{}';
@@ -1782,6 +1792,8 @@ ProgressStore.ready = true;
     AppStorage.setOrCreate(Keys.cleared, '');
     AppStorage.setOrCreate(Keys.perGameClears, '{}');
     AppStorage.setOrCreate(Keys.perGameDiff, '{}');
+    AppStorage.setOrCreate('cheatLevel', '50');
+    ProgressStore.putString('cheatLevel', '50');
     AppStorage.setOrCreate('bestLevel', 1);
     // ★ 2026-11-26（P2）：这几个没清 ⇒ 重置后成就墙立刻复亮（完美主义/马拉松）
     AppStorage.setOrCreate('perfectCount', 0);

@@ -19,7 +19,8 @@
  *     RC828 离线 4 席轮转对照（特殊席位均衡基线 25%）：普通 31.7% / 困难 34.2% / 困难对普通 34.2%；纯策略池真话出牌率：随机 58.9% → 重复优先 65.7% → 未来轮次感知 69.9%。
  *     质疑概率 p = 被质疑者（出牌前手牌数 H）手里至少有一张所叫点数的概率 = 1 − C(U-remain, H)/C(U, H)，
  *     U = 52 − 自己手牌数，remain = 4 − 自己手里该点数张数；只依赖自己的手牌与公开手牌数/公开翻牌记录。
- *   · 日志：CHEAT_START / CHEAT_PLAY / CHEAT_AI_DOUBT / CHEAT_AI_CHOOSE / CHEAT_DOUBT / CHEAT_HINT / CHEAT_END / CHEATTEST。
+ *   · RC829 可拖动难度条：页内 Slider（0..100，步长 5，默认 50，持久化 prefs `cheatLevel`）。连续映射：质疑阈值 thr = 0.08 + 0.0016 × L（0→0.08 / 50→0.16 / 75→0.20 / 100→0.24）；吹牛选牌策略 L<34 随机 / L<67 重复优先 / 其余 未来轮次感知；提示数 L<34→3 / L<67→2 / 其余→1。拖动即写 ProgressStore.setCheatLevel + setDiff(最近档)；reset 时若页头三档被改或 `--ps diff` 强制则按最近档同步（简单 15 / 普通 50 / 困难 85）。日志 CHEAT_LEVEL；自测 22 项（lvlthr / lvlpol / lvlchoose / lvldoubt）。
+ *   · 日志：CHEAT_START / CHEAT_PLAY / CHEAT_AI_DOUBT / CHEAT_AI_CHOOSE / CHEAT_DOUBT / CHEAT_HINT / CHEAT_LEVEL / CHEAT_END / CHEATTEST。
  *   · 自测：CHEATTEST（18 项：牌面映射 / 概率单调 / 三档阈值边界 ×3 / 历史修正 / 照实选牌 / 吹牛选牌 / 选牌确定性 / 未来轮次感知选牌 / 手牌最少 / 三档整局模拟 / 18 局种子扫描）。
  */
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
@@ -29,6 +30,7 @@ import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { ProgressStore } from '../core/ProgressStore';
 import { howToOf, HowTo } from '../core/GameHowTo';
 import { toTrad } from '../core/I18n';
 
@@ -114,6 +116,74 @@ function chAiChoose(myHand: number[], claim: number, diff: number, salt: number)
     return s % n;
   }
   // 困难档：未来轮次感知——重复牌优先（1000），否则选距离自己下次如实叫牌最远的点数（k 越大越晚）
+  const best: number[] = [];
+  let bestSc: number = -1000000;
+  for (let i = 0; i < n; i++) {
+    const q: number = chRank(myHand[i]);
+    let k: number = ((q - claim) * 10) % 13;
+    if (k <= 0) { k = k + 13; }
+    const sc: number = (cnt[q] >= 2 ? 1000 : 0) + k;
+    if (sc > bestSc) { bestSc = sc; best.length = 0; best.push(i); }
+    else if (sc === bestSc) { best.push(i); }
+  }
+  return best[s % best.length];
+}
+
+/** RC829：连续难度条夹取到 0..100 并取整 */
+function chLevelClamp(lv: number): number {
+  if (lv < 0) { return 0; }
+  if (lv > 100) { return 100; }
+  return Math.round(lv);
+}
+
+/** RC829：连续阈值 thr = 0.08 + 0.0016 × L（0→0.08 / 50→0.16 / 75→0.20 / 100→0.24）；保留 4 位小数避免浮点误差 */
+function chLevelThreshold(lv: number): number {
+  const L: number = chLevelClamp(lv);
+  return Math.round((0.08 + 0.0016 * L) * 10000) / 10000;
+}
+
+/** RC829：吹牛选牌策略分段：L<34 随机(0) / L<67 重复优先(1) / 其余 未来轮次感知(2)；同时作为页头三档的最近档位 */
+function chLevelPolicy(lv: number): number {
+  const L: number = chLevelClamp(lv);
+  if (L < 34) { return 0; }
+  if (L < 67) { return 1; }
+  return 2;
+}
+
+/** RC829：提示次数分段：L<34→3 / L<67→2 / 其余→1（默认 50 → 2 次） */
+function chLevelHints(lv: number): number {
+  const L: number = chLevelClamp(lv);
+  if (L < 34) { return 3; }
+  if (L < 67) { return 2; }
+  return 1;
+}
+
+/** RC829：按连续难度条质疑（p < chLevelThreshold(L)） */
+function chAiDoubtLvl(myHand: number[], lastRank: number, lastN: number, accusedAfter: number, bLast: number, tLast: number, level: number): boolean {
+  const p: number = chDoubtProb(myHand, lastRank, lastN, accusedAfter, bLast, tLast);
+  return p < chLevelThreshold(level);
+}
+
+/** RC829：按连续难度条选牌（有叫的点数照实出；否则按策略 随机 / 重复优先 / 未来轮次感知） */
+function chAiChooseLvl(myHand: number[], claim: number, level: number, salt: number): number {
+  const n: number = myHand.length;
+  if (n <= 0) { return -1; }
+  for (let i = 0; i < n; i++) {
+    if (chRank(myHand[i]) === claim) { return i; }
+  }
+  const s: number = salt < 0 ? -salt : salt;
+  const pol: number = chLevelPolicy(level);
+  if (pol === 0) { return s % n; }
+  const cnt: number[] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < n; i++) { cnt[chRank(myHand[i])] = cnt[chRank(myHand[i])] + 1; }
+  if (pol === 1) {
+    const dup: number[] = [];
+    for (let i = 0; i < n; i++) {
+      if (cnt[chRank(myHand[i])] >= 2) { dup.push(i); }
+    }
+    if (dup.length > 0) { return dup[s % dup.length]; }
+    return s % n;
+  }
   const best: number[] = [];
   let bestSc: number = -1000000;
   for (let i = 0; i < n; i++) {
@@ -222,6 +292,7 @@ export struct GCheat {
   @State private showHelp: boolean = false;
   @State private tickN: number = 0;
   @State private playsN: number = 0;
+  @State private level: number = 50;
 
   private diff: number = 1;
   private pile: number[] = [];
@@ -260,8 +331,16 @@ export struct GCheat {
   private reset(): void {
     this.clearTimer();
     LanRace.noteStart();
-    this.diff = GameDiff.of('cheat');
-    this.hintsLeft = this.diff <= 0 ? 3 : (this.diff === 1 ? 2 : 1);
+    const savedLv: number = this.loadLevel();
+    const rawTier: number = GameDiff.of('cheat');
+    if (GameDiff.forced() !== '' || rawTier !== chLevelPolicy(savedLv)) {
+      this.level = rawTier <= 0 ? 15 : (rawTier === 1 ? 50 : 85);
+      ProgressStore.setCheatLevel(this.level);
+    } else {
+      this.level = savedLv;
+    }
+    this.diff = rawTier;
+    this.hintsLeft = chLevelHints(this.level);
     this.hintsUsed = 0;
     this.playsTotal = 0;
     this.playsN = 0;
@@ -298,7 +377,7 @@ export struct GCheat {
     this.hands = hs;
     this.msg = TG('轮到你出牌：点一张牌选中，再点「出牌」。');
     this.tickN = this.tickN + 1;
-    console.info('CHEAT_START diff=' + String(this.diff) + ' hints=' + String(this.hintsLeft) + ' hands=' + String(hs[0].length) + ',' + String(hs[1].length) + ',' + String(hs[2].length) + ',' + String(hs[3].length));
+    console.info('CHEAT_START diff=' + String(this.diff) + ' lvl=' + String(this.level) + ' thr=' + String(chLevelThreshold(this.level)) + ' policy=' + String(chLevelPolicy(this.level)) + ' hints=' + String(this.hintsLeft) + ' hands=' + String(hs[0].length) + ',' + String(hs[1].length) + ',' + String(hs[2].length) + ',' + String(hs[3].length));
   }
 
   private cpuName(seat: number): string {
@@ -464,11 +543,11 @@ export struct GCheat {
     const my: number[] = this.hands[seat].slice();
     if (this.pileN > 0 && this.lastBy >= 0 && this.lastBy !== seat) {
       const p: number = chDoubtProb(my, this.lastRank, this.lastN, this.hands[this.lastBy].length, this.bluffs[this.lastBy], this.truths[this.lastBy]);
-      const d: boolean = chAiDoubt(my, this.lastRank, this.lastN, this.hands[this.lastBy].length, this.bluffs[this.lastBy], this.truths[this.lastBy], diff);
-      console.info('CHEAT_AI_DOUBT seat=' + String(seat) + ' diff=' + String(diff) + ' p=' + String(Math.round(p * 100)) + ' go=' + (d ? '1' : '0'));
+      const d: boolean = chAiDoubtLvl(my, this.lastRank, this.lastN, this.hands[this.lastBy].length, this.bluffs[this.lastBy], this.truths[this.lastBy], this.level);
+      console.info('CHEAT_AI_DOUBT seat=' + String(seat) + ' diff=' + String(diff) + ' lvl=' + String(this.level) + ' p=' + String(Math.round(p * 100)) + ' go=' + (d ? '1' : '0'));
       if (d) { this.resolveDoubt(seat); return; }
     }
-    const idx: number = chAiChoose(my, this.claim, diff, this.aiSalt);
+    const idx: number = chAiChooseLvl(my, this.claim, this.level, this.aiSalt);
     if (idx < 0) { return; }
     console.info('CHEAT_AI_CHOOSE seat=' + String(seat) + ' claim=' + CH_RANK_CH[this.claim] + ' idx=' + String(idx));
     this.doPlay(seat, my[idx]);
@@ -533,7 +612,7 @@ export struct GCheat {
       this.msg = TG2('提示：手里有 {0}，照实出牌就行。', CH_RANK_CH[this.claim]);
       console.info('CHEAT_HINT kind=truth rank=' + CH_RANK_CH[this.claim] + ' hintsLeft=' + String(this.hintsLeft));
     } else {
-      const idx: number = chAiChoose(my.slice(), this.claim, 2, this.hintsUsed);
+      const idx: number = chAiChooseLvl(my.slice(), this.claim, this.level, this.hintsUsed);
       this.sel = idx >= 0 ? my[idx] : -1;
       this.msg = TG2('提示：手里没有 {0}，只能混一张出去。', CH_RANK_CH[this.claim]);
       console.info('CHEAT_HINT kind=bluff rank=' + CH_RANK_CH[this.claim] + ' hintsLeft=' + String(this.hintsLeft));
@@ -669,8 +748,41 @@ export struct GCheat {
       }
     }
     chk(ok16, 'simsweep');
+    // 17 RC829 连续难度条：端点 0→0.08 / 50→0.16 / 100→0.24、单调、夹取
+    const lt0: number = chLevelThreshold(0);
+    const lt50: number = chLevelThreshold(50);
+    const lt100: number = chLevelThreshold(100);
+    chk(lt0 === 0.08 && lt50 === 0.16 && lt100 === 0.24 && chLevelThreshold(25) < lt50 && lt50 < chLevelThreshold(75) && chLevelClamp(-20) === 0 && chLevelClamp(150) === 100 && chLevelClamp(35) === 35, 'lvlthr');
+    // 18 策略与提示分段边界（34 / 67；默认 50 → 重复优先 + 2 次提示）
+    chk(chLevelPolicy(0) === 0 && chLevelPolicy(33) === 0 && chLevelPolicy(34) === 1 && chLevelPolicy(66) === 1 && chLevelPolicy(67) === 2 && chLevelPolicy(100) === 2 && chLevelHints(0) === 3 && chLevelHints(33) === 3 && chLevelHints(34) === 2 && chLevelHints(66) === 2 && chLevelHints(67) === 1 && chLevelHints(100) === 1 && chLevelHints(50) === 2, 'lvlpol');
+    // 19 连续选牌：100 未来轮次感知选点数 3（同三档困难）；50 无重复→盐选 0；0 随机→盐 3%5=3；有叫的点数照实出
+    chk(chAiChooseLvl(hf, 7, 100, 0) === 3 && chAiChooseLvl(hf, 7, 50, 0) === 0 && chAiChooseLvl(hf, 7, 0, 3) === 3 && chRank(hc[chAiChooseLvl(hc, 1, 10, 3)]) === 1 && chAiChooseLvl(hf, 7, 100, 0) === chAiChoose(hf, 7, 2, 0), 'lvlchoose');
+    // 20 连续质疑：h2 p≈0.197（L=60 thr 0.176 不质疑 / L=80 thr 0.208 质疑）；h3 p≈0.1026（L=10 thr 0.096 不质疑 / L=20 thr 0.112 质疑）
+    chk(!chAiDoubtLvl(h2, 6, 1, 3, 0, 0, 60) && chAiDoubtLvl(h2, 6, 1, 3, 0, 0, 80) && !chAiDoubtLvl(h3, 6, 1, 3, 0, 0, 10) && chAiDoubtLvl(h3, 6, 1, 3, 0, 0, 20), 'lvldoubt');
     console.info('CHEATTEST ' + (pass === total ? 'PASS ' : 'FAIL ') + String(pass) + '/' + String(total));
     this.testing = false;
+  }
+
+  /** RC829：读取持久化难度条（prefs `cheatLevel`，0..100 步长 5，默认 50） */
+  private loadLevel(): number {
+    const raw: string = AppStorage.get<string>('cheatLevel') ?? '50';
+    const n: number = Number(raw);
+    if (n >= 0 && n <= 100) { return Math.round(n / 5) * 5; }
+    return 50;
+  }
+
+  /** RC829：拖动难度条——连续存值 + 同步页头最近档位 + 重算提示余量 + 日志 */
+  private onLevelChange(v: number): void {
+    const lv: number = Math.round(chLevelClamp(v) / 5) * 5;
+    if (lv === this.level) { return; }
+    this.level = lv;
+    ProgressStore.setCheatLevel(lv);
+    ProgressStore.setDiff('cheat', chLevelPolicy(lv));
+    const total: number = chLevelHints(lv);
+    const left: number = total - this.hintsUsed;
+    this.hintsLeft = left > 0 ? left : 0;
+    console.info('CHEAT_LEVEL lv=' + String(lv) + ' thr=' + String(chLevelThreshold(lv)) + ' policy=' + String(chLevelPolicy(lv)) + ' hintsTotal=' + String(total) + ' hintsLeft=' + String(this.hintsLeft));
+    this.tickN = this.tickN + 1;
   }
 
   build() {
@@ -752,6 +864,22 @@ export struct GCheat {
               .enabled(this.canPlay())
               .onClick(() => { this.onPlay(); }).id('ch_play')
           }.width('100%').constraintSize({ maxWidth: 420 })
+
+          Row({ space: 8 }) {
+            Text(TG('难度')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.accentInk()).maxLines(1).id('ch_lvl_lab')
+            Slider({ value: this.level, min: 0, max: 100, step: 5, style: SliderStyle.OutSet })
+              .layoutWeight(1)
+              .trackColor(this.theme.surfaceAlt)
+              .selectedColor(Palette.violet)
+              .blockColor(Palette.violet)
+              .trackThickness(6)
+              .onChange((v: number, mode: SliderChangeMode) => {
+                this.onLevelChange(v);
+                if (mode === SliderChangeMode.End) { Haptics.tick(); }
+              })
+              .id('ch_lvl')
+            Text(String(this.level)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1).width(30).textAlign(TextAlign.End).id('ch_lvl_val')
+          }.width('100%').constraintSize({ maxWidth: 420 }).height(36).alignItems(VerticalAlign.Center).id('ch_lvl_row')
 
           Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center }) {
             ForEach(this.hands[0], (c: number) => {
