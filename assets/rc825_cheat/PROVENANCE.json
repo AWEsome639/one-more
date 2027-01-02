@@ -1,0 +1,10 @@
+{
+ "id": "cheat",
+ "kind": "original procedural raster icon (PIL)",
+ "script": "assets/rc825_cheat/gen_icon_cheat.py",
+ "seed": 825461,
+ "size": "256x256 RGBA PNG",
+ "bytes": 19331,
+ "sha256": "90d54d86537067ac1685c8145c41319c1f8f71d6c8843d0684f644cdd9c53bf0",
+ "notes": "original drawing generated for One More RC825 (#461 Cheat 吹牛牌); no third-party imagery or text"
+}

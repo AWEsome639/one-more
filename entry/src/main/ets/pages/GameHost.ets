@@ -272,6 +272,7 @@ import { GDvon } from '../games/GDvon';
 import { GLunar } from '../games/GLunar';
 import { GConnect6 } from '../games/GConnect6';
 import { GSeega } from '../games/GSeega';
+import { GCheat } from '../games/GCheat';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -3252,6 +3253,8 @@ struct GameHost {
             GConnect6({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'seega') {
             GSeega({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'cheat') {
+            GCheat({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'gin_rummy') {
             GGinRummy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'pyramid') {
